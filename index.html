@@ -4007,7 +4007,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       <div class="field full" id="fe-recup-box" hidden><label for="fe-recup">E-mail para recuperar a senha</label><input id="fe-recup" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nome@exemplo.com.br"><span class="hint">A pessoa continua entrando com o CPF. Se esquecer a senha, toca em <b>Esqueci a senha</b> e o link para criar outra chega neste e-mail.</span></div>
       <div class="field full" id="fe-email-box"><label for="fe-email">Usuário antigo (só para quem já tinha acesso por nome)</label><input id="fe-email" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex.: thiago ou nome.sobrenome"><span class="hint">É com este usuário e a senha abaixo que o funcionário entra no sistema. Pode usar um e-mail, se preferir.</span></div>
       <div class="field full" id="fe-senha-wrap"><label for="fe-senha" id="fe-senha-lbl">Nova senha (opcional)</label><input id="fe-senha" name="nova-senha-equipe" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="Em branco = senha padrão 123456 (a pessoa troca no 1º acesso)"><span class="hint" id="fe-senha-dica">Só números (mínimo de 6). O próprio funcionário pode trocar depois, em Alterar senha.</span></div>
-      <div class="field"><label for="fe-funcao">Cargo</label><select id="fe-funcao"><option value="closer">Closer · liga e fecha contratos</option><option value="operacional">Agente Operacional · documentos e requerimentos</option><option value="judicial">Agente Judicial · ações e processos</option><option value="posvenda">Pós-venda · acompanha a cliente depois do contrato</option><option value="admin">Gestor · acesso total</option></select></div>
+      <div class="field"><label for="fe-funcao">Cargo</label><select id="fe-funcao"><option value="closer">Closer · liga e fecha contratos</option><option value="operacional">Agente Operacional · documentos e requerimentos</option><option value="judicial">Agente Judicial · ações e processos</option><option value="posvenda">Pós-venda · acompanha a cliente depois do contrato</option><option value="supervisor">Supervisor · cadastra parceiros e prospectadores</option><option value="admin">Gestor · acesso total</option></select></div>
       <div class="field"><label for="fe-ativo">Acesso</label><select id="fe-ativo"><option value="sim">Ativo</option><option value="nao">Bloqueado</option></select></div>
       <div class="field full" id="fe-estados-box"><label>Estados do gestor (só no painel do gestor do celular)</label><div id="fe-estados" class="rs-lista"></div><span class="hint">No sistema (BI) todos os gestores veem todos os estados. Esta marcação só limita o painel do gestor no celular. Sem nenhum marcado, ele vê todos.</span></div>
     </div>
@@ -5076,7 +5076,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
         (p.telefone ? '<span class="small tnum">' + esc(p.telefone) + '</span>' : '<span class="pill warn" style="margin-top:3px">Telefone não informado</span>') +
         '<span class="small">Prospectador</span></div></div>' +
         '<div class="prosp-nums"><div><b>' + seus.length + '</b><span>parceiros</span></div><div><b>' + cli.length + '</b><span>indicações</span></div><div><b>' + contr + '</b><span>contratos</span></div><div><b>' + conc + '</b><span>concedidos</span></div></div>' +
-        '<div class="prosp-actions">' + (isAdmin() ? '<button type="button" class="btn" data-pact="link" data-id="' + esc(p.id) + '"><svg class="i"><use href="#i-phone"/></svg>Aplicativo</button>' : '') +
+        '<div class="prosp-actions">' + (podeCadastrarParc() ? '<button type="button" class="btn" data-pact="link" data-id="' + esc(p.id) + '"><svg class="i"><use href="#i-phone"/></svg>Aplicativo</button>' : '') +
         '<button type="button" class="btn" data-pact="edit" data-id="' + esc(p.id) + '">Editar</button></div></div>';
     }).join('') : '';
     caixa.hidden = !lista.length;
@@ -5101,7 +5101,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
           (p.telefone ? '<span class="small tnum">' + esc(p.telefone) + '</span>' : '<span class="pill warn" style="margin-top:3px">Telefone não informado</span>') +
           (regiaoDe(p) ? '<span class="small reg-linha">' + ufFlagReg(regiaoDe(p)) + (p.regiao ? esc(p.regiao) + ' · ' : '') + esc(regiaoDe(p).nome) + '</span>' : (p.regiao ? '<span class="small">' + esc(p.regiao) + '</span>' : '<span class="pill warn" style="margin-top:3px">Sem região</span>')) + '</div></div>' +
                 '<div class="prosp-nums"><div><b>' + mine.length + '</b><span>clientes</span></div><div><b>' + mine.filter(function(r){ return !!r.contratoEm; }).length + '</b><span>contratos</span></div><div><b>' + mine.filter(function(r){ return r.inssStatus === 'concedido'; }).length + '</b><span>concedidos</span></div></div>' +
-        '<div class="prosp-actions"><button type="button" class="btn" data-pact="ver" data-id="' + esc(p.id) + '">Ver clientes</button>' + (isAdmin() ? '<button type="button" class="btn" data-pact="link" data-id="' + esc(p.id) + '"><svg class="i"><use href="#i-phone"/></svg>Aplicativo</button>' : '') + '<button type="button" class="btn" data-pact="edit" data-id="' + esc(p.id) + '">Editar</button>' +
+        '<div class="prosp-actions"><button type="button" class="btn" data-pact="ver" data-id="' + esc(p.id) + '">Ver clientes</button>' + (podeCadastrarParc() ? '<button type="button" class="btn" data-pact="link" data-id="' + esc(p.id) + '"><svg class="i"><use href="#i-phone"/></svg>Aplicativo</button>' : '') + '<button type="button" class="btn" data-pact="edit" data-id="' + esc(p.id) + '">Editar</button>' +
           (soltos ? '<button type="button" class="btn" data-pact="aplicar" data-id="' + esc(p.id) + '">Atribuir ' + soltos + ' cliente(s) do endereço</button>' : '') + '</div>' +
       '</div>';
     }).join('');
@@ -6340,7 +6340,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     }
     function acoes(p, comVer){
       return '<div class="est-acoes">' + (comVer ? '<button type="button" class="btn" data-pact="ver" data-id="' + esc(p.id) + '">Ver clientes</button>' : '') +
-        (isAdmin() ? '<button type="button" class="btn" data-pact="link" data-id="' + esc(p.id) + '" title="Usuário e senha do aplicativo">Aplicativo</button>' : '') +
+        (podeCadastrarParc() ? '<button type="button" class="btn" data-pact="link" data-id="' + esc(p.id) + '" title="Usuário e senha do aplicativo">Aplicativo</button>' : '') +
         '<button type="button" class="btn" data-pact="edit" data-id="' + esc(p.id) + '">Editar</button></div>';
     }
     function linhaParceiro(p){
@@ -7112,7 +7112,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   function renderParcNovo(){
     var box = $('parc-novo'); if (!box) return;
     if (fluxoVista !== 'novo'){ if (box.innerHTML) box.innerHTML = ''; return; }
-    var rows = state.rows, mes = iso(new Date()).slice(0, 7), com = comLinhas(), adm = isAdmin();
+    var rows = state.rows, mes = iso(new Date()).slice(0, 7), com = comLinhas(), adm = isAdmin(), cad = podeCadastrarParc();
     var parcs = soParceiros(), pros = state.prosp.filter(ehProspectador);
     var ativos = parcs.filter(function(p){ return p.ativo !== false; }), prosAt = pros.filter(function(p){ return p.ativo !== false; });
     var maesDe = function(ids){ return rows.filter(function(r){ return r.responsavelId && ids.indexOf(r.responsavelId) >= 0; }); };
@@ -7144,14 +7144,14 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       leg: ehP ? 'mais parceiros, cor mais forte' : 'mais prospectadores, cor mais forte', vazio: ehP ? 'Nenhum parceiro ativo com estado informado.' : 'Nenhum prospectador ativo com estado informado.',
       semUf: function(n){ return plural(n, ehP ? 'parceiro' : 'prospectador', ehP ? 'parceiros' : 'prospectadores') + ' sem estado informado (edite para aparecer no mapa).'; },
       item: function(p, est){ var c = p.cidadeParc || p.regiao || '', m = ehP ? maesDe([p.id]).length : maesDoPros(p);
-        return '<li class="pm-item">' + (adm ? '<button type="button" class="nome-abrir" data-parcn-edit="' + esc(p.id) + '" title="Editar">' + esc(parcNome(p)) + '</button>' : '<span class="pm-n">' + esc(parcNome(p)) + '</span>') + '<small>' + esc(c || '—') + '</small><b class="tnum">' + m + '</b></li>'; }
+        return '<li class="pm-item">' + (cad ? '<button type="button" class="nome-abrir" data-parcn-edit="' + esc(p.id) + '" title="Editar">' + esc(parcNome(p)) + '</button>' : '<span class="pm-n">' + esc(parcNome(p)) + '</span>') + '<small>' + esc(c || '—') + '</small><b class="tnum">' + m + '</b></li>'; }
     }));
     html += '<div class="fbar parcn-bar">' +
       '<div class="search tb-busca"><svg class="i"><use href="#i-search"/></svg><input id="parcn-q" type="search" autocomplete="off" placeholder="' + (ehP ? 'Buscar parceiro, CNPJ, cidade…' : 'Buscar prospectador…') + '" value="' + esc(parcNQ) + '"></div>' +
       '<select class="tb-sel' + (parcNSit !== 'ativos' ? ' ativo' : '') + '" id="parcn-sit" aria-label="Situação">' + [['ativos', 'Ativos'], ['pausados', 'Pausados'], ['todos', 'Todos']].map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === parcNSit ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
       (ehP ? '<select class="tb-sel' + (parcNTipo ? ' ativo' : '') + '" id="parcn-tipo" aria-label="Tipo"><option value="">Tipo: todos</option>' + PARC_TIPOS.map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === parcNTipo ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
         '<select class="tb-sel' + (parcNPros ? ' ativo' : '') + '" id="parcn-pros" aria-label="Quem fechou"><option value="">Quem fechou: todos</option><option value="-"' + (parcNPros === '-' ? ' selected' : '') + '>Direto com o escritório</option>' + pros.map(function(x){ return '<option value="' + esc(x.id) + '"' + (x.id === parcNPros ? ' selected' : '') + '>' + esc(x.nome) + '</option>'; }).join('') + '</select>' : '') +
-      (adm ? '<button type="button" class="btn primary parcn-novo" data-parcn-novo="' + parcAba + '">' + svgI('i-plus') + (ehP ? 'Novo parceiro' : 'Novo prospectador') + '</button>' : '') + '</div>';
+      (cad ? '<button type="button" class="btn primary parcn-novo" data-parcn-novo="' + parcAba + '">' + svgI('i-plus') + (ehP ? 'Novo parceiro' : 'Novo prospectador') + '</button>' : '') + '</div>';
     var sit = function(p){ return parcNSit === 'todos' || (parcNSit === 'ativos' ? p.ativo !== false : p.ativo === false); };
     var bate = function(txt){ return !parcNQ || semAcento(txt).indexOf(semAcento(parcNQ)) >= 0; };
     var nada = function(t){ return '<span class="parcn-zero">' + (t || '—') + '</span>'; };
@@ -7159,7 +7159,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var num = function(n){ return td(n ? n : nada('0'), 'dir tnum'); };
     var din = function(v, forte){ return td(v ? moedaTxt(v) : nada(), 'dir tnum' + (forte && v ? ' parcn-pend' : '')); };
     var acoes = function(p){ var id = esc(p.id), nm = esc(parcNome(p));
-      return td(adm ? '<div class="parcn-acoes"><button type="button" class="ico-btn" data-parcn-app="' + id + '" title="Login e senha no aplicativo" aria-label="Aplicativo de ' + nm + '"><svg class="i"><use href="#i-phone"/></svg></button><button type="button" class="ico-btn" data-parcn-edit="' + id + '" title="Editar" aria-label="Editar ' + nm + '"><svg class="i"><use href="#i-pencil"/></svg></button></div>' : '', 'parcn-ac'); };
+      return td(cad ? '<div class="parcn-acoes"><button type="button" class="ico-btn" data-parcn-app="' + id + '" title="Login e senha no aplicativo" aria-label="Aplicativo de ' + nm + '"><svg class="i"><use href="#i-phone"/></svg></button><button type="button" class="ico-btn" data-parcn-edit="' + id + '" title="Editar" aria-label="Editar ' + nm + '"><svg class="i"><use href="#i-pencil"/></svg></button></div>' : '', 'parcn-ac'); };
     var nomeTd = function(p, nome){ return td('<span class="parcn-nome" title="' + esc(nome) + '">' + esc(nome) + '</span>' + (p.ativo === false ? '<span class="parcn-pausa">Pausado</span>' : ''), 'nome'); };
     var cab = function(cols){ return '<thead><tr>' + cols.map(function(c){ return '<th' + (c[1] ? ' class="dir"' : '') + '>' + c[0] + '</th>'; }).join('') + '<th></th></tr></thead>'; };
     if (ehP){
@@ -7171,7 +7171,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
         (dados.length ? dados.map(function(d){ var p = d.p, pr = p.prospectadorId ? prospById(p.prospectadorId) : null, loc = parcLocal(p);
           return '<tr data-parcn="' + esc(p.id) + '"' + (p.ativo === false ? ' class="pausado"' : '') + '>' + nomeTd(p, parcNome(p)) + td(esc(parcTipoNome(p).split(' /')[0]), 'parcn-txt') + td(loc ? esc(loc) : nada(), 'parcn-txt') + td(pr ? esc(pr.nome) : nada('Escritório'), 'parcn-txt') +
             num(d.maes) + num(d.mes) + num(d.conc) + (adm ? din(d.pago) + din(d.pend, true) : '') + acoes(p) + '</tr>'; }).join('')
-          : '<tr><td colspan="' + (colsP.length + 1) + '" class="empty">' + (parcs.length ? 'Nenhum parceiro neste filtro.' : 'Nenhum parceiro ainda.' + (adm ? ' Clique em <b>Novo parceiro</b> ou deixe o prospectador cadastrar pelo aplicativo.' : '')) + '</td></tr>') + '</tbody></table></div>';
+          : '<tr><td colspan="' + (colsP.length + 1) + '" class="empty">' + (parcs.length ? 'Nenhum parceiro neste filtro.' : 'Nenhum parceiro ainda.' + (cad ? ' Clique em <b>Novo parceiro</b> ou deixe o prospectador cadastrar pelo aplicativo.' : '')) + '</td></tr>') + '</tbody></table></div>';
     } else {
       var dp = pros.filter(function(p){ return sit(p) && bate([p.nome, p.documento, p.telefone, parcLocal(p)].join(' ')); })
         .map(function(p){ var seus = parcs.filter(function(x){ return x.prospectadorId === p.id; }), ids = seus.map(function(x){ return x.id; }); if (p.tambemParceiro) ids.push(p.id);
@@ -7182,7 +7182,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
         (dp.length ? dp.map(function(d){ var p = d.p, loc = parcLocal(p);
           return '<tr data-parcn="' + esc(p.id) + '"' + (p.ativo === false ? ' class="pausado"' : '') + '>' + nomeTd(p, p.nome || 'Sem nome') + td(loc ? esc(loc) : nada(), 'parcn-txt') + td(p.telefone ? esc(p.telefone) : nada(), 'parcn-txt tnum') +
             num(d.parcAt) + num(d.maes) + num(d.mes) + num(d.conc) + (adm ? din(d.pago) + din(d.pend, true) : '') + acoes(p) + '</tr>'; }).join('')
-          : '<tr><td colspan="' + (colsR.length + 1) + '" class="empty">' + (pros.length ? 'Nenhum prospectador neste filtro.' : 'Nenhum prospectador ainda.' + (adm ? ' Clique em <b>Novo prospectador</b> para cadastrar quem vai fechar com as clínicas.' : '')) + '</td></tr>') + '</tbody></table></div>';
+          : '<tr><td colspan="' + (colsR.length + 1) + '" class="empty">' + (pros.length ? 'Nenhum prospectador neste filtro.' : 'Nenhum prospectador ainda.' + (cad ? ' Clique em <b>Novo prospectador</b> para cadastrar quem vai fechar com as clínicas.' : '')) + '</td></tr>') + '</tbody></table></div>';
     }
     box.innerHTML = html;
   }
@@ -7214,7 +7214,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   }
   function campoUf(id, uf){ return '<select id="' + id + '"><option value="">Escolha</option>' + UFS.map(function(u){ return '<option' + (u === uf ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select>'; }
   function abrirParcNovo(p){
-    if (!isAdmin()){ toast('Só o administrador cadastra parceiros.'); return; }
+    if (!podeCadastrarParc()){ toast('Só o gestor ou o supervisor cadastra parceiros.'); return; }
     var v = function(k){ return esc(p && p[k] != null ? p[k] : ''); }, t = p ? parcTipo(p) : 'clinica';
     var resp = p ? (p.contatoNome != null ? p.contatoNome : (p.tipo === 'clinica' && p.nome !== p.clinica ? p.nome : '')) : '';
     var pros = state.prosp.filter(ehProspectador).sort(function(a, b){ return String(a.nome || '').localeCompare(String(b.nome || ''), 'pt'); }), prSel = p ? p.prospectadorId || '' : '';
@@ -7227,26 +7227,26 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       '<div class="field"><label for="pn-uf">Estado</label>' + campoUf('pn-uf', p ? parcUf(p) : '') + '</div>' +
       '<div class="field"><label for="pn-cid">Cidade</label><input id="pn-cid" data-nome autocomplete="off" value="' + esc(p ? p.cidadeParc || p.regiao || '' : '') + '"></div>' +
       '<div class="field full"><label for="pn-pix">Chave Pix (para o repasse)</label><input id="pn-pix" autocomplete="off" value="' + v('pix') + '" placeholder="CNPJ, e-mail, telefone ou chave aleatória"></div>' +
-      '<div class="field"><label for="pn-cconf">Parceiro recebe na entrada</label><input id="pn-cconf" class="fin-valor" inputmode="numeric" value="' + esc(moedaTxt(p && p.comConf || 0)) + '"><span class="hint">Quando a mãe entra com contrato assinado.</span></div>' +
-      '<div class="field"><label for="pn-clib">Parceiro recebe no benefício</label><input id="pn-clib" class="fin-valor" inputmode="numeric" value="' + esc(moedaTxt(p && (p.comLib || p.valorIndicacao) || 0)) + '"><span class="hint">Quando o benefício é concedido.</span></div>' +
+      '<div class="field' + (isAdmin() ? '' : ' pn-fin') + '"><label for="pn-cconf">Parceiro recebe na entrada</label><input id="pn-cconf" class="fin-valor" inputmode="numeric" value="' + esc(moedaTxt(p && p.comConf || 0)) + '"><span class="hint">Quando a mãe entra com contrato assinado.</span></div>' +
+      '<div class="field' + (isAdmin() ? '' : ' pn-fin') + '"><label for="pn-clib">Parceiro recebe no benefício</label><input id="pn-clib" class="fin-valor" inputmode="numeric" value="' + esc(moedaTxt(p && (p.comLib || p.valorIndicacao) || 0)) + '"><span class="hint">Quando o benefício é concedido.</span></div>' +
       '<div class="field full"><label for="pn-pros">Quem fechou a parceria</label><select id="pn-pros"><option value="">Escritório (direto, sem prospectador)</option>' + pros.map(function(x){ return '<option value="' + esc(x.id) + '"' + (x.id === prSel ? ' selected' : '') + '>' + esc(x.nome) + (x.ativo === false ? ' (pausado)' : '') + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field pn-pc"><label for="pn-pconf">Prospectador recebe na entrada</label><input id="pn-pconf" class="fin-valor" inputmode="numeric" value="' + esc(moedaTxt(p && p.prosConf || 0)) + '"></div>' +
-      '<div class="field pn-pc"><label for="pn-plib">Prospectador recebe no benefício</label><input id="pn-plib" class="fin-valor" inputmode="numeric" value="' + esc(moedaTxt(p && p.prosLib || 0)) + '"></div>' +
+      '<div class="field pn-pc' + (isAdmin() ? '' : ' pn-fin') + '"><label for="pn-pconf">Prospectador recebe na entrada</label><input id="pn-pconf" class="fin-valor" inputmode="numeric" value="' + esc(moedaTxt(p && p.prosConf || 0)) + '"></div>' +
+      '<div class="field pn-pc' + (isAdmin() ? '' : ' pn-fin') + '"><label for="pn-plib">Prospectador recebe no benefício</label><input id="pn-plib" class="fin-valor" inputmode="numeric" value="' + esc(moedaTxt(p && p.prosLib || 0)) + '"></div>' +
       '<div class="field full"><label class="chk"><input id="pn-ativo" type="checkbox"' + (!p || p.ativo !== false ? ' checked' : '') + '> Parceiro ativo</label><span class="hint">Pausado continua com as mães e o histórico, mas sai da lista de ativos.</span></div>';
     var d = parcDialogo(p ? 'Editar parceiro' : 'Novo parceiro', corpo, p ? 'Salvar' : 'Cadastrar parceiro', async function(q){
       var nome = nomeProprio(q('#pn-nome').value.trim()), tipo = q('#pn-tipo').value, rs = nomeProprio(q('#pn-resp').value.trim()), uf = q('#pn-uf').value, cid = nomeProprio(q('#pn-cid').value.trim()), pr = q('#pn-pros').value;
       if (nome.length < 3){ toast('Informe o nome do parceiro.'); q('#pn-nome').focus(); return false; }
-      var emp = !parcPessoa(tipo);
+      var emp = !parcPessoa(tipo), fin = isAdmin();   // supervisor não mexe nos valores: mantém os que o gestor gravou
       await parcGravar(p, { tipoParceiro: tipo, tipo: emp ? 'clinica' : 'pessoa', clinica: emp ? nome : '', nome: emp ? (rs || nome) : nome, contatoNome: rs, documento: q('#pn-doc').value.trim(), telefone: q('#pn-tel').value.trim(),
-        ufParc: uf, regiaoId: uf || (p && p.regiaoId) || '', cidadeParc: cid, regiao: cid, pix: q('#pn-pix').value.trim(), comConf: moedaNum(q('#pn-cconf').value), comLib: moedaNum(q('#pn-clib').value),
-        prospectadorId: pr, prosConf: pr ? moedaNum(q('#pn-pconf').value) : 0, prosLib: pr ? moedaNum(q('#pn-plib').value) : 0, ativo: q('#pn-ativo').checked });
+        ufParc: uf, regiaoId: uf || (p && p.regiaoId) || '', cidadeParc: cid, regiao: cid, pix: q('#pn-pix').value.trim(), comConf: fin ? moedaNum(q('#pn-cconf').value) : (p && p.comConf) || 0, comLib: fin ? moedaNum(q('#pn-clib').value) : (p && (p.comLib || p.valorIndicacao)) || 0,
+        prospectadorId: pr, prosConf: !pr ? 0 : fin ? moedaNum(q('#pn-pconf').value) : (p && p.prosConf) || 0, prosLib: !pr ? 0 : fin ? moedaNum(q('#pn-plib').value) : (p && p.prosLib) || 0, ativo: q('#pn-ativo').checked });
       toast((p ? 'Parceiro atualizado: ' : 'Parceiro cadastrado: ') + nome);
     });
-    var pc = function(){ var tem = !!d.querySelector('#pn-pros').value; d.querySelectorAll('.pn-pc').forEach(function(x){ x.hidden = !tem; }); };
+    var pc = function(){ var tem = !!d.querySelector('#pn-pros').value; d.querySelectorAll('.pn-pc').forEach(function(x){ x.hidden = !tem; }); d.querySelectorAll('.pn-fin').forEach(function(x){ x.hidden = true; }); };
     d.querySelector('#pn-pros').addEventListener('change', pc); pc();
   }
   function abrirProsNovo(p){
-    if (!isAdmin()){ toast('Só o administrador cadastra prospectadores.'); return; }
+    if (!podeCadastrarParc()){ toast('Só o gestor ou o supervisor cadastra prospectadores.'); return; }
     var v = function(k){ return esc(p && p[k] != null ? p[k] : ''); };
     var corpo = '<p class="parcn-nota">Pessoa escolhida pelo escritório que vai às clínicas grandes e fecha a parceria. Pelo aplicativo ela cadastra os parceiros que fechar e acompanha as mães deles.</p>' +
       '<div class="field full"><label for="pp-nome">Nome completo</label><input id="pp-nome" data-nome autocomplete="off" value="' + v('nome') + '"></div>' +
@@ -7280,7 +7280,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var nv = e.target.closest('[data-parcn-novo]'); if (nv){ if (nv.dataset.parcnNovo === 'pros') abrirProsNovo(null); else abrirParcNovo(null); return; }
     var fn = e.target.closest('#parc-novo [data-fn]'); if (fn){ showTab(fn.dataset.fn); return; }
     var ap = e.target.closest('[data-parcn-app]'); if (ap){ var pa = prospById(ap.dataset.parcnApp); if (pa) abrirLinkCampo(pa); return; }
-    var ed = e.target.closest('[data-parcn-edit]') || (isAdmin() && !e.target.closest('button,a,select,input') ? e.target.closest('#parc-novo tr[data-parcn]') : null);
+    var ed = e.target.closest('[data-parcn-edit]') || (podeCadastrarParc() && !e.target.closest('button,a,select,input') ? e.target.closest('#parc-novo tr[data-parcn]') : null);
     if (ed){ var pe = prospById(ed.dataset.parcnEdit || ed.dataset.parcn); if (pe){ if (ehProspectador(pe)) abrirProsNovo(pe); else abrirParcNovo(pe); } }
   });
   document.addEventListener('input', function(e){ if (e.target.id === 'parcn-q'){ parcNQ = e.target.value.trim(); var pos = e.target.selectionStart; renderParcNovo(); var q2 = $('parcn-q'); if (q2){ q2.focus(); try { q2.setSelectionRange(pos, pos); } catch(er){} } } });
@@ -8071,6 +8071,9 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       }).join('');
   }
   function isAdmin(){ return !!(state.me && state.me.funcao === 'admin'); }
+  // supervisor (SQL 63): cadastra e edita parceiros e prospectadores e cria o login deles no aplicativo; valores de repasse continuam só com o gestor
+  function ehSupervisor(){ return !!(state.me && state.me.cargo === 'supervisor'); }
+  function podeCadastrarParc(){ return isAdmin() || ehSupervisor(); }
 
   /* ---------- equipe ---------- */
   var FUNCAO = { admin: 'Gestor', assistente: 'Equipe' };
@@ -9327,8 +9330,8 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     renderContest();
   });
 
-  var CARGOS = { closer: ['Closers', 'Comercial: ligam para as mães e fecham os contratos'], operacional: ['Agentes operacionais', 'Documentos, requerimentos e acompanhamento no INSS'], judicial: ['Agentes judiciais', 'Ações na Justiça, audiências e acompanhamento dos processos'], posvenda: ['Pós-venda', 'Acompanham a cliente depois do contrato e do benefício'], admin: ['Gestores', 'Acesso total ao sistema'] };
-  var CARGOS_ORDEM = ['closer', 'operacional', 'judicial', 'posvenda', 'admin'];
+  var CARGOS = { closer: ['Closers', 'Comercial: ligam para as mães e fecham os contratos'], operacional: ['Agentes operacionais', 'Documentos, requerimentos e acompanhamento no INSS'], judicial: ['Agentes judiciais', 'Ações na Justiça, audiências e acompanhamento dos processos'], posvenda: ['Pós-venda', 'Acompanham a cliente depois do contrato e do benefício'], supervisor: ['Supervisores', 'Cadastram parceiros e prospectadores e criam o acesso deles no aplicativo'], admin: ['Gestores', 'Acesso total ao sistema'] };
+  var CARGOS_ORDEM = ['closer', 'operacional', 'judicial', 'posvenda', 'supervisor', 'admin'];
   function cargoDe(u){ return u && CARGOS[u.cargo] ? u.cargo : (u && u.funcao === 'admin' ? 'admin' : 'operacional'); }
   function renderEquipe(){
     var box = $('eq-list'); if (!box) return;
@@ -11351,7 +11354,7 @@ function tentarParceiro(cpf, senha){
       var pt = await SB.rpc('equipe_precisa_trocar');
       if (pt.data === true || (p.data && p.data.trocar_senha)){ $('auth').hidden = true; await novaSenhaObrigatoria(); }
     }
-    state.me = { email: email, funcao: f.data, nome: (p.data && p.data.nome) || email };
+    state.me = { email: email, funcao: f.data, cargo: (p.data && p.data.cargo) || '', nome: (p.data && p.data.nome) || email };
     document.body.dataset.role = f.data;
     $('me').textContent = state.me.nome + ' · ' + (FUNCAO[f.data] || f.data); $('me-ola').textContent = primeiroNome(state.me.nome); $('me-av').textContent = String(state.me.nome || '?').trim().charAt(0).toUpperCase();
     $('auth').hidden = true; $('app').hidden = false;
