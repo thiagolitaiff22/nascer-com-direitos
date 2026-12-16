@@ -1506,12 +1506,13 @@ html[data-tema="dark"] #perm-tela .perm-bloq{background:#2a1517;border-color:#4a
 <input type="file" id="anexo" accept="image/*,application/pdf" multiple>
 
 <script src="vendor/jspdf.umd.min.js"></script>
+<script src="config.js"></script>
 <script>
 (function(){
   'use strict';
   var APP_VERSAO = 119;
-  // Supabase do Nascer com Direitos: cole aqui os MESMOS endereço e chave pública do config.js (sistema do escritório)
-  var CFG = { url: 'https://rqgaliouhuulycbxxmjd.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxZ2FsaW91aHV1bHljYnh4bWpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE4MjU4OTIsImV4cCI6MjEwNzQwMTg5Mn0.Jgtz27iGOI9Vwt_4EXzbe6xuKEYKt5JjETO6Q9vgAuM' };
+  // endereço e chave pública do Supabase: vêm do config.js (produção no site oficial; modo fictício no site de teste)
+  var CFG = window.QE_CONFIG || (/(^|\.)nascercomdireitos\.com\.br$|^thiagolitaiff22\.github\.io$/.test(location.hostname) ? { url: 'https://rqgaliouhuulycbxxmjd.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxZ2FsaW91aHV1bHljYnh4bWpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE4MjU4OTIsImV4cCI6MjEwNzQwMTg5Mn0.Jgtz27iGOI9Vwt_4EXzbe6xuKEYKt5JjETO6Q9vgAuM' } : { url: 'COLE_AQUI', key: 'COLE_AQUI' });
   var CFG_OK = !/COLE_AQUI/.test(CFG.url + CFG.key);
   // tipo de segurada: 'especial' (rural/pescadora) ou 'urbana' (empregada, contribuinte, desempregada)
   var TIPOS = { especial: 'Rural / pescadora', urbana: 'Urbana / contribuinte' };
@@ -1861,7 +1862,7 @@ html[data-tema="dark"] #perm-tela .perm-bloq{background:#2a1517;border-color:#4a
   window.addEventListener('online', sincronia); window.addEventListener('offline', sincronia);
 
   /* ---------- prospectador: cria o login dos parceiros e vê os números deles ---------- */
-  var SITE = 'https://www.nascercomdireitos.com.br/';
+  var SITE = window.QE_AMBIENTE === 'teste' ? location.origin + '/' : 'https://www.nascercomdireitos.com.br/';   // no site de teste, os links apontam para ele mesmo
   var pp = null;   // { parceiros: [...], atualizado }
   // prospectador que também é parceiro (configuração no sistema) pode alternar entre os dois modos
   // parceiro marcado como "sem ganhos": não vê Meus ganhos nem os marcos de pagamento
@@ -4754,7 +4755,7 @@ html[data-tema="dark"] #perm-tela .perm-bloq{background:#2a1517;border-color:#4a
     if (Pl.App) Pl.App.addListener('resume', function(){ proximo(); carregarPainel(); sincronia(); verificarAtualizacao(); });
   }
   /* ---------- aviso de versão nova: aparece em todos os celulares (Android, iPhone e navegador) ---------- */
-  var SITE_VERSAO = 'https://www.nascercomdireitos.com.br/app/versao.json';
+  var SITE_VERSAO = (window.QE_AMBIENTE === 'teste' ? location.origin + '/' : 'https://www.nascercomdireitos.com.br/') + 'app/versao.json';
   var avisoAtu = null, ultimaChecagem = 0, bloqueioEl = null;
   // versão mínima para enviar cadastros (versao.json › minima): app mais antigo que isso não envia, só atualiza
   function versaoMinima(){ return +lsGet('campo_minima') || 0; }
