@@ -28,7 +28,7 @@ em qualquer outro (site de teste, computador) carrega o `ficticio.js` e o endere
 No site de teste não há login: o sistema abre direto como **Gestor** e o aplicativo como **Supervisor**.
 Para ver como outro perfil, toque no selo **TESTE** e escolha em "Ver como":
 - Sistema: Gestor, Closer, Operacional, Judicial, Pós-venda, Supervisão.
-- Aplicativo: Supervisor, Consultora, Gestor.
+- Aplicativo: Supervisor, Consultora, Gestor, Supervisão geral.
 
 ## O que o modo fictício faz e não faz
 

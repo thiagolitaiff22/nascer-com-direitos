@@ -378,7 +378,7 @@
       return { token: tokenDe(l.prosp_id), trocar: false };
     },
     campo_trocar_senha: function(a){ var pid = donoToken(a.p_token); if (!pid) return { erro: 'Acesso inválido. Entre de novo.' }; var l = loginDe(pid); if (l){ DB.logins[l.usuario].senha = a.p_senha; DB.logins[l.usuario].trocar = false; salvar(); } return { ok: true }; },
-    gestor_app_entrar: function(a, q){ var u = membro(q); if (!u || (u.funcao !== 'admin' && u.cargo !== 'supervisao')) return { erro: 'Este acesso é só para gestores e para a Supervisão geral.' }; return { ok: true, token: tokenDe('gestor:' + u.email), nome: u.nome }; },
+    gestor_app_entrar: function(a, q){ var u = membro(q); if (!u || !u.ativo || (u.funcao !== 'admin' && u.cargo !== 'supervisao')) return { erro: 'Este acesso é só para gestores e para a Supervisão geral.' }; return { ok: true, token: tokenDe('gestor:' + u.email), nome: u.nome }; },
     campo_quem: function(a){
       var pid = donoToken(a.p_token); if (!pid) return null;
       var p = prosp(pid), d = p ? p.data : {}, g = /^gestor:/.test(pid) ? membro(pid.slice(7)) : null;
