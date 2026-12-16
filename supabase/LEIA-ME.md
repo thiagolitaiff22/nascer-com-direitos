@@ -58,3 +58,7 @@ Para conferir: `select jobname, schedule, active from cron.job;`
 ## 5. O que trocar fora desta pasta
 
 Project URL e chave **publishable/anon** (nunca a `service_role`) em `config.js`, `campo.html` (CFG) e `google/campo.gs` (`SUPABASE_URL`/`SUPABASE_KEY`). Em Authentication › URL Configuration, coloque o endereço do site novo.
+
+## 6. Supervisão geral no aplicativo (SQL 65, 16/12/2026)
+
+`65_supervisao_no_app.sql` deixa a Supervisão geral entrar no aplicativo com o mesmo CPF e a mesma senha do sistema, como o gestor já fazia (SQL 59). No aplicativo ela vê a rede inteira e cadastra consultores; os valores de repasse ficam zerados até o gestor definir no sistema. O painel separado do gestor (`gestor.html`) saiu: o endereço só leva ao aplicativo.
