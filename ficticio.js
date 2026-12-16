@@ -558,7 +558,7 @@
   function selo(){
     if (document.getElementById('fic-selo')) return;
     var cs = document.createElement('style');
-    cs.textContent = '#fic-selo{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483646;font:600 11px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
+    cs.textContent = '#fic-selo{position:fixed;left:0;bottom:16px;z-index:2147483646;font:600 11px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
       '#fic-selo>button{all:unset;cursor:pointer;display:block;background:#d9480f;color:#fff;padding:10px 5px;border-radius:0 8px 8px 0;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.08em;box-shadow:0 2px 8px rgba(0,0,0,.25)}' +
       '#fic-painel{position:absolute;left:30px;top:50%;transform:translateY(-50%);width:270px;max-width:80vw;background:#111;color:#fff;border-radius:12px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-weight:400;font-size:12.5px;line-height:1.45}' +
       '#fic-painel b{color:#ffb38a}#fic-painel code{background:#333;padding:1px 4px;border-radius:4px;font-size:12px}#fic-painel ul{margin:6px 0 10px;padding-left:16px}' +

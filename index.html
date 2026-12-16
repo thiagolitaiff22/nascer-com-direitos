@@ -3086,6 +3086,38 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
 /* cadastro rápido (26/11/2026): os três botões do closer numa linha só */
 .rap-acoes{display:flex!important;gap:6px;justify-content:flex-end;flex-wrap:nowrap}
 .rap-acoes .kb-btn{width:auto;flex:none;padding-inline:12px;white-space:nowrap}
+/* 16/12/2026 · menu lateral igual ao do BI do RL (pedido do gestor): uma pílula fininha só com os ícones, flutuando à esquerda,
+   que abre por cima da tela ao passar o mouse (e fecha sozinha ao sair). Os grupos viram linhas finas. O logo foi para o topo.
+   Só no computador; no celular o menu fica como antes. */
+.topo-marca{display:none}
+@media (min-width:1000px){
+  html[data-fx="novo"] .lateral,html[data-fx="novo"] .app.collapsed .lateral{position:fixed;left:8px;top:76px;width:46px !important;height:auto;max-height:calc(100vh - 92px);box-sizing:border-box;padding:4px;border:1px solid var(--line);border-radius:16px;background:hsl(var(--c-lat));overflow-y:auto;overflow-x:hidden;scrollbar-width:none;z-index:60;
+    box-shadow:0 8px 24px -10px rgba(41,24,56,.35);transition:width .2s ease-out .18s,box-shadow .2s ease-out .18s}
+  html[data-fx="novo"] .lateral:hover,html[data-fx="novo"] .lateral:focus-within{width:240px !important;transition-delay:.09s;box-shadow:0 18px 44px -12px rgba(41,24,56,.45)}
+  html[data-fx="novo"]:root[data-theme="dark"] .lateral{box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+  html[data-fx="novo"] .lateral .lat-topo{display:none}
+  html[data-fx="novo"] .lateral .nav,html[data-fx="novo"] .app.collapsed .lateral .nav{padding:0;overflow:visible;gap:0}
+  html[data-fx="novo"] .lateral .nav-lbl,html[data-fx="novo"] .app.collapsed .lateral .nav-lbl{display:block;height:0;padding:0;margin:4px 0;font-size:0;border-top:1px solid var(--line);background:none;overflow:hidden}
+  html[data-fx="novo"] .lateral .nav-lbl:first-child,html[data-fx="novo"] .lateral .nav > .tab:first-child + .nav-lbl[hidden]{display:none}
+  html[data-fx="novo"] .lateral .nav .tab,html[data-fx="novo"] .app.collapsed .lateral .nav .tab{height:30px;margin:0;padding:0;gap:0;border-radius:9px;justify-content:flex-start;font-size:14px;color:var(--ink);width:100%}
+  html[data-fx="novo"] .lateral .nav .tab svg.i{width:36px;height:20px;flex:none;color:var(--ink-2)}
+  html[data-fx="novo"] .lateral .nav .tab span,html[data-fx="novo"] .app.collapsed .lateral .nav .tab span{display:block;padding:0 12px 0 6px;white-space:nowrap;opacity:0;transition:opacity .1s}
+  html[data-fx="novo"] .lateral .nav .tab .nav-n{margin-left:auto;padding:0 10px 0 4px;background:none;font-size:12px;opacity:0;transition:opacity .1s}
+  html[data-fx="novo"] .lateral:hover .nav .tab span,html[data-fx="novo"] .lateral:focus-within .nav .tab span,html[data-fx="novo"] .lateral:hover .nav .tab .nav-n,html[data-fx="novo"] .lateral:focus-within .nav .tab .nav-n{opacity:1;transition:opacity .2s .075s}
+  html[data-fx="novo"] .lateral .nav .tab:hover{background:var(--hover)}
+  html[data-fx="novo"] .lateral .nav .tab[aria-selected="true"]{background:var(--brand-soft);color:var(--primary);font-weight:600}
+  html[data-fx="novo"] .lateral .nav .tab[aria-selected="true"] svg.i{color:var(--primary)}
+  html[data-fx="novo"] .lateral .nav .tab[aria-selected="true"]::before{display:none}
+  html[data-fx="novo"] .lateral .nav .tab[aria-selected="true"] .nav-n{background:none;color:var(--primary)}
+  html[data-fx="novo"] .content{padding-left:84px}
+  html[data-fx="novo"] .topo{padding-left:20px}
+  html[data-fx="novo"] .topo-marca{display:flex;align-items:center;gap:10px;flex:none;margin-right:12px}
+  html[data-fx="novo"] .topo-marca img{width:30px;height:36px;object-fit:contain}
+  html[data-fx="novo"]:root[data-theme="dark"] .topo-marca img{filter:brightness(1.55) saturate(1.05)}
+  html[data-fx="novo"] .topo-marca span{display:flex;flex-direction:column;line-height:1.15}
+  html[data-fx="novo"] .topo-marca b{font-family:"Fraunces",Georgia,serif;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
+  html[data-fx="novo"] .topo-marca small{font-size:11.5px;color:var(--primary);white-space:nowrap}
+}
 </style>
 <script src="vendor/supabase.min.js"></script>
 <script src="config.js"></script>
@@ -3205,6 +3237,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   </aside>
   <div class="main">
     <header class="topo">
+      <div class="topo-marca" aria-hidden="true"><img src="img/logo-nascer-t.png" alt=""><span><b>Nascer com Direitos</b><small>Salário-maternidade</small></span></div>
       <div class="busca-geral">
         <label><svg class="i"><use href="#i-search"/></svg><input id="bg-q" type="search" autocomplete="off" placeholder="Busca geral" aria-label="Buscar cliente em todo o sistema"></label>
         <div class="bg-res" id="bg-res" hidden></div>
