@@ -156,6 +156,26 @@
   function membro(email){ email = String(email || '').toLowerCase(); return tabela('equipe').filter(function(u){ return u.email === email; })[0]; }
   function quemLogado(req){ var a = req.headers.get('authorization') || ''; return emailDoJwt(a.replace(/^Bearer\s+/i, '')); }
 
+
+  /* ---------- entra direto, sem tela de login ---------- */
+  var NO_APP = /campo\.html$/i.test(location.pathname);
+  var PERFIS_SISTEMA = [['gestor', 'Gestor'], ['closer', 'Closer'], ['operacional', 'Operacional'], ['judicial', 'Judicial'], ['posvenda', 'Pós-venda'], ['supervisao', 'Supervisão']];
+  var PERFIS_APP = [['sup-am', 'Supervisor'], ['parc-1', 'Consultora'], ['gestor:gestor@' + DOM, 'Gestor']];
+  var CHAVE_SB = 'sb-' + new URL(BASE).hostname.split('.')[0] + '-auth-token';
+  function perfilSistema(){ return localStorage.getItem('nascer_ficticio_perfil') || 'gestor'; }
+  function perfilApp(){ return localStorage.getItem('nascer_ficticio_perfil_app') || 'sup-am'; }
+  function entrarSistema(u){ localStorage.setItem('nascer_ficticio_perfil', u); localStorage.setItem(CHAVE_SB, JSON.stringify(sessao(u + '@' + DOM))); }
+  function entrarApp(pid){
+    Object.keys(localStorage).forEach(function(k){ if (/^nascer_campo_/.test(k)) localStorage.removeItem(k); });
+    localStorage.setItem('nascer_ficticio_perfil_app', pid);
+    localStorage.setItem('nascer_campo_token', tokenDe(pid)); salvar();
+    if (/^gestor:/.test(pid)){ var g = membro(pid.slice(7)); localStorage.setItem('nascer_campo_gestor_nome', g ? g.nome : 'Gestor'); localStorage.setItem('nascer_campo_aba', 'painel'); }
+  }
+  try {
+    if (NO_APP){ if (!localStorage.getItem('nascer_campo_token')) entrarApp(perfilApp()); }
+    else if (!localStorage.getItem(CHAVE_SB)) entrarSistema(perfilSistema());
+  } catch(e){ console.error(e); }
+
   /* ---------- PostgREST de mentira ---------- */
   function valorCol(row, col){
     var m = col.match(/^(\w+)(?:(->>?)(.+))?$/); if (!m) return row[col];
@@ -284,8 +304,8 @@
   }
 
   /* ---------- funções do banco (rpc) imitadas ---------- */
-  function tokenDe(pid){ var t = 'fic-tok-' + pid; while (t.length < 24) t += '0'; DB.acessos[t] = pid; return t; }
-  function donoToken(tk){ return tk && DB.acessos[tk] ? DB.acessos[tk] : null; }
+  function tokenDe(pid){ var t = 'fic-tok-' + pid; while (t.length < 24) t += '_'; DB.acessos[t] = pid; return t; }
+  function donoToken(tk){ if (!tk) return null; if (DB.acessos[tk]) return DB.acessos[tk]; if (/^fic-tok-/.test(tk)){ var pid = tk.slice(8).replace(/_+$/, ''); if (prosp(pid) || /^gestor:/.test(pid)) return pid; } return null; }
   function prosp(id){ return tabela('prospectadores').filter(function(p){ return p.id === id; })[0]; }
   function cli(id){ return tabela('clientes').filter(function(c){ return c.id === id; })[0]; }
   function loginDe(pid){ var u = Object.keys(DB.logins).filter(function(k){ return DB.logins[k].prosp_id === pid; })[0]; return u ? Object.assign({ usuario: u }, DB.logins[u]) : null; }
@@ -540,17 +560,19 @@
       '#fic-selo>button{all:unset;cursor:pointer;display:block;background:#d9480f;color:#fff;padding:10px 5px;border-radius:0 8px 8px 0;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.08em;box-shadow:0 2px 8px rgba(0,0,0,.25)}' +
       '#fic-painel{position:absolute;left:30px;top:50%;transform:translateY(-50%);width:270px;max-width:80vw;background:#111;color:#fff;border-radius:12px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-weight:400;font-size:12.5px;line-height:1.45}' +
       '#fic-painel b{color:#ffb38a}#fic-painel code{background:#333;padding:1px 4px;border-radius:4px;font-size:12px}#fic-painel ul{margin:6px 0 10px;padding-left:16px}' +
-      '#fic-painel .fic-bt{all:unset;cursor:pointer;display:inline-block;margin:4px 6px 0 0;background:#333;color:#fff;padding:6px 10px;border-radius:8px}#fic-painel .fic-bt:hover{background:#555}';
+      '#fic-painel .fic-bt{all:unset;cursor:pointer;display:inline-block;margin:4px 6px 0 0;background:#333;color:#fff;padding:6px 10px;border-radius:8px}#fic-painel .fic-bt:hover{background:#555}#fic-painel .fic-on{background:#d9480f}';
     document.head.appendChild(cs);
     var s = document.createElement('div'); s.id = 'fic-selo';
     s.innerHTML = '<button type="button" title="Ambiente de teste">TESTE · dados fictícios</button>';
     s.firstChild.onclick = function(){
       var p = document.getElementById('fic-painel'); if (p){ p.remove(); return; }
       p = document.createElement('div'); p.id = 'fic-painel';
+      var lista = NO_APP ? PERFIS_APP : PERFIS_SISTEMA, atual = NO_APP ? perfilApp() : perfilSistema();
       p.innerHTML = '<b>AMBIENTE DE TESTE</b><br>Dados inventados, guardados só neste navegador. Nada vai para o sistema real, o Drive, o WhatsApp ou o ZapSign.' +
-        '<br><br><b>Sistema</b> (index): escolha "Entrar com e-mail" e use o usuário, com qualquer senha:<ul><li><code>gestor</code> (ou CPF <code>390.533.447-05</code>)</li><li><code>closer</code>, <code>operacional</code>, <code>judicial</code>, <code>posvenda</code>, <code>supervisao</code></li></ul>' +
-        '<b>Aplicativo</b> (campo.html), qualquer senha:<ul><li>Supervisor: CPF <code>529.982.247-25</code></li><li>Consultora: CPF <code>111.444.777-35</code></li><li>Gestor: CPF <code>390.533.447-05</code></li></ul>' +
+        '<br><br><b>Ver como</b> (entra direto, sem senha):<div>' + lista.map(function(x){ return '<button type="button" class="fic-bt' + (x[0] === atual ? ' fic-on' : '') + '" data-perfil="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><br>' +
+        (NO_APP ? '<a href="index.html" style="color:#ffb38a">Abrir o sistema</a>' : '<a href="campo.html" style="color:#ffb38a">Abrir o aplicativo</a>') + '<br>' +
         '<button type="button" class="fic-bt" id="fic-zerar">Zerar dados</button><button type="button" class="fic-bt" id="fic-fechar">Fechar</button>';
+      Array.prototype.forEach.call(p.querySelectorAll('[data-perfil]'), function(b){ b.onclick = function(){ if (NO_APP) entrarApp(b.dataset.perfil); else entrarSistema(b.dataset.perfil); location.reload(); }; });
       s.appendChild(p);
       p.querySelector('#fic-fechar').onclick = function(){ p.remove(); };
       p.querySelector('#fic-zerar').onclick = function(){ if (!confirm('Apagar as mudanças feitas no teste e voltar aos dados iniciais?')) return; localStorage.removeItem(CHAVE); location.reload(); };

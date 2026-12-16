@@ -19,15 +19,16 @@ em qualquer outro (site de teste, computador) carrega o `ficticio.js` e o endere
 1. A mudança vai para a branch `teste` (ou um PR para a `teste`).
 2. A Vercel publica sozinha o site de teste em 1 a 2 minutos (só a branch `teste` gera site; as outras são ignoradas).
 3. Abra o site de teste no computador (sistema) e no celular (`/campo.html`, o aplicativo). Um selo laranja
-   **TESTE · dados fictícios** fica na lateral esquerda; tocando nele aparecem os logins de teste.
+   **TESTE · dados fictícios** fica na lateral esquerda; tocando nele você troca de perfil.
 4. Faça o caminho da mudança e procure erros.
 5. Deu certo: PR da `teste` para a `main`. Ao dar merge, o site oficial atualiza.
 
-## Logins de teste (qualquer senha)
+## Sem tela de login
 
-- **Sistema** (index.html), em "Entrar com e-mail": `gestor`, `closer`, `operacional`, `judicial`, `posvenda`, `supervisao`.
-  O gestor também entra com o CPF `390.533.447-05`.
-- **Aplicativo** (campo.html): supervisor CPF `529.982.247-25`, consultora CPF `111.444.777-35`, gestor CPF `390.533.447-05`.
+No site de teste não há login: o sistema abre direto como **Gestor** e o aplicativo como **Supervisor**.
+Para ver como outro perfil, toque no selo **TESTE** e escolha em "Ver como":
+- Sistema: Gestor, Closer, Operacional, Judicial, Pós-venda, Supervisão.
+- Aplicativo: Supervisor, Consultora, Gestor.
 
 ## O que o modo fictício faz e não faz
 
