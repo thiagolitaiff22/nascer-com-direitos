@@ -1,30 +1,33 @@
--- 63 · Supervisor cadastra parceiros e prospectadores (09/12/2026)
--- Pedido: "a Manuela [...] é uma supervisora. Parceiros, consultoras, ela pode cadastrar lá."
--- Novo cargo "supervisor" na equipe (funcao continua 'assistente': não vira administrador).
--- No sistema (BI), o supervisor cadastra e edita parceiros e prospectadores e cria o usuário e a senha deles no aplicativo.
+-- 63 · Supervisão geral cadastra consultores e supervisores (09/12 e 16/12/2026)
+-- Pedido: "a Manuela, supervisora-chefe, geral, não está conseguindo cadastrar consultores e nem supervisores".
+-- Nomes: consultor = parceiro (pessoa) · supervisor = prospectador (tem login no aplicativo e cadastra parceiros na região dele).
+-- Novo cargo "supervisao" (Supervisão geral) na equipe; a funcao continua 'assistente': não vira administradora.
+-- No sistema (BI), a supervisão geral cadastra e edita consultores/parceiros e supervisores e cria o usuário e a senha deles no aplicativo.
 -- Os valores de repasse (quanto o parceiro e o prospectador recebem) continuam só com o gestor.
--- 1) cargo 'supervisor' aceito na tabela equipe
--- 2) pode_cadastrar_parceiros(): administrador ou supervisor ativo
--- 3) campo_link, campo_url_status, campo_login_status e campo_definir_login: liberadas também para o supervisor,
+-- 1) cargo 'supervisao' aceito na tabela equipe
+-- 2) pode_cadastrar_parceiros(): administrador ou supervisão geral ativa
+-- 3) campo_link, campo_url_status, campo_login_status e campo_definir_login: liberadas também para a supervisão geral,
 --    só para parceiros e prospectadores que existem (nunca para o acesso "gestor:" de um administrador)
--- Só troca e acrescenta: não altera nem apaga dados. Pode rodar de novo.
+-- 4) supervisor cadastrado pelo BI sem região: a região passa a ser o estado informado (o aplicativo usa a região
+--    para listar as cidades e para o estado dos parceiros que ele cadastrar)
+-- Só troca funções e completa a região vazia: não apaga dados. Pode rodar de novo.
 
 -- 1) cargo
 alter table public.equipe drop constraint if exists equipe_cargo_check;
 alter table public.equipe add constraint equipe_cargo_check
-  check (cargo is null or cargo in ('closer', 'operacional', 'judicial', 'posvenda', 'supervisor', 'admin'));
+  check (cargo is null or cargo in ('closer', 'operacional', 'judicial', 'posvenda', 'supervisao', 'admin'));
 
--- 2) quem pode cadastrar parceiros e prospectadores
+-- 2) quem pode cadastrar consultores/parceiros e supervisores
 create or replace function public.pode_cadastrar_parceiros()
 returns boolean language sql stable security definer set search_path = public as $$
   select coalesce(public.minha_funcao() = 'admin', false) or exists (
     select 1 from public.equipe q
-    where q.email = lower(coalesce(auth.jwt() ->> 'email', '')) and q.ativo and q.cargo = 'supervisor')
+    where q.email = lower(coalesce(auth.jwt() ->> 'email', '')) and q.ativo and q.cargo = 'supervisao')
 $$;
 revoke all on function public.pode_cadastrar_parceiros() from public, anon;
 grant execute on function public.pode_cadastrar_parceiros() to authenticated;
 
--- o supervisor só mexe no acesso de parceiros e prospectadores cadastrados (o administrador continua sem limite)
+-- a supervisão geral só mexe no acesso de parceiros e prospectadores cadastrados (o administrador continua sem limite)
 create or replace function public.pode_mexer_acesso(p_prosp text)
 returns boolean language sql stable security definer set search_path = public as $$
   select coalesce(public.minha_funcao() = 'admin', false) or (
@@ -40,7 +43,7 @@ create or replace function public.campo_link(p_prosp text, p_novo boolean defaul
 returns text language plpgsql security definer set search_path = public as $$
 declare t text;
 begin
-  if not public.pode_mexer_acesso(p_prosp) then raise exception 'Só o gestor ou o supervisor.'; end if;
+  if not public.pode_mexer_acesso(p_prosp) then raise exception 'Só o gestor ou a supervisão geral.'; end if;
   if p_novo then update public.campo_acessos set ativo = false where prosp_id = p_prosp; end if;
   select token into t from public.campo_acessos where prosp_id = p_prosp and ativo order by criado_em desc limit 1;
   if t is null then
@@ -75,7 +78,7 @@ create or replace function public.campo_definir_login(p_prosp text, p_usuario te
 returns text language plpgsql security definer set search_path = public as $$
 declare u text := lower(trim(coalesce(p_usuario, '')));
 begin
-  if not public.pode_mexer_acesso(p_prosp) then raise exception 'Só o gestor ou o supervisor.'; end if;
+  if not public.pode_mexer_acesso(p_prosp) then raise exception 'Só o gestor ou a supervisão geral.'; end if;
   if u ~ '^[0-9. -]+$' then u := regexp_replace(u, '\D', '', 'g'); end if;
   if u !~ '^[a-z0-9._-]{3,30}$' then raise exception 'Usuário: de 3 a 30 letras ou números, sem espaço nem acento.'; end if;
   if length(coalesce(p_senha, '')) < 6 then raise exception 'A senha precisa ter pelo menos 6 caracteres.'; end if;
@@ -90,10 +93,15 @@ end $$;
 revoke all on function public.campo_definir_login(text, text, text, boolean) from public, anon;
 grant execute on function public.campo_definir_login(text, text, text, boolean) to authenticated;
 
+-- 4) região do supervisor cadastrado pelo BI (estado informado no cadastro)
+update public.prospectadores
+   set data = data || jsonb_build_object('regiaoId', upper(data ->> 'ufParc'))
+ where data ->> 'perfil' = 'prospectador' and coalesce(data ->> 'regiaoId', '') = '' and coalesce(data ->> 'ufParc', '') ~ '^[A-Za-z]{2}$';
+
 -- conferência
-select pg_get_constraintdef(oid) like '%supervisor%' as cargo_ok,
+select pg_get_constraintdef(oid) like '%supervisao%' as cargo_ok,
        position('pode_mexer_acesso' in pg_get_functiondef('public.campo_definir_login(text,text,text,boolean)'::regprocedure)) > 0 as login_ok
 from pg_constraint where conname = 'equipe_cargo_check';
 
--- Para dar o cargo à supervisora (o gestor também pode fazer em Configurações › Equipe › Cargo: Supervisor):
--- update public.equipe set cargo = 'supervisor' where email = '<e-mail de acesso dela>';
+-- Para dar o cargo (o gestor também pode fazer em Configurações › Equipe › Cargo: Supervisão geral):
+-- update public.equipe set cargo = 'supervisao' where email = '<e-mail de acesso dela>';

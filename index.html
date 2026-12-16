@@ -50,6 +50,7 @@
 .me-line{font-size:12px;color:var(--ink-3);display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .me-line b{color:var(--ink-2)}
 [data-role="assistente"] .admin-only{display:none!important}
+body:not([data-cad="sim"]) .cad-only{display:none!important}
 /* ---------- equipe ---------- */
 .eq-list{overflow:hidden}
 .integ{padding:20px;display:flex;flex-direction:column;gap:14px;max-width:460px}
@@ -3196,7 +3197,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
         <div class="tema-seg" role="group" aria-label="Tema"><button type="button" id="tema-claro" aria-label="Tema claro" title="Tema claro"><svg class="i"><use href="#i-sun"/></svg></button><button type="button" id="tema-escuro" aria-label="Tema escuro" title="Tema escuro"><svg class="i"><use href="#i-moon"/></svg></button></div>
         <button type="button" class="topo-sino" id="btn-avisos" title="Avisos: pontos que precisam de atenção" aria-label="Avisos"><svg class="i"><use href="#i-bell"/></svg><b id="avisos-n" class="av-n" hidden></b></button>
         <div class="pop-box"><button type="button" class="topo-add" id="btn-add" aria-haspopup="true" aria-expanded="false">Adicionar<svg class="i"><use href="#i-chev"/></svg></button>
-          <div class="pop" id="pop-add" hidden><button type="button" data-add="parc"><svg class="i"><use href="#i-users"/></svg>Novo parceiro</button><button type="button" class="admin-only" data-add="func"><svg class="i"><use href="#i-gear"/></svg>Novo funcionário</button></div></div>
+          <div class="pop" id="pop-add" hidden><button type="button" data-add="parc"><svg class="i"><use href="#i-users"/></svg>Novo parceiro</button><button type="button" class="cad-only" data-add="consultor"><svg class="i"><use href="#i-users"/></svg>Novo consultor</button><button type="button" class="cad-only" data-add="supervisor"><svg class="i"><use href="#i-users"/></svg>Novo supervisor</button><button type="button" class="admin-only" data-add="func"><svg class="i"><use href="#i-gear"/></svg>Novo funcionário</button></div></div>
         <div class="pop-box"><button type="button" class="topo-user" id="btn-user" aria-haspopup="true" aria-expanded="false"><span class="av" id="me-av">E</span><span class="ola">Olá, <b id="me-ola"></b></span><svg class="i"><use href="#i-chev"/></svg></button>
           <div class="pop" id="pop-user" hidden><p class="pop-nome" id="me"></p><small id="sync">Conectando à base…</small><button type="button" id="btn-senha"><svg class="i"><use href="#i-chave"/></svg>Alterar senha</button><button type="button" id="btn-recup" hidden><svg class="i"><use href="#i-mail"/></svg>E-mail de recuperação</button><button type="button" id="btn-sair"><svg class="i"><use href="#i-sair"/></svg>Sair</button></div></div>
       </div>
@@ -4007,7 +4008,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       <div class="field full" id="fe-recup-box" hidden><label for="fe-recup">E-mail para recuperar a senha</label><input id="fe-recup" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nome@exemplo.com.br"><span class="hint">A pessoa continua entrando com o CPF. Se esquecer a senha, toca em <b>Esqueci a senha</b> e o link para criar outra chega neste e-mail.</span></div>
       <div class="field full" id="fe-email-box"><label for="fe-email">Usuário antigo (só para quem já tinha acesso por nome)</label><input id="fe-email" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex.: thiago ou nome.sobrenome"><span class="hint">É com este usuário e a senha abaixo que o funcionário entra no sistema. Pode usar um e-mail, se preferir.</span></div>
       <div class="field full" id="fe-senha-wrap"><label for="fe-senha" id="fe-senha-lbl">Nova senha (opcional)</label><input id="fe-senha" name="nova-senha-equipe" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="Em branco = senha padrão 123456 (a pessoa troca no 1º acesso)"><span class="hint" id="fe-senha-dica">Só números (mínimo de 6). O próprio funcionário pode trocar depois, em Alterar senha.</span></div>
-      <div class="field"><label for="fe-funcao">Cargo</label><select id="fe-funcao"><option value="closer">Closer · liga e fecha contratos</option><option value="operacional">Agente Operacional · documentos e requerimentos</option><option value="judicial">Agente Judicial · ações e processos</option><option value="posvenda">Pós-venda · acompanha a cliente depois do contrato</option><option value="supervisor">Supervisor · cadastra parceiros e prospectadores</option><option value="admin">Gestor · acesso total</option></select></div>
+      <div class="field"><label for="fe-funcao">Cargo</label><select id="fe-funcao"><option value="closer">Closer · liga e fecha contratos</option><option value="operacional">Agente Operacional · documentos e requerimentos</option><option value="judicial">Agente Judicial · ações e processos</option><option value="posvenda">Pós-venda · acompanha a cliente depois do contrato</option><option value="supervisao">Supervisão geral · cadastra consultores e supervisores</option><option value="admin">Gestor · acesso total</option></select></div>
       <div class="field"><label for="fe-ativo">Acesso</label><select id="fe-ativo"><option value="sim">Ativo</option><option value="nao">Bloqueado</option></select></div>
       <div class="field full" id="fe-estados-box"><label>Estados do gestor (só no painel do gestor do celular)</label><div id="fe-estados" class="rs-lista"></div><span class="hint">No sistema (BI) todos os gestores veem todos os estados. Esta marcação só limita o painel do gestor no celular. Sem nenhum marcado, ele vê todos.</span></div>
     </div>
@@ -7209,13 +7210,15 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var agora = new Date().toISOString(); campos.atualizadoEm = agora;
     var base = p ? Object.assign({}, p) : { criadoEm: agora, criadoPor: 'escritorio', palavrasEndereco: [] }; delete base.id;
     var data = Object.assign(base, campos);
-    if (state.db) await pcol().doc(p ? p.id : undefined).set(data);
-    else { if (p) Object.assign(p, campos); else state.prosp = state.prosp.concat([Object.assign({ id: 'mp' + (++memId) }, data)]); render(); }
+    if (state.db){ var ref = pcol().doc(p ? p.id : undefined); await ref.set(data); return ref.id; }
+    else { var nid = p ? p.id : 'mp' + (++memId); if (p) Object.assign(p, campos); else state.prosp = state.prosp.concat([Object.assign({ id: nid }, data)]); render(); return nid; }
   }
+  // depois de cadastrar, já abre o usuário e a senha do aplicativo (o login é o CPF)
+  function abrirAcessoNovo(id, nome, tel, doc){ if (!SB || !id) return; setTimeout(function(){ abrirLinkCampo(prospById(id) || { id: id, nome: nome, telefone: tel, documento: doc }); }, 300); }
   function campoUf(id, uf){ return '<select id="' + id + '"><option value="">Escolha</option>' + UFS.map(function(u){ return '<option' + (u === uf ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select>'; }
-  function abrirParcNovo(p){
-    if (!podeCadastrarParc()){ toast('Só o gestor ou o supervisor cadastra parceiros.'); return; }
-    var v = function(k){ return esc(p && p[k] != null ? p[k] : ''); }, t = p ? parcTipo(p) : 'clinica';
+  function abrirParcNovo(p, tipoPadrao){
+    if (!podeCadastrarParc()){ toast('Só o gestor ou a supervisão geral cadastra parceiros e consultores.'); return; }
+    var v = function(k){ return esc(p && p[k] != null ? p[k] : ''); }, t = p ? parcTipo(p) : tipoPadrao || 'clinica';
     var resp = p ? (p.contatoNome != null ? p.contatoNome : (p.tipo === 'clinica' && p.nome !== p.clinica ? p.nome : '')) : '';
     var pros = state.prosp.filter(ehProspectador).sort(function(a, b){ return String(a.nome || '').localeCompare(String(b.nome || ''), 'pt'); }), prSel = p ? p.prospectadorId || '' : '';
     var corpo = '<p class="parcn-nota">Parceiro grande que indica mães, em qualquer estado. O prospectador também pode cadastrar pelo aplicativo.</p>' +
@@ -7237,22 +7240,23 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       var nome = nomeProprio(q('#pn-nome').value.trim()), tipo = q('#pn-tipo').value, rs = nomeProprio(q('#pn-resp').value.trim()), uf = q('#pn-uf').value, cid = nomeProprio(q('#pn-cid').value.trim()), pr = q('#pn-pros').value;
       if (nome.length < 3){ toast('Informe o nome do parceiro.'); q('#pn-nome').focus(); return false; }
       var emp = !parcPessoa(tipo), fin = isAdmin();   // supervisor não mexe nos valores: mantém os que o gestor gravou
-      await parcGravar(p, { tipoParceiro: tipo, tipo: emp ? 'clinica' : 'pessoa', clinica: emp ? nome : '', nome: emp ? (rs || nome) : nome, contatoNome: rs, documento: q('#pn-doc').value.trim(), telefone: q('#pn-tel').value.trim(),
+      var nid = await parcGravar(p, { tipoParceiro: tipo, tipo: emp ? 'clinica' : 'pessoa', clinica: emp ? nome : '', nome: emp ? (rs || nome) : nome, contatoNome: rs, documento: q('#pn-doc').value.trim(), telefone: q('#pn-tel').value.trim(),
         ufParc: uf, regiaoId: uf || (p && p.regiaoId) || '', cidadeParc: cid, regiao: cid, pix: q('#pn-pix').value.trim(), comConf: fin ? moedaNum(q('#pn-cconf').value) : (p && p.comConf) || 0, comLib: fin ? moedaNum(q('#pn-clib').value) : (p && (p.comLib || p.valorIndicacao)) || 0,
         prospectadorId: pr, prosConf: !pr ? 0 : fin ? moedaNum(q('#pn-pconf').value) : (p && p.prosConf) || 0, prosLib: !pr ? 0 : fin ? moedaNum(q('#pn-plib').value) : (p && p.prosLib) || 0, ativo: q('#pn-ativo').checked });
-      toast((p ? 'Parceiro atualizado: ' : 'Parceiro cadastrado: ') + nome);
+      toast((p ? 'Parceiro atualizado: ' : 'Parceiro cadastrado: ') + nome + (p ? '' : '. Agora crie o acesso dele no aplicativo.'));
+      if (!p) abrirAcessoNovo(nid, nome, q('#pn-tel').value.trim(), q('#pn-doc').value.trim());
     });
     var pc = function(){ var tem = !!d.querySelector('#pn-pros').value; d.querySelectorAll('.pn-pc').forEach(function(x){ x.hidden = !tem; }); d.querySelectorAll('.pn-fin').forEach(function(x){ x.hidden = true; }); };
     d.querySelector('#pn-pros').addEventListener('change', pc); pc();
   }
   function abrirProsNovo(p){
-    if (!podeCadastrarParc()){ toast('Só o gestor ou o supervisor cadastra prospectadores.'); return; }
+    if (!podeCadastrarParc()){ toast('Só o gestor ou a supervisão geral cadastra supervisores.'); return; }
     var v = function(k){ return esc(p && p[k] != null ? p[k] : ''); };
     var corpo = '<p class="parcn-nota">Pessoa escolhida pelo escritório que vai às clínicas grandes e fecha a parceria. Pelo aplicativo ela cadastra os parceiros que fechar e acompanha as mães deles.</p>' +
       '<div class="field full"><label for="pp-nome">Nome completo</label><input id="pp-nome" data-nome autocomplete="off" value="' + v('nome') + '"></div>' +
       '<div class="field"><label for="pp-doc">CPF</label><input id="pp-doc" data-doc inputmode="numeric" class="tnum" value="' + v('documento') + '" placeholder="000.000.000-00"></div>' +
       '<div class="field"><label for="pp-tel">Telefone / WhatsApp</label><input id="pp-tel" data-tel inputmode="tel" class="tnum" value="' + v('telefone') + '" placeholder="(92) 00000-0000"></div>' +
-      '<div class="field"><label for="pp-uf">Estado onde mora</label>' + campoUf('pp-uf', p ? String(p.ufParc || '').toUpperCase() : '') + '</div>' +
+      '<div class="field"><label for="pp-uf">Estado onde atua</label>' + campoUf('pp-uf', p ? String(p.ufParc || p.regiaoId || '').toUpperCase().slice(0, 2) : '') + '</div>' +
       '<div class="field"><label for="pp-cid">Cidade</label><input id="pp-cid" data-nome autocomplete="off" value="' + esc(p ? p.cidadeParc || '' : '') + '"></div>' +
       '<div class="field full"><label for="pp-pix">Chave Pix (para os ganhos)</label><input id="pp-pix" autocomplete="off" value="' + v('pix') + '"></div>' +
       '<div class="field full"><label class="chk"><input id="pp-tambem" type="checkbox"' + (p && p.tambemParceiro ? ' checked' : '') + '> Também indica mães direto</label><span class="hint">No aplicativo ele passa a poder alternar entre cadastrar parceiros e cadastrar mães.</span></div>' +
@@ -7264,12 +7268,14 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     corpo += '<div class="field full"><label for="pp-gestor">Gestor responsável</label><select id="pp-gestor"><option value="">Nenhum (escritório)</option>' +
       gestores.map(function(u){ var em = String(u.email).toLowerCase(); return '<option value="' + esc(em) + '"' + (em === gAtual ? ' selected' : '') + '>' + esc(u.nome || em) + '</option>'; }).join('') +
       '</select><span class="hint">O gestor acompanha pelo aplicativo este prospectador, os parceiros dele e as mães que vierem por eles.</span></div>';
-    parcDialogo(p ? 'Editar prospectador' : 'Novo prospectador', corpo, p ? 'Salvar' : 'Cadastrar prospectador', async function(q){
+    parcDialogo(p ? 'Editar supervisor (prospectador)' : 'Novo supervisor (prospectador)', corpo, p ? 'Salvar' : 'Cadastrar supervisor', async function(q){
       var nome = nomeProprio(q('#pp-nome').value.trim()), uf = q('#pp-uf').value, cid = nomeProprio(q('#pp-cid').value.trim());
       if (nome.length < 3){ toast('Informe o nome do prospectador.'); q('#pp-nome').focus(); return false; }
-      await parcGravar(p, { perfil: 'prospectador', tipo: 'pessoa', clinica: '', nome: nome, documento: q('#pp-doc').value.trim(), telefone: q('#pp-tel').value.trim(), ufParc: uf, cidadeParc: cid,
-        regiaoId: p ? p.regiaoId || '' : '', regiao: cid, pix: q('#pp-pix').value.trim(), tambemParceiro: q('#pp-tambem').checked, ativo: q('#pp-ativo').checked, gestorEmail: q('#pp-gestor') ? q('#pp-gestor').value : '' });
-      toast((p ? 'Prospectador atualizado: ' : 'Prospectador cadastrado: ') + nome + (p ? '' : '. Agora clique em Aplicativo para criar o login dele.'));
+      if (!uf){ toast('Escolha o estado: o supervisor cadastra parceiros nas cidades desse estado.'); q('#pp-uf').focus(); return false; }
+      var nid = await parcGravar(p, { perfil: 'prospectador', tipo: 'pessoa', clinica: '', nome: nome, documento: q('#pp-doc').value.trim(), telefone: q('#pp-tel').value.trim(), ufParc: uf, cidadeParc: cid,
+        regiaoId: uf, regiao: cid, pix: q('#pp-pix').value.trim(), tambemParceiro: q('#pp-tambem').checked, ativo: q('#pp-ativo').checked, gestorEmail: q('#pp-gestor') ? q('#pp-gestor').value : '' });
+      toast((p ? 'Supervisor atualizado: ' : 'Supervisor cadastrado: ') + nome + (p ? '' : '. Agora crie o acesso dele no aplicativo.'));
+      if (!p) abrirAcessoNovo(nid, nome, q('#pp-tel').value.trim(), q('#pp-doc').value.trim());
     });
   }
   document.addEventListener('click', function(e){
@@ -7851,6 +7857,8 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var b = e.target.closest('[data-add]'); if (!b) return; fecharPops();
     if (b.dataset.add === 'cad') openForm(null);
     else if (b.dataset.add === 'parc'){ showTab('g'); if (fluxoVista === 'novo') abrirParcNovo(null); else openProsp(null); }
+    else if (b.dataset.add === 'consultor'){ showTab('g'); parcAba = 'parc'; renderParcNovo(); abrirParcNovo(null, 'pessoa'); }
+    else if (b.dataset.add === 'supervisor'){ showTab('g'); parcAba = 'pros'; renderParcNovo(); abrirProsNovo(null); }
     else if (b.dataset.add === 'func'){ showTab('e'); $('btn-eq-novo').click(); }
   });
   $('pop-user').addEventListener('click', function(){ fecharPops(); });
@@ -8071,8 +8079,8 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       }).join('');
   }
   function isAdmin(){ return !!(state.me && state.me.funcao === 'admin'); }
-  // supervisor (SQL 63): cadastra e edita parceiros e prospectadores e cria o login deles no aplicativo; valores de repasse continuam só com o gestor
-  function ehSupervisor(){ return !!(state.me && state.me.cargo === 'supervisor'); }
+  // supervisão geral (SQL 63): cadastra e edita consultores (parceiros) e supervisores (prospectadores) e cria o login deles no aplicativo; valores de repasse continuam só com o gestor
+  function ehSupervisor(){ return !!(state.me && state.me.cargo === 'supervisao'); }
   function podeCadastrarParc(){ return isAdmin() || ehSupervisor(); }
 
   /* ---------- equipe ---------- */
@@ -8730,7 +8738,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       if (lg.error){ $('cp-login-status').textContent = 'Rode o arquivo supabase/13_login_app.sql no Supabase para liberar usuário e senha.'; $('cp-usuario').value = ''; }
       else if (lg.data){ $('cp-usuario').value = /^\d{11}$/.test(lg.data.usuario) ? cpfMasc(lg.data.usuario) : lg.data.usuario; $('cp-senha').value = lg.data.senha || ''; cpSenhaNova = lg.data.senha || '';
         $('cp-login-status').textContent = 'Acesso ativo: usuário ' + lg.data.usuario + (lg.data.senha ? '' : '. Senha salva antes desta versão: gere ou digite uma nova e clique em Salvar para ela aparecer aqui') + '.'; }
-      else { $('cp-usuario').value = p.cpf ? cpfMasc(p.cpf) : ''; $('cp-senha').value = '123456'; $('cp-login-status').textContent = 'Ainda sem usuário e senha. A senha padrão é 123456: a pessoa cria a dela no primeiro acesso. Confira o usuário e clique em Salvar.'; }
+      else { var cpfP = String(p.cpf || p.documento || '').replace(/\D/g, ''); $('cp-usuario').value = cpfP.length === 11 ? cpfMasc(cpfP) : ''; $('cp-senha').value = '123456'; $('cp-login-status').textContent = 'Ainda sem usuário e senha. A senha padrão é 123456: a pessoa cria a dela no primeiro acesso. Confira o usuário e clique em Salvar.'; }
       if (!$('dlg-campo').open) $('dlg-campo').showModal();
       if (novo) toast('Link novo gerado. O antigo não funciona mais.');
     } catch(err){ toast(errMsg(err)); }
@@ -9330,8 +9338,8 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     renderContest();
   });
 
-  var CARGOS = { closer: ['Closers', 'Comercial: ligam para as mães e fecham os contratos'], operacional: ['Agentes operacionais', 'Documentos, requerimentos e acompanhamento no INSS'], judicial: ['Agentes judiciais', 'Ações na Justiça, audiências e acompanhamento dos processos'], posvenda: ['Pós-venda', 'Acompanham a cliente depois do contrato e do benefício'], supervisor: ['Supervisores', 'Cadastram parceiros e prospectadores e criam o acesso deles no aplicativo'], admin: ['Gestores', 'Acesso total ao sistema'] };
-  var CARGOS_ORDEM = ['closer', 'operacional', 'judicial', 'posvenda', 'supervisor', 'admin'];
+  var CARGOS = { closer: ['Closers', 'Comercial: ligam para as mães e fecham os contratos'], operacional: ['Agentes operacionais', 'Documentos, requerimentos e acompanhamento no INSS'], judicial: ['Agentes judiciais', 'Ações na Justiça, audiências e acompanhamento dos processos'], posvenda: ['Pós-venda', 'Acompanham a cliente depois do contrato e do benefício'], supervisao: ['Supervisão geral', 'Cadastram consultores (parceiros) e supervisores (prospectadores) e criam o acesso deles no aplicativo'], admin: ['Gestores', 'Acesso total ao sistema'] };
+  var CARGOS_ORDEM = ['closer', 'operacional', 'judicial', 'posvenda', 'supervisao', 'admin'];
   function cargoDe(u){ return u && CARGOS[u.cargo] ? u.cargo : (u && u.funcao === 'admin' ? 'admin' : 'operacional'); }
   function renderEquipe(){
     var box = $('eq-list'); if (!box) return;
@@ -11356,6 +11364,7 @@ function tentarParceiro(cpf, senha){
     }
     state.me = { email: email, funcao: f.data, cargo: (p.data && p.data.cargo) || '', nome: (p.data && p.data.nome) || email };
     document.body.dataset.role = f.data;
+    document.body.dataset.cad = (f.data === 'admin' || state.me.cargo === 'supervisao') ? 'sim' : '';
     $('me').textContent = state.me.nome + ' · ' + (FUNCAO[f.data] || f.data); $('me-ola').textContent = primeiroNome(state.me.nome); $('me-av').textContent = String(state.me.nome || '?').trim().charAt(0).toUpperCase();
     $('auth').hidden = true; $('app').hidden = false;
     try { var sv = sessionStorage.getItem('qe-view'); showTab(sv && VIEWS[sv] ? sv : state.view || 'b'); } catch(e){ showTab(state.view || 'b'); }
