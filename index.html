@@ -3086,6 +3086,117 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
 /* cadastro rápido (26/11/2026): os três botões do closer numa linha só */
 .rap-acoes{display:flex!important;gap:6px;justify-content:flex-end;flex-wrap:nowrap}
 .rap-acoes .kb-btn{width:auto;flex:none;padding-inline:12px;white-space:nowrap}
+/* 16/12/2026 · layout no padrão do BI do RL (aprovado no canvas "layout novo por etapa"): menu com linhas de 40px, grupos em letra normal,
+   item ativo com fundo roxo-claro arredondado; topo branco com linha embaixo; área de trabalho cinza-clara para os cartões brancos se destacarem.
+   Vale só no computador; no celular fica como antes. */
+@media (min-width:1000px){
+  html[data-fx="novo"] .app:not(.collapsed) .lateral{width:240px}
+  html[data-fx="novo"] .lat-topo{min-height:64px;padding:6px 10px 6px 16px}
+  html[data-fx="novo"] .brand b{font-size:15px;font-weight:700}
+  html[data-fx="novo"] .brand span{font-size:12px}
+  html[data-fx="novo"] .nav{padding:6px 12px 12px}
+  html[data-fx="novo"] .nav-lbl{padding:0 12px 6px;margin-top:16px;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-3)}
+  html[data-fx="novo"] .nav .tab{height:40px;padding:0 12px;margin:1px 0;border-radius:10px;font-size:15px;gap:12px;color:var(--ink)}
+  html[data-fx="novo"] .nav .tab svg.i{width:19px;height:19px;color:var(--ink-3)}
+  html[data-fx="novo"] .nav .tab[aria-selected="true"]{background:var(--brand-soft);color:var(--primary);font-weight:600}
+  html[data-fx="novo"] .nav .tab[aria-selected="true"] svg.i{color:var(--primary)}
+  html[data-fx="novo"] .nav .tab .nav-n,html[data-fx="novo"] .nav .tab[aria-selected="true"] .nav-n{background:none;font-size:12px;font-weight:500;color:var(--ink-3);padding:0 0 0 8px}
+  html[data-fx="novo"] .app.collapsed .nav{padding:6px 4px}
+  html[data-fx="novo"] .app.collapsed .nav .tab{padding:0;justify-content:center}
+  html[data-fx="novo"] .topo{height:60px;border-bottom:1px solid var(--line);padding:0 28px}
+  html[data-fx="novo"]:root:not([data-theme="dark"]) .main{background:hsl(270 20% 97%)}
+  html[data-fx="novo"]:root:not([data-theme="dark"]) .topo{background:#fff}
+}
+/* 16/12/2026 · Dashboard no padrão do BI do RL: anel da meta, cartões com ícone redondo, funil em setas, rosca e ranking */
+:root{--rl-trilho:hsl(var(--c-sec));--rl-s1:hsl(var(--c-pri));--rl-s2:hsl(187 60% 38%);--rl-s3:hsl(38 80% 48%);--rl-s4:hsl(var(--c-fg)/.25);--rl-seta:hsl(var(--c-sec))}
+:root[data-theme="dark"]{--rl-seta:hsl(var(--c-sec)/.9)}
+.rl-c{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.rl-g1{display:grid;grid-template-columns:minmax(230px,260px) minmax(0,1fr);gap:16px;margin:4px 0 16px}
+.rl-dir{display:flex;flex-direction:column;gap:16px;min-width:0}
+.rl-meta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.rl-meta-t{margin:0;font-size:13px;font-weight:600;color:var(--ink-2)}
+.rl-meta-a{position:relative;width:150px;height:150px}
+.rl-anel{width:150px;height:150px}
+.rl-anel-f{fill:none;stroke:var(--rl-trilho);stroke-width:12}
+.rl-anel-v{fill:none;stroke:var(--primary);stroke-width:12;stroke-linecap:round}
+.rl-meta-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rl-meta-n b{font-size:34px;font-weight:700;color:var(--ink);line-height:1.1}
+.rl-meta-n span{font-size:13px;color:var(--ink-3)}
+.rl-selo{margin:4px 0 0;display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.rl-selo i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.rl-selo.at{color:hsl(34 70% 38%);background:hsl(38 90% 50%/.14)}
+.rl-selo.ok{color:var(--green);background:var(--green-soft)}
+:root[data-theme="dark"] .rl-selo.at{color:hsl(38 85% 62%)}
+.rl-meta-s{margin:0;font-size:13px;color:var(--ink-2)}
+.rl-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rl-card{display:flex;align-items:center;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+.rl-card:hover{border-color:var(--line-2)}
+.rl-card:not([data-fn]){cursor:default}
+.rl-ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.rl-ic .i{width:20px;height:20px}
+.rl-azul{background:hsl(217 82% 46%/.12);color:hsl(217 70% 45%)}
+.rl-ambar{background:hsl(38 90% 50%/.14);color:hsl(34 70% 40%)}
+.rl-verde{background:var(--green-soft);color:var(--green)}
+.rl-verm{background:var(--red-soft);color:var(--red)}
+:root[data-theme="dark"] .rl-azul{color:hsl(214 80% 68%)}
+:root[data-theme="dark"] .rl-ambar{color:hsl(38 85% 62%)}
+.rl-card-t{display:flex;flex-direction:column;min-width:0}
+.rl-card-r{font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl-card-t b{font-size:24px;font-weight:700;line-height:1.25}
+.rl-card-s{font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl-card-s em{font-style:normal;color:var(--red);font-weight:600}
+.rl-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:16px}
+.rl-h h2{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.rl-h > span{font-size:13px;color:var(--ink-3)}
+.rl-lk{margin-left:auto;border:0;background:none;color:var(--primary);font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.rl-lk .i{width:15px;height:15px}
+.rl-funil{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.rl-seta{position:relative;height:72px;background:var(--rl-seta);display:flex;flex-direction:column;justify-content:center;padding:0 8px 0 24px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);min-width:0}
+.rl-seta.prim{padding-left:16px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);border-radius:10px 0 0 10px}
+.rl-seta.fim{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,16px 50%);border-radius:0 10px 10px 0;background:hsl(152 50% 42%);color:#fff}
+.rl-seta.dest{background:var(--primary);color:var(--on-primary)}
+.rl-seta b{font-size:24px;font-weight:700;line-height:1.1}
+.rl-seta span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.rl-pcs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.rl-pcs span{font-size:13px;color:var(--ink-2);text-align:left;transform:translateX(-50%);white-space:nowrap}
+.rl-pcs span.gar{color:hsl(34 75% 40%);font-weight:600}
+:root[data-theme="dark"] .rl-pcs span.gar{color:hsl(38 85% 62%)}
+.rl-g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:22px}
+.rl-perfil{display:flex;align-items:center;gap:22px}
+.rl-rosca{position:relative;width:130px;height:130px;flex:none}
+.rl-rosca svg{width:130px;height:130px}
+.rl-rosca-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rl-rosca-c b{font-size:24px;font-weight:700;color:var(--ink)}
+.rl-rosca-c small{font-size:11.5px;color:var(--ink-3)}
+.rl-leg{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.rl-leg li{display:grid;grid-template-columns:10px minmax(0,1fr) 36px 100px;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.rl-leg i{width:10px;height:10px;border-radius:50%}
+.rl-leg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl-leg b{text-align:right;font-weight:600}
+.rl-leg small{font-size:13px;color:var(--ink-3)}
+.rl-seg{margin-left:auto;display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:hsl(var(--c-sec)/.8)}
+.rl-seg button{height:32px;padding:0 12px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;color:var(--ink-3);cursor:pointer}
+.rl-seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.rl-rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.rl-rank li{display:grid;grid-template-columns:28px 36px minmax(0,1fr) minmax(80px,150px) 64px;align-items:center;gap:10px}
+.rl-pos{font-size:14px;font-weight:600;color:var(--ink-2)}
+.rl-av{width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--primary);font-size:12px;font-weight:700;display:grid;place-items:center}
+.rl-nm{display:flex;flex-direction:column;min-width:0}
+.rl-nm b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl-nm small{font-size:12.5px;color:var(--ink-3)}
+.rl-bar{height:6px;border-radius:3px;background:var(--rl-trilho);overflow:hidden}
+.rl-bar i{display:block;height:100%;border-radius:3px;background:var(--primary)}
+.rl-val{font-size:13px;color:var(--ink-3);text-align:right;white-space:nowrap}
+.rl-val b{font-size:15px;color:var(--ink)}
+.rl-vazio{margin:0;font-size:13px;color:var(--ink-3)}
+.pn-meta-box{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.pn-meta-btn{height:36px;display:inline-flex;align-items:center;gap:6px}
+.pn-meta-btn .i{width:16px;height:16px}
+#pn-meta-inp{width:80px;height:36px;border:1px solid var(--line-2);border-radius:8px;padding:0 8px;font:inherit;background:var(--panel);color:var(--ink)}
+html[data-fx="novo"] .dn-h1{font-size:26px;font-weight:700}
+html[data-fx="novo"] .pn-topo .dn-h1-ico{display:none}
+@media (max-width:1180px){.rl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.rl-g2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.rl-g1{grid-template-columns:minmax(0,1fr)}.rl-funil,.rl-pcs{grid-template-columns:repeat(4,minmax(0,1fr))}.rl-pcs{display:none}}
 </style>
 <script src="vendor/supabase.min.js"></script>
 <script src="config.js"></script>
@@ -3122,6 +3233,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M10.6 5.1A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.9M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
   <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 13-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></symbol>
   <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
@@ -7587,6 +7699,78 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var w = Math.floor(l.clientWidth); if (!w) return;
     pnLarg = w; l.innerHTML = pnLinhas(pnSerie, Math.max(300, w));
   }
+  // ===== Dashboard no padrão do BI do RL (16/12/2026, pedido do gestor com o print do Dashboard do RL) =====
+  // Em cima: anel da meta de contratos do mês, 4 cartões com ícone redondo e o funil em setas (do cadastro ao benefício, com o gargalo).
+  // Embaixo: rosca do perfil das mães e o ranking dos closers (ou dos parceiros). Os blocos antigos de análise continuam abaixo.
+  var pnRank = 'pessoas', pnMetaAberta = false;
+  function pnMeta(){ var v = Number(lerGuardado('nascer-meta-contratos', 30)); return v > 0 ? v : 30; }
+  function rlAnel(feito, meta){
+    var r = 62, c = 2 * Math.PI * r, p = Math.max(0, Math.min(1, meta ? feito / meta : 0));
+    return '<svg class="rl-anel" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="' + r + '" class="rl-anel-f"/>' +
+      '<circle cx="75" cy="75" r="' + r + '" class="rl-anel-v" stroke-dasharray="' + (c * p).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 75 75)"/></svg>';
+  }
+  function rlRosca(partes, total, centro, rot){
+    var r = 46, c = 2 * Math.PI * r, ac = 0;
+    var arcos = partes.filter(function(p){ return p.n > 0; }).map(function(p){ var l = total ? p.n / total * c : 0, s = '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="var(' + p.cor + ')" stroke-width="18" stroke-dasharray="' + Math.max(0, l - 2).toFixed(1) + ' ' + c.toFixed(1) + '" stroke-dashoffset="' + (-ac).toFixed(1) + '" transform="rotate(-90 60 60)"/>'; ac += l; return s; }).join('');
+    return '<div class="rl-rosca"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="' + r + '" fill="none" stroke="var(--rl-trilho)" stroke-width="18"/>' + arcos + '</svg><div class="rl-rosca-c"><b>' + pnNum(centro) + '</b><small>' + esc(rot) + '</small></div></div>';
+  }
+  function rlCard(ic, tom, rot, val, sub, fn){
+    return '<button type="button" class="rl-card"' + (fn ? ' data-fn="' + fn + '"' : '') + '><span class="rl-ic rl-' + tom + '">' + svgI(ic) + '</span><span class="rl-card-t"><span class="rl-card-r">' + esc(rot) + '</span><b class="tnum">' + val + '</b><span class="rl-card-s">' + sub + '</span></span></button>';
+  }
+  function rlTopo(rows, ent, j){
+    var hoje = iso(new Date()), ontD = new Date(); ontD.setDate(ontD.getDate() - 1); var ontem = iso(ontD);
+    var dCt = function(r){ return pnDia(r.contratoEm); };
+    // meta do mês: contratos assinados no mês corrente
+    var mes = hoje.slice(0, 7), dia = +hoje.slice(8, 10), fimMes = new Date(+hoje.slice(0, 4), +hoje.slice(5, 7), 0).getDate();
+    var feitos = state.rows.filter(function(r){ return String(dCt(r) || '').slice(0, 7) === mes; }).length, meta = pnMeta();
+    var ritmo = Math.round(feitos / Math.max(1, dia) * fimMes), falta = Math.max(0, meta - feitos), porDia = falta ? (falta / Math.max(1, fimMes - dia + 1)) : 0;
+    var noRitmo = ritmo >= meta;
+    var html = '<div class="rl-g1"><section class="rl-c rl-meta"><p class="rl-meta-t">Meta de contratos do mês</p><div class="rl-meta-a">' + rlAnel(feitos, meta) + '<div class="rl-meta-n"><b class="tnum">' + pnNum(feitos) + '</b><span>de ' + pnNum(meta) + ' contratos</span></div></div>' +
+      '<p class="rl-selo ' + (noRitmo ? 'ok' : 'at') + '"><i></i>' + (feitos >= meta ? 'Meta batida' : noRitmo ? 'No ritmo · ' + pnNum(ritmo) + ' no fim do mês' : 'Abaixo do ritmo · ' + pnNum(ritmo) + ' no ritmo') + '</p>' +
+      '<p class="rl-meta-s">' + (falta ? 'faltam ' + pnNum(falta) + ' · ' + porDia.toFixed(1).replace('.', ',') + ' por dia' : 'meta do mês cumprida') + '</p><p class="rl-meta-s">dia ' + dia + ' de ' + fimMes + '</p></section><div class="rl-dir">';
+    // 4 cartões do dia
+    var cadH = state.rows.filter(function(r){ return dataCad(r) === hoje; }).length, cadO = state.rows.filter(function(r){ return dataCad(r) === ontem; }).length;
+    var semCont = state.rows.filter(function(r){ return rapNaFila(r) && !(r.tentativas > 0); }), atras = semCont.filter(rapAtrasada).length;
+    var ctH = state.rows.filter(function(r){ return dCt(r) === hoje; }).length, ctO = state.rows.filter(function(r){ return dCt(r) === ontem; }).length;
+    var parad = rows.filter(function(r){ return !pnPaga(r) && !ganhou(r) && (diasDesdeIso(r.posMudouEm || r.atualizadoEm) || 0) > 30; }).length;
+    html += '<div class="rl-cards">' + rlCard('i-users', 'azul', 'Cadastros hoje', pnNum(cadH), 'ontem: ' + pnNum(cadO), 'cr') +
+      rlCard('i-phone', 'ambar', 'Sem 1º contato', pnNum(semCont.length), atras ? '<em class="at">' + pnNum(atras) + ' atrasadas</em>' : 'dentro do prazo', 'cr') +
+      rlCard('i-file', 'verde', 'Contratos hoje', pnNum(ctH), 'ontem: ' + pnNum(ctO), 'k') +
+      rlCard('i-clock', 'verm', 'Paradas +30 dias', pnNum(parad), 'sem andar', '') + '</div>';
+    // funil em setas
+    var niv = ent.map(pnNivel), cont = PN_PASSOS.map(function(p, i){ return niv.filter(function(n){ return n >= i; }).length; });
+    var pcs = cont.map(function(v, i){ return i ? pnPct(v, cont[i - 1]) : null; }), gIdx = -1, gMin = 101;
+    pcs.forEach(function(p, i){ if (i && p != null && cont[i - 1] > 0 && p < gMin){ gMin = p; gIdx = i; } });
+    var nomes = ['Entraram', 'Docs ok', 'GPS ok', 'Nasceu', 'Pedido INSS', 'Aprovadas', 'Pagas'];
+    html += '<section class="rl-c rl-funil-c"><div class="rl-h"><h2>Do cadastro ao benefício</h2><span>' + (j.ini ? 'mães que entraram no período' : 'desde o início') + ' · % = quantas passaram da etapa anterior</span></div>' +
+      '<div class="rl-funil">' + cont.map(function(v, i){ return '<div class="rl-seta' + (i === 0 ? ' prim' : '') + (i === 4 ? ' dest' : '') + (i === cont.length - 1 ? ' fim' : '') + '" title="' + esc(PN_PASSOS[i][0] + ': ' + PN_PASSOS[i][1]) + '"><b class="tnum">' + pnNum(v) + '</b><span>' + nomes[i] + '</span></div>'; }).join('') + '</div>' +
+      '<div class="rl-pcs">' + cont.map(function(v, i){ return '<span class="' + (i === gIdx ? 'gar' : '') + '">' + (i && pcs[i] != null ? pcs[i] + '%' + (i === gIdx ? ' · gargalo' : '') : '') + '</span>'; }).join('') + '</div></section></div></div>';
+    // linha 2: rosca do perfil e ranking
+    var tipos = [
+      { nome: 'Urbana · paga a GPS', f: function(r){ return r.tipoSegurada && !rural(r) && !semGps(r); }, cor: '--rl-s1' },
+      { nome: 'Urbana · já contribui', f: function(r){ return r.tipoSegurada && !rural(r) && semGps(r); }, cor: '--rl-s2' },
+      { nome: 'Pescadora, agricultora ou indígena', f: rural, cor: '--rl-s3' },
+      { nome: 'Ainda sem tipo', f: function(r){ return !r.tipoSegurada; }, cor: '--rl-s4' }
+    ];
+    tipos.forEach(function(t){ var l = ent.filter(t.f); t.n = l.length; t.req = l.filter(function(r){ return pnNivel(r) >= 4; }).length; });
+    html += '<div class="rl-g2"><section class="rl-c"><div class="rl-h"><h2>Mães por tipo</h2><button type="button" class="rl-lk" data-fn="k">Ver as ' + pnNum(ent.length) + ' ' + svgI('i-chev-r') + '</button></div>' +
+      '<div class="rl-perfil">' + rlRosca(tipos, ent.length, ent.length, 'mães') + '<ul class="rl-leg">' + tipos.map(function(t){ return '<li><i style="background:var(' + t.cor + ')"></i><span>' + t.nome + '</span><b class="tnum">' + pnNum(t.n) + '</b><small class="tnum">' + pnNum(t.req) + ' requerim.</small></li>'; }).join('') + '</ul></div></section>';
+    var rp = rapResumo(function(d){ return String(d || '').slice(0, 7) === mes; }), nCl = Math.max(1, closersAtivos().length), metaP = Math.max(1, Math.round(meta / nCl));
+    var lista = pnRank === 'pessoas' ? closersAtivos().map(function(u){ var x = rp.closers.filter(function(c){ return c.nome === u.nome; })[0]; return { nome: u.nome, sub: 'Closer', v: x ? x.f : 0, m: metaP }; })
+      : rp.quem.slice(0, 6).map(function(q){ return { nome: q.nome, sub: q.e + ' cadastro' + (q.e === 1 ? '' : 's') + ' no mês', v: q.f, m: Math.max(q.e, 1) }; });
+    lista.sort(function(a, b){ return b.v - a.v || a.nome.localeCompare(b.nome, 'pt'); });
+    var ini = function(n){ return String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(function(p){ return p[0]; }).join('').toUpperCase(); };
+    html += '<section class="rl-c"><div class="rl-h"><h2>' + (pnRank === 'pessoas' ? 'Closers' : 'Parceiros') + '</h2><span>' + (pnRank === 'pessoas' ? 'contratos no mês e a meta de cada um' : 'cadastros rápidos do mês que viraram contrato') + '</span>' +
+      '<div class="rl-seg" role="group"><button type="button" data-pn-rank="pessoas" aria-pressed="' + (pnRank === 'pessoas') + '">Closers</button><button type="button" data-pn-rank="parceiros" aria-pressed="' + (pnRank !== 'pessoas') + '">Parceiros</button></div></div>' +
+      (lista.length ? '<ol class="rl-rank">' + lista.slice(0, 6).map(function(l, i){ var p = Math.min(100, l.v / l.m * 100); return '<li><span class="rl-pos">' + (i + 1) + 'º</span><span class="rl-av">' + esc(ini(l.nome)) + '</span><span class="rl-nm"><b>' + esc(l.nome) + '</b><small>' + esc(l.sub) + '</small></span><span class="rl-bar"><i style="width:' + p.toFixed(0) + '%"></i></span><span class="rl-val"><b class="tnum">' + l.v + '</b> de ' + l.m + '</span></li>'; }).join('') + '</ol>'
+        : '<p class="rl-vazio">' + (pnRank === 'pessoas' ? 'Nenhum closer ativo. Cadastre em Configurações › Equipe.' : 'Nenhum cadastro rápido no mês.') + '</p>') + '</section></div>';
+    return html;
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-pn-rank]'); if (b){ pnRank = b.getAttribute('data-pn-rank'); renderDash(); return; }
+    var m = e.target.closest && e.target.closest('[data-pn-meta]'); if (m){ pnMetaAberta = !pnMetaAberta; renderDash(); if (pnMetaAberta){ var inp = document.getElementById('pn-meta-inp'); if (inp) inp.focus(); } return; }
+  });
+  document.addEventListener('change', function(e){ if (e.target && e.target.id === 'pn-meta-inp'){ var v = Math.round(Number(e.target.value)); if (v > 0){ guardar('nascer-meta-contratos', v); pnMetaAberta = false; renderDash(); } } });
   function renderPainel(box){
     // primeira vez no Dashboard novo: abre em "Este ano" (num mês só, quase ninguém chega ao fim da jornada)
     if (!lerGuardado('nascer-painel-v1', false)){ guardar('nascer-painel-v1', true); if (dashPer === 'mes'){ dashPer = 'ano'; guardar('nascer-dash-per', 'ano'); } }
@@ -7604,7 +7788,8 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var taxa = pnPct(decConc, decConc + decInd);
     var curta = function(d, ano){ var p = String(d).split('-'); return p[2] + '/' + p[1] + (ano ? '/' + p[0].slice(2) : ''); };
     var faixa = j.ini ? (j.ini === j.fim ? curta(j.fim, 1) : curta(j.ini, j.ini.slice(0, 4) !== j.fim.slice(0, 4)) + ' – ' + curta(j.fim, 1)) : 'desde o início';
-    var html = '<div class="fbar dn-topo pn-topo"><h1 class="dn-h1"><span class="dn-h1-ico">' + svgI('i-grid') + '</span>Dashboard</h1><span class="dn-sep" aria-hidden="true"></span>' + dashPeriodo(j) + '<span class="tb-fim fb-count tnum">' + esc(faixa) + '</span><span class="dn-atual">' + svgI('i-sync') + 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '</span></div>';
+    var html = '<div class="fbar dn-topo pn-topo"><h1 class="dn-h1"><span class="dn-h1-ico">' + svgI('i-grid') + '</span>Dashboard</h1><span class="dn-sep" aria-hidden="true"></span>' + dashPeriodo(j) + '<span class="tb-fim fb-count tnum">' + esc(faixa) + '</span><span class="pn-meta-box"><button type="button" class="btn pn-meta-btn" data-pn-meta>' + svgI('i-check') + 'Meta: ' + pnMeta() + '</button>' + (pnMetaAberta ? '<input id="pn-meta-inp" type="number" min="1" step="1" value="' + pnMeta() + '" aria-label="Meta de contratos do mês">' : '') + '</span><span class="dn-atual">' + svgI('i-sync') + 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '</span></div>';
+    html += rlTopo(rows, ent, j);
     if (podeVerTudo()) html += '<div class="trv-wrap">' + dnSecao('Travas agora', 'Mães paradas além do prazo ou sem dono, em qualquer etapa. Clique no nome para abrir a ficha.', travasHtml()) + '</div>';
     html += '<div class="pn">';
     // 1. o número principal e os quatro marcos do período
@@ -7613,19 +7798,10 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     // na faixa larga (notebook e tela menor), o espaço à direita mostra o ritmo: média por mês, o melhor mês e o mês atual
     var spIni = sp.findIndex ? sp.findIndex(function(v){ return v > 0; }) : 0, spUsa = spIni < 0 ? [] : sp.slice(spIni), spMed = spUsa.length ? Math.round(spUsa.reduce(function(a, v){ return a + v; }, 0) / spUsa.length) : 0;
     var spMelhor = sp.indexOf(Math.max.apply(null, sp)), nomeMes = function(i){ var p = meses12[i].k.split('-'); return CAL_MESES[+p[1] - 1].slice(0, 3) + '/' + p[0].slice(2); };
-    html += '<div class="pn-c pn-hero"><p class="pn-tile-r">Mães que entraram</p><div class="pn-hero-l"><p class="pn-hero-v">' + pnNum(nEnt) + '</p>' + spark + '</div>' + pnVar(nEnt, aEnt) +
-      '<p class="pn-tile-c">' + (j.ini ? esc(dashPerRotulo().toLowerCase()) : 'desde o início') + ' · barras: últimos 12 meses</p>' +
-      '<div class="pn-hero-x"><div><p>Média por mês</p><b>' + pnNum(spMed) + '</b></div><div><p>Melhor mês</p><b>' + (sp[spMelhor] ? pnNum(sp[spMelhor]) + '<small>' + nomeMes(spMelhor) + '</small>' : '—') + '</b></div><div><p>Este mês</p><b>' + pnNum(sp[11]) + '</b></div></div></div>';
-    html += pnTile('GPS pagas', pnNum(nGps), pnVar(nGps, aGps), nGps ? moedaTxt(nGps * (gpsValor() || 0)) + ' em guias' : 'nenhuma no período', 'gp');
-    html += pnTile('Requerimentos', pnNum(nReq), pnVar(nReq, aReq), 'feitos no INSS', 'i');
-    html += pnTile('Aprovadas', pnNum(nApr), pnVar(nApr, aApr), taxa == null ? 'sem decisão no período' : taxa + '% de aprovação', 'r');
-    html += pnTile('Benefícios pagos', pnNum(nPag), pnVar(nPag, aPag), 'dinheiro na conta da mãe', 'r');
+    // 16/12/2026: os 5 números e o funil antigos deram lugar ao topo no padrão do RL (rlTopo); as contas continuam aqui para a variação
     // 2. funil: das mães que entraram no período, até onde chegaram
     var niv = ent.map(pnNivel), cont = PN_PASSOS.map(function(p, i){ return niv.filter(function(n){ return n >= i; }).length; });
     var perdas = ent.filter(perdaOuDesq).length;
-    html += '<section class="pn-c pn-cf"><div class="pn-h"><h2 class="pn-t">Jornada das mães</h2></div><p class="pn-sub">' + (nEnt ? 'Das ' + pnNum(nEnt) + ' mães que entraram ' + (j.ini ? 'no período' : 'desde o início') + ', quantas já chegaram a cada passo' : 'Nenhuma mãe entrou no período') + '</p>' +
-      (nEnt ? '<div class="pn-funil">' + PN_PASSOS.map(function(p, i){ var pc = pnPct(cont[i], nEnt), ant2 = i ? cont[i - 1] : 0; return pnBarra(esc(p[0]), cont[i], pc, '<b>' + pnNum(cont[i]) + '</b><small>' + pc + '%</small>', p[0] + ': ' + cont[i] + ' de ' + nEnt + ' (' + pc + '%)' + (i ? ' · do passo anterior: ' + (pnPct(cont[i], ant2) == null ? '—' : pnPct(cont[i], ant2) + '%') : '') + ' · ' + p[1], i === 5 ? 'forte' : ''); }).join('') + '</div>' +
-        '<p class="pn-nota">' + (perdas ? plural(perdas, 'mãe saiu', 'mães saíram') + ' no caminho (perda ou desqualificada). ' : '') + 'Passe o mouse numa barra para ver quanto passou do passo anterior.</p>' : '<div class="pn-vazio">Escolha um período maior no calendário.</div>') + '</section>';
     // 3. resultado no INSS
     var emAn = rows.filter(function(r){ return noInss(r) && statusInss(r) === 'analise'; }).length, emEx = rows.filter(function(r){ return noInss(r) && statusInss(r) === 'exigencia'; }).length;
     var tAn = pnMediana(rows.filter(function(r){ return r.der && (r.inssStatus === 'concedido' || r.inssStatus === 'indeferido') && no(pnDia(r.inssDecisaoEm)); }).map(function(r){ return pnDias(pnDia(r.der), pnDia(r.inssDecisaoEm)); }).filter(function(d){ return d >= 0; }));
