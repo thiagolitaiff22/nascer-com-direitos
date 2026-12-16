@@ -6,7 +6,7 @@ Toda mudança passa primeiro pelo site de teste e só depois vai para o site ofi
 
 | | Produção | Teste |
 |---|---|---|
-| Endereço | www.nascercomdireitos.com.br (GitHub Pages) | site da Vercel da branch `teste` |
+| Endereço | www.nascercomdireitos.com.br (GitHub Pages) | https://nascer-com-direitos-teste-git-teste-rl-advogados.vercel.app (Vercel, projeto `nascer-com-direitos-teste`) |
 | Branch | `main` | `teste` |
 | Dados | banco real (Supabase) | **inventados**, guardados só no navegador |
 | Sistema, gestor e aplicativo de campo | sim | sim |
@@ -17,7 +17,7 @@ em qualquer outro (site de teste, computador) carrega o `ficticio.js` e o endere
 ## Como testar uma mudança
 
 1. A mudança vai para a branch `teste` (ou um PR para a `teste`).
-2. A Vercel publica sozinha o site de teste em 1 a 2 minutos.
+2. A Vercel publica sozinha o site de teste em 1 a 2 minutos (só a branch `teste` gera site; as outras são ignoradas).
 3. Abra o site de teste no computador (sistema) e no celular (`/campo.html`, o aplicativo). Um selo laranja
    **TESTE · dados fictícios** fica na lateral esquerda; tocando nele aparecem os logins de teste.
 4. Faça o caminho da mudança e procure erros.
