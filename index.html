@@ -50,6 +50,7 @@
 .me-line{font-size:12px;color:var(--ink-3);display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .me-line b{color:var(--ink-2)}
 [data-role="assistente"] .admin-only{display:none!important}
+body:not([data-tudo="sim"]) .ver-tudo{display:none!important}
 body:not([data-cad="sim"]) .cad-only{display:none!important}
 /* ---------- equipe ---------- */
 .eq-list{overflow:hidden}
@@ -1804,7 +1805,7 @@ dialog::backdrop{background:rgba(8,5,10,.5)}
 .kb-lista select{max-width:190px}
 .kb-lista .cad-acoes{justify-content:flex-end}
 .kb-lista .kb-btn{height:26px;padding:0 10px;font-size:11px}
-/* Pós-venda do fluxo novo em planilha */
+/* Sucesso do cliente do fluxo novo em planilha */
 .pv-plan{min-width:1000px}
 .pv-plan .pv-w-cli{width:32%}.pv-plan .pv-w-doc{width:8.5%}.pv-plan .pv-w-rel{width:12%}.pv-plan .pv-w-resp{width:9%}.pv-plan .pv-w-ed{width:44px}
 .pv-plan th.pv-c,.pv-plan td.pv-c{text-align:center}
@@ -2039,6 +2040,40 @@ html[data-fx="novo"] #dash-box{display:flex;flex-direction:column;gap:22px}
 .dn-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .dn-fases{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .dn-card{padding:12px 14px;display:flex;flex-direction:column;min-height:112px;border-radius:10px}
+/* Travas agora (Dashboard, gestor e Supervisão geral) */
+.trv-wrap{margin:0 0 18px}
+.trv-box{display:flex;flex-direction:column;gap:10px}
+.trv-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.trv-col{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.trv-et{margin:0 0 6px;padding:0 4px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink)}
+.trv-n{width:20px;height:20px;flex:none;border-radius:6px;background:var(--brand-soft);color:var(--primary);font-size:11.5px;display:inline-flex;align-items:center;justify-content:center}
+.trv-et-nome{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trv-et b{font-size:16px;color:hsl(var(--c-red))}
+.trv-col.ok .trv-et b{color:var(--ink-3);font-weight:500}
+.trv-mot{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:0 8px;height:30px;border-radius:8px;font-size:12.5px;color:var(--ink-2)}
+.trv-mot span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trv-mot b{font-weight:600;color:hsl(var(--c-red))}
+.trv-mot:hover{background:var(--hover);color:var(--ink)}
+.trv-mot[aria-pressed="true"]{background:var(--brand-soft);color:var(--primary);font-weight:600}
+.trv-livre{margin:0;padding:0 8px;height:30px;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3)}
+.trv-livre .i{width:14px;height:14px;color:hsl(var(--c-green))}
+.trv-det{padding:0;border-radius:12px;overflow:hidden}
+.trv-regra b{display:block;margin-bottom:2px;font-size:13px;font-weight:600;color:var(--ink)}
+.trv-pn{padding:4px 0 8px}
+.trv-regra{margin:0;padding:10px 16px 6px;font-size:12px;color:var(--ink-3)}
+.trv-lin{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 90px;gap:16px;align-items:center;padding:0 16px;height:36px;font-size:13px;color:var(--ink);border-top:1px solid var(--line)}
+button.trv-lin{cursor:pointer}
+button.trv-lin:hover,button.trv-lin:focus-visible{background:var(--hover)}
+button.trv-lin:hover .trv-nome{color:var(--primary)}
+.trv-cab{height:28px;font-size:11.5px;font-weight:500;color:var(--ink-3);border-top:0}
+.trv-cab span:last-child,.trv-tempo{text-align:right}
+.trv-nome{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trv-resp{color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trv-tempo{color:var(--ink-2)}
+.trv-pn.corta:not(.aberto) [data-trava-abrir]:nth-of-type(n+6){display:none}
+.trv-mais{all:unset;cursor:pointer;display:block;margin:6px 16px 0;font-size:12.5px;font-weight:500;color:var(--primary)}
+.trv-mais:hover{text-decoration:underline}
+.trv-ok{padding:14px 16px;border-radius:10px;display:flex;align-items:center;gap:10px;color:var(--green)}
 .dn-card.clic{cursor:pointer;transition:border-color .15s}
 .dn-card.clic:hover{border-color:hsl(var(--c-pri)/.5)}
 .dn-rot{margin:0;display:flex;align-items:flex-start;gap:8px;font-size:12px;font-weight:500;line-height:15px;color:var(--ink-3)}
@@ -2926,7 +2961,7 @@ html[data-fx="novo"] .ln-cp{width:28px;height:28px;border-radius:8px;border:0;ba
 html[data-fx="novo"] .ln-cp svg.i{width:14px;height:14px}
 html[data-fx="novo"] .ln-tab tr:hover .ln-cp{opacity:1}
 html[data-fx="novo"] .ln-cp:hover{background:hsl(var(--c-sec));color:var(--ap-g2)}
-/* Pós-venda: o que falta chama o clique (quadrado tracejado roxo); o que já veio é um ✓ discreto */
+/* Sucesso do cliente: o que falta chama o clique (quadrado tracejado roxo); o que já veio é um ✓ discreto */
 html[data-fx="novo"] .ln-tab .pv-box{width:18px;height:18px;border-radius:5px;border:1.5px dashed hsl(var(--c-pri)/.55);background:hsl(var(--c-card))}
 html[data-fx="novo"] .ln-tab .pv-box:hover{border-style:solid;border-color:var(--ap-g1);background:var(--ap-lil)}
 html[data-fx="novo"] .ln-tab .pv-box.ok{border:0;background:none}
@@ -3022,7 +3057,7 @@ html[data-fx="novo"] .fc-lado .fc-salvar{margin:0 -20px;padding:10px 20px 14px}
 html[data-fx="novo"] .fc-lado .p-dados > .fc-c:has(> .fc-parte),html[data-fx="novo"] .fc-lado .p-dados > .fc-parto{display:none}
 html[data-fx="novo"] .fc-lado .fc-corpo .p-robos{display:none}
 html[data-fx="novo"] .fc-lado .fc-corpo[data-aba="robos"] .p-robos{display:flex;flex-direction:column;gap:10px;padding-bottom:20px}
-/* pendências do Pós-venda */
+/* pendências do Sucesso do cliente */
 html[data-fx="novo"] .fcp ul{list-style:none;margin:0 0 6px;padding:0;border:1px solid var(--ap-linha);border-radius:12px;overflow:hidden}
 html[data-fx="novo"] .fcp li{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 14px;border-top:1px solid var(--ap-linha)}
 html[data-fx="novo"] .fcp li:first-child{border-top:0}
@@ -3070,6 +3105,50 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
 /* cadastro rápido (26/11/2026): os três botões do closer numa linha só */
 .rap-acoes{display:flex!important;gap:6px;justify-content:flex-end;flex-wrap:nowrap}
 .rap-acoes .kb-btn{width:auto;flex:none;padding-inline:12px;white-space:nowrap}
+html[data-fx="novo"] .ln-tab td.rap-c-mae{height:56px}
+html[data-fx="novo"] .ln-tab td.rap-c-acoes{overflow:visible;padding-right:16px}
+.rap-mae{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rap-mae .ln-nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rap-tel{display:flex;align-items:center;gap:2px;font-size:12.5px;color:var(--ink-3);height:20px}
+.rap-tel .ln-cp{width:22px;height:22px}
+html[data-fx="novo"] .ln-tab .rap-acoes .kb-btn{height:32px;font-size:13px;border-radius:8px}
+html[data-fx="novo"] .ln-tab .rap-acoes .kb-btn.sec{background:none;border-color:transparent;color:var(--ink-3);padding-inline:10px}
+html[data-fx="novo"] .ln-tab .rap-acoes .kb-btn.sec:hover{background:var(--hover);color:var(--ink)}
+html[data-fx="novo"] .ln-tab select[data-rap-closer]{height:32px;width:100%;max-width:172px;border-color:transparent;background-color:transparent;padding-left:8px;font-size:13px;color:var(--ink-2)}
+html[data-fx="novo"] .ln-tab tr:hover select[data-rap-closer],html[data-fx="novo"] .ln-tab select[data-rap-closer]:focus{border-color:var(--line);background-color:var(--panel)}
+
+/* 16/12/2026 · menu lateral igual ao do BI do RL (pedido do gestor): uma pílula fininha só com os ícones, flutuando à esquerda,
+   que abre por cima da tela ao passar o mouse (e fecha sozinha ao sair). Os grupos viram linhas finas. O logo foi para o topo.
+   Só no computador; no celular o menu fica como antes. */
+.topo-marca{display:none}
+@media (min-width:1000px){
+  html[data-fx="novo"] .lateral,html[data-fx="novo"] .app.collapsed .lateral{position:fixed;left:8px;top:72px;width:40px !important;height:auto;max-height:calc(100vh - 88px);box-sizing:border-box;padding:3px;border:1px solid var(--line);border-radius:14px;background:hsl(var(--c-lat));overflow-y:auto;overflow-x:hidden;scrollbar-width:none;z-index:60;
+    box-shadow:0 8px 24px -10px rgba(41,24,56,.35);transition:width .2s ease-out .18s,box-shadow .2s ease-out .18s}
+  html[data-fx="novo"] .lateral:hover,html[data-fx="novo"] .lateral:focus-within{width:200px !important;transition-delay:.09s;box-shadow:0 18px 44px -12px rgba(41,24,56,.45)}
+  html[data-fx="novo"]:root[data-theme="dark"] .lateral{box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+  html[data-fx="novo"] .lateral .lat-topo{display:none}
+  html[data-fx="novo"] .lateral .nav,html[data-fx="novo"] .app.collapsed .lateral .nav{padding:0;overflow:visible;gap:0}
+  html[data-fx="novo"] .lateral .nav-lbl,html[data-fx="novo"] .app.collapsed .lateral .nav-lbl{display:block;height:0;padding:0;margin:3px 0;font-size:0;border-top:1px solid var(--line);background:none;overflow:hidden}
+  html[data-fx="novo"] .lateral .nav-lbl:first-child,html[data-fx="novo"] .lateral .nav > .tab:first-child + .nav-lbl[hidden]{display:none}
+  html[data-fx="novo"] .lateral .nav .tab,html[data-fx="novo"] .app.collapsed .lateral .nav .tab{height:26px;margin:0;padding:0;gap:0;border-radius:8px;justify-content:flex-start;font-size:13px;color:var(--ink);width:100%}
+  html[data-fx="novo"] .lateral .nav .tab svg.i{width:32px;height:16px;flex:none;color:var(--ink-2)}
+  html[data-fx="novo"] .lateral .nav .tab span,html[data-fx="novo"] .app.collapsed .lateral .nav .tab span{display:block;padding:0 10px 0 4px;white-space:nowrap;opacity:0;transition:opacity .1s}
+  html[data-fx="novo"] .lateral .nav .tab .nav-n{margin-left:auto;padding:0 8px 0 4px;background:none;font-size:11px;opacity:0;transition:opacity .1s}
+  html[data-fx="novo"] .lateral:hover .nav .tab span,html[data-fx="novo"] .lateral:focus-within .nav .tab span,html[data-fx="novo"] .lateral:hover .nav .tab .nav-n,html[data-fx="novo"] .lateral:focus-within .nav .tab .nav-n{opacity:1;transition:opacity .2s .075s}
+  html[data-fx="novo"] .lateral .nav .tab:hover{background:var(--hover)}
+  html[data-fx="novo"] .lateral .nav .tab[aria-selected="true"]{background:var(--brand-soft);color:var(--primary);font-weight:600}
+  html[data-fx="novo"] .lateral .nav .tab[aria-selected="true"] svg.i{color:var(--primary)}
+  html[data-fx="novo"] .lateral .nav .tab[aria-selected="true"]::before{display:none}
+  html[data-fx="novo"] .lateral .nav .tab[aria-selected="true"] .nav-n{background:none;color:var(--primary)}
+  html[data-fx="novo"] .content{padding-left:72px}
+  html[data-fx="novo"] .topo{padding-left:20px}
+  html[data-fx="novo"] .topo-marca{display:flex;align-items:center;gap:10px;flex:none;margin-right:12px}
+  html[data-fx="novo"] .topo-marca img{width:30px;height:36px;object-fit:contain}
+  html[data-fx="novo"]:root[data-theme="dark"] .topo-marca img{filter:brightness(1.55) saturate(1.05)}
+  html[data-fx="novo"] .topo-marca span{display:flex;flex-direction:column;line-height:1.15}
+  html[data-fx="novo"] .topo-marca b{font-family:"Fraunces",Georgia,serif;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
+  html[data-fx="novo"] .topo-marca small{font-size:11.5px;color:var(--primary);white-space:nowrap}
+}
 </style>
 <script src="vendor/supabase.min.js"></script>
 <script src="config.js"></script>
@@ -3170,9 +3249,9 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       <div class="nav-lbl" id="lbl-com" aria-hidden="true">Comercial</div>
       <button class="tab" role="tab" id="tab-cad" aria-selected="false" type="button" title="Cadastro"><svg class="i"><use href="#i-phone"/></svg><span>Cadastro</span><b class="nav-n tnum" id="nn-d"></b></button>
       <button class="tab" role="tab" id="tab-desq" aria-selected="false" type="button" title="Perdas e desqualificados"><svg class="i"><use href="#i-bellx"/></svg><span>Perdas e desqualificados</span></button>
-      <div class="nav-lbl" id="lbl-pos" aria-hidden="true">Pós-venda</div>
+      <div class="nav-lbl" id="lbl-pos" aria-hidden="true">Sucesso do cliente</div>
       <button class="tab" role="tab" id="tab-rap" aria-selected="false" type="button" title="Cadastro rápido" hidden><svg class="i"><use href="#i-phone"/></svg><span>Cadastro rápido</span><b class="nav-n tnum" id="nn-cr"></b></button>
-      <button class="tab" role="tab" id="tab-ctr" aria-selected="false" type="button" title="Pós-venda"><svg class="i"><use href="#i-check"/></svg><span>Pós-venda</span><b class="nav-n tnum" id="nn-k"></b></button>
+      <button class="tab" role="tab" id="tab-ctr" aria-selected="false" type="button" title="Sucesso do cliente"><svg class="i"><use href="#i-check"/></svg><span>Sucesso do cliente</span><b class="nav-n tnum" id="nn-k"></b></button>
       <button class="tab" role="tab" id="tab-gps" aria-selected="false" type="button" title="GPS (urbana)" hidden><svg class="i"><use href="#i-cash"/></svg><span>GPS (urbana)</span><b class="nav-n tnum" id="nn-gp"></b></button>
       <button class="tab" role="tab" id="tab-nasc" aria-selected="false" type="button" title="Aguardando nascimento" hidden><svg class="i"><use href="#i-baby"/></svg><span>Aguardando parto</span><b class="nav-n tnum" id="nn-an"></b></button>
       <button class="tab" role="tab" id="tab-req" aria-selected="false" type="button" title="Requerimento" hidden><svg class="i"><use href="#i-file"/></svg><span>Requerimento</span><b class="nav-n tnum" id="nn-rq"></b></button>
@@ -3182,13 +3261,14 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       <button class="tab" role="tab" id="tab-jud" aria-selected="false" type="button" title="Judicial"><svg class="i"><use href="#i-gavel"/></svg><span>Judicial</span><b class="nav-n tnum" id="nn-c"></b></button>
       <button class="tab" role="tab" id="tab-ret" aria-selected="false" type="button" title="Arquivados"><svg class="i"><use href="#i-box"/></svg><span>Arquivados</span><b class="nav-n tnum" id="nn-r"></b></button>
       <div class="nav-lbl" aria-hidden="true">Gestão</div>
-      <button class="tab admin-only" role="tab" id="tab-fin" aria-selected="false" type="button" title="Financeiro"><svg class="i"><use href="#i-cash"/></svg><span>Financeiro</span></button>
+      <button class="tab ver-tudo" role="tab" id="tab-fin" aria-selected="false" type="button" title="Financeiro"><svg class="i"><use href="#i-cash"/></svg><span>Financeiro</span></button>
       <button class="tab" role="tab" id="tab-parc" aria-selected="false" type="button" title="Parceiros"><svg class="i"><use href="#i-users"/></svg><span>Parceiros</span></button>
       <button class="tab admin-only" role="tab" id="tab-equipe" aria-selected="false" type="button" title="Configurações"><svg class="i"><use href="#i-gear"/></svg><span>Configurações</span></button>
     </nav>
   </aside>
   <div class="main">
     <header class="topo">
+      <div class="topo-marca" aria-hidden="true"><img src="img/logo-nascer-t.png" alt=""><span><b>Nascer com Direitos</b><small>Salário-maternidade</small></span></div>
       <div class="busca-geral">
         <label><svg class="i"><use href="#i-search"/></svg><input id="bg-q" type="search" autocomplete="off" placeholder="Busca geral" aria-label="Buscar cliente em todo o sistema"></label>
         <div class="bg-res" id="bg-res" hidden></div>
@@ -3245,7 +3325,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
         <div class="stats" id="ctr-stats"></div>
         <div class="fbar">
           <div class="search tb-busca"><svg class="i"><use href="#i-search"/></svg><input id="ctr-q" type="search" autocomplete="off" placeholder="Buscar cliente, CPF…"></div>
-          <select id="ctr-sit" class="tb-sel" aria-label="Situação no Pós-venda"></select>
+          <select id="ctr-sit" class="tb-sel" aria-label="Situação no Sucesso do cliente"></select>
           <button type="button" class="fb-lnk" data-filtrar aria-haspopup="true"><svg class="i"><use href="#i-filter"/></svg>Filtrar</button>
           <select class="tb-sel kb-ord" aria-label="Ordenar" title="Ordenar"></select>
           <button type="button" class="fb-lnk minhas-btn" data-minhas aria-pressed="false" title="Mostra só as clientes em que você é o responsável">Minhas clientes</button>
@@ -4008,7 +4088,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       <div class="field full" id="fe-recup-box" hidden><label for="fe-recup">E-mail para recuperar a senha</label><input id="fe-recup" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nome@exemplo.com.br"><span class="hint">A pessoa continua entrando com o CPF. Se esquecer a senha, toca em <b>Esqueci a senha</b> e o link para criar outra chega neste e-mail.</span></div>
       <div class="field full" id="fe-email-box"><label for="fe-email">Usuário antigo (só para quem já tinha acesso por nome)</label><input id="fe-email" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex.: thiago ou nome.sobrenome"><span class="hint">É com este usuário e a senha abaixo que o funcionário entra no sistema. Pode usar um e-mail, se preferir.</span></div>
       <div class="field full" id="fe-senha-wrap"><label for="fe-senha" id="fe-senha-lbl">Nova senha (opcional)</label><input id="fe-senha" name="nova-senha-equipe" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="Em branco = senha padrão 123456 (a pessoa troca no 1º acesso)"><span class="hint" id="fe-senha-dica">Só números (mínimo de 6). O próprio funcionário pode trocar depois, em Alterar senha.</span></div>
-      <div class="field"><label for="fe-funcao">Cargo</label><select id="fe-funcao"><option value="closer">Closer · liga e fecha contratos</option><option value="operacional">Agente Operacional · documentos e requerimentos</option><option value="judicial">Agente Judicial · ações e processos</option><option value="posvenda">Pós-venda · acompanha a cliente depois do contrato</option><option value="supervisao">Supervisão geral · cadastra consultores e supervisores</option><option value="admin">Gestor · acesso total</option></select></div>
+      <div class="field"><label for="fe-funcao">Cargo</label><select id="fe-funcao"><option value="closer">Closer · liga e fecha contratos</option><option value="operacional">Agente Operacional · documentos e requerimentos</option><option value="judicial">Agente Judicial · ações e processos</option><option value="posvenda">Sucesso do cliente · leva a mãe do contrato até a documentação completa</option><option value="supervisao">Supervisão geral · cadastra consultores e supervisores</option><option value="admin">Gestor · acesso total</option></select></div>
       <div class="field"><label for="fe-ativo">Acesso</label><select id="fe-ativo"><option value="sim">Ativo</option><option value="nao">Bloqueado</option></select></div>
       <div class="field full" id="fe-estados-box"><label>Estados do gestor (só no painel do gestor do celular)</label><div id="fe-estados" class="rs-lista"></div><span class="hint">No sistema (BI) todos os gestores veem todos os estados. Esta marcação só limita o painel do gestor no celular. Sem nenhum marcado, ele vê todos.</span></div>
     </div>
@@ -4334,7 +4414,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   function faltaDocs(r){ return docsApp(r).filter(function(x){ return !x.ok; }).map(function(x){ return x.k; }); }
   // contrato do ZapSign gerado e ainda não assinado (sem internet na hora: o link foi para a mãe nas boas-vindas)
   function ctPend(r){ return !!(r && r.contrato && r.contrato.status !== 'assinado'); }
-  // fluxo novo: mãe que chegou do app com o contrato do ZapSign ainda sem assinatura. Fica no Pós-venda com a pendência "Contrato",
+  // fluxo novo: mãe que chegou do app com o contrato do ZapSign ainda sem assinatura. Fica no Sucesso do cliente com a pendência "Contrato",
   // mas não conta como contrato fechado (sem contratoEm) até assinar; a GPS não sai antes disso
   function aguardaAssinatura(r){ return !!r && r.fluxo === 'novo' && !r.contratoEm && ctPend(r) && r.leadStatus !== 'desqualificado'; }
   function ctAssinadoEm(r){ var c = r && r.contrato; return c && c.status === 'assinado' && c.assinadoEm ? diaLocal(c.assinadoEm) : ''; }
@@ -4485,7 +4565,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   // observações escritas pela equipe: o texto automático do envio pelo app (quem cadastrou, o que não foi fotografado) fica de fora
   function penalidadesTxt(r){
     var l = Array.isArray(r.penalidades) ? r.penalidades : []; if (!l.length) return null;
-    return l.map(function(p){ return (p.percentual || 50) + '% · ' + (p.tipo === 'contato_expirado' ? 'prazo de contato estourado' + (p.closer ? ' (closer ' + p.closer + ')' : '') : 'pasta incompleta' + (p.pos ? ' (Pós-venda ' + p.pos + ')' : '')) + ' · ' + fmtDate(String(p.em || '').slice(0, 10)); }).join('\n');
+    return l.map(function(p){ return (p.percentual || 50) + '% · ' + (p.tipo === 'contato_expirado' ? 'prazo de contato estourado' + (p.closer ? ' (closer ' + p.closer + ')' : '') : 'pasta incompleta' + (p.pos ? ' (Sucesso do cliente ' + p.pos + ')' : '')) + ' · ' + fmtDate(String(p.em || '').slice(0, 10)); }).join('\n');
   }
   var OBS_DO_APP = /^(Cadastrada pelo celular|Não foi fotografado|Nome nos documentos|CPF lido|Localização da casa)/i;
   function obsDaEquipe(r){
@@ -4608,7 +4688,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   function fcResp(r, t){ return t === 'd' ? [r.atendente, r.atendenteEmail] : t === 'h' ? [r.filaPor, ''] : [r.posResp, r.posRespEmail]; }
   function fcGuia(r){
     if (!noContratos(r)) return '';
-    if (cardAberto && cardAberto.el && cardAberto.el.classList.contains('fc-lado') && faseDe(r) === 'k') return '';   // ficha ao lado: no Pós-venda, as pendências ficam no lugar da guia
+    if (cardAberto && cardAberto.el && cardAberto.el.classList.contains('fc-lado') && faseDe(r) === 'k') return '';   // ficha ao lado: no Sucesso do cliente, as pendências ficam no lugar da guia
     var soNit = '<label class="fc-c"><span class="fc-rot">NIT / PIS da mãe</span><input id="fc-nit" class="tnum" inputmode="numeric" placeholder="000.00000.00-0" value="' + esc(r.nit ? nitFmt(r.nit) : '') + '"></label>';
     if (nascido(r)) return doFluxoNovo(r) && !rural(r) && !nitOk(r.nit) ? '<p class="fc-sec">NIT da mãe</p>' + soNit + '<p class="fc-nota">Pegue no Meu INSS com a senha gov.br e clique em Atualizar dados.</p>' : '';
     if (doFluxoNovo(r) && semGps(r) && !rural(r)) return '<p class="fc-sec">GPS</p><p class="fc-nota">Não paga GPS pelo escritório (' + (r.qualificacao.caminho === 'mei' ? 'é MEI' : 'pedido direto ao INSS') + ').</p>' + (nitOk(r.nit) ? '' : soNit);
@@ -4936,7 +5016,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var wa = gruposWhats(list);
     state.whatsGrupos = wa;
     if (false && wa.length && isAdmin()){ // replaced by the automatic régua (Configurações)
-      $('list-sum').insertAdjacentHTML('beforeend', '<button type="button" class="btn wa-btn" id="btn-whats" title="Lembrete da audiência pelo WhatsApp (LiderHub, Pós-venda) para os clientes desta lista que têm telefone"><svg class="i"><use href="#i-bell"/></svg>Lembrete WhatsApp (' + wa.length + ')</button>');
+      $('list-sum').insertAdjacentHTML('beforeend', '<button type="button" class="btn wa-btn" id="btn-whats" title="Lembrete da audiência pelo WhatsApp (LiderHub, Sucesso do cliente) para os clientes desta lista que têm telefone"><svg class="i"><use href="#i-bell"/></svg>Lembrete WhatsApp (' + wa.length + ')</button>');
     }
   }
   // clients changed just now stay on screen (top, tagged) until the filters change, so they don't vanish mid-work
@@ -5165,7 +5245,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       '<td><div class="cad-sit-box">' + leadSelect(r) + (contadorContato(r) ? '' : r.atendente ? '<small>' + esc(primeiroNome(r.atendente)) + '</small>' : '') + '</div></td>' +
       '<td><div class="cad-l1">' + (nd == null ? '—' : nd <= 0 ? 'hoje' : nd === 1 ? 'ontem' : 'há ' + nd + ' dias') + '</div>' + (atr ? '<small class="verm" title="' + esc(atr) + '">' + esc(atr) + '</small>' : '') + '</td>' +
       '<td><div class="cad-acoes"><button type="button" class="btn tent" data-act="tentativa" data-id="' + id + '" title="Ligou e não atendeu: conta uma tentativa. Com ' + LEAD_TENTATIVAS + ' vira Sem resposta">Não atendeu' + (r.tentativas > 0 ? ' · ' + r.tentativas + '/' + LEAD_TENTATIVAS : '') + '</button>' +
-        '<button type="button" class="btn primary fechar" data-act="fechar" data-id="' + id + '" title="O contrato foi assinado: a cliente vai para o Pós-venda">Fechar contrato</button>' +
+        '<button type="button" class="btn primary fechar" data-act="fechar" data-id="' + id + '" title="O contrato foi assinado: a cliente vai para o Sucesso do cliente">Fechar contrato</button>' +
         '<button type="button" class="ico-btn" data-act="edit" data-id="' + id + '" title="Editar cadastro" aria-label="Editar ' + esc(r.nome) + '"><svg class="i"><use href="#i-pencil"/></svg></button></div></td></tr>';
   }
   /* INSS: requerimentos feitos e ainda sem ação judicial */
@@ -5212,7 +5292,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var acao = (k === 'exigencia' ? '<button type="button" class="kb-btn" data-iact="cumprida" data-id="' + id + '" title="O documento foi enviado ao INSS: volta para análise">' + svgI('i-ok') + 'Exigência cumprida</button>'
       : k === 'indeferido' ? '<button type="button" class="kb-btn" data-iact="ajuizar" data-id="' + id + '" title="Preencher o número do processo">' + svgI('i-gavel') + 'Entrar no Judicial</button>'
       : k === 'redigir' ? '<button type="button" class="kb-btn" data-iact="requerer" data-id="' + id + '">' + svgI('i-file') + 'Registrar requerimento</button>' : '') +
-      (k === 'concedido' && isAdmin() ? '<span class="kb-rep">' + repasseCell(r) + '</span>' : '');
+      (k === 'concedido' && podeVerTudo() ? '<span class="kb-rep">' + repasseCell(r) + '</span>' : '');
     var meta = [(r.der ? 'DER ' + fmtDate(r.der) : 'DER não informada') + (k === 'analise' && d != null ? ' · <span class="' + (analiseAtrasada(r) ? 'verm' : '') + '">' + d + ' d</span>' : ''),
       r.protocoloInss ? '<button type="button" class="copia" data-copiar="' + esc(r.protocoloInss) + '" title="Copiar o protocolo">' + esc(r.protocoloInss) + svgI('i-copy') + '</button>' : 'Sem número de protocolo'];
     return { etapa: INSS[k][0], etapaSel: inssSelect(r), meta: meta, status: st, acao: acao, resp: r.filaPor || r.posResp || (doFluxoNovo(r) ? '' : r.contratoPor), dias: diasNaEtapa(r), dataVal: r.der ? fmtDate(r.der) : '—',
@@ -5325,7 +5405,8 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   var CONTATO_PRAZO_MIN = 15;
   function prazoContato(){
     var email = (state.me && state.me.email) || '', u = (state.equipe || []).filter(function(x){ return String(x.email).toLowerCase() === String(email).toLowerCase(); })[0];
-    return { contatoPrazoEm: new Date(Date.now() + CONTATO_PRAZO_MIN * 60000).toISOString(), contatoCloser: (u && u.nome) || email, contatoCloserEmail: email };
+    // 16/12/2026: sem a multa de 50% pelo relógio do "Em contato" (o prazo agora conta da chegada da mãe; ver Fase 1 do fluxo sem travas)
+    return { contatoPrazoEm: '', contatoCloser: (u && u.nome) || email, contatoCloserEmail: email };
   }
   function contadorContato(r){
     if (r.leadStatus !== 'contato' || !r.contatoPrazoEm) return '';
@@ -5363,7 +5444,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   }
   var CTR_ETAPAS = { regularizar: ['Regularizar documentos', 'crit'] };
   function fechado(r){ return (!!r.contratoEm || aguardaAssinatura(r)) && !r.arquivado && !String(r.processo || '').trim() && !requerido(r); }
-  // fluxo do Salário Maternidade (o mesmo do BI de Vendas): Pós-venda → análise da Controladoria → Fila de protocolo → INSS
+  // fluxo do Salário Maternidade (o mesmo do BI de Vendas): Sucesso do cliente → análise da Controladoria → Fila de protocolo → INSS
   function foiParaAnalise(r){ return r.pvAnalise === 'em_analise' || r.pvAnalise === 'aprovado'; }
   function naFila(r){ return fechado(r) && foiParaAnalise(r); }
   function noContratos(r){ return fechado(r) && !foiParaAnalise(r); }
@@ -5374,7 +5455,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   function tipoChave(r){ return rural(r) ? 'especial' : r.tipoSegurada ? 'urbana' : ''; }
   function tipoSmTxt(r){ return rural(r) ? 'Rural' : r.tipoSegurada ? 'Urbano' : ''; }
   function tipoPill(r){
-    if (doFluxoNovo(r)){   // fluxo novo: a pergunta aparece na coluna Etapa do Pós-venda; aqui só a resposta
+    if (doFluxoNovo(r)){   // fluxo novo: a pergunta aparece na coluna Etapa do Sucesso do cliente; aqui só a resposta
       if (!r.tipoSegurada) return '';
       return rural(r) ? '<span class="sm-tipo rur" title="' + esc(ativNovoTxt(r)) + ': segurada especial, sem GPS">' + esc(ativNovoTxt(r)) + '</span>'
         : '<span class="sm-tipo urb" title="Não é pescadora, agricultora nem indígena: paga a GPS">Com GPS</span>';
@@ -5403,7 +5484,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     return '<option value="">Ainda não perguntei</option>' + ATIV_NOVO.map(function(x){ return '<option value="' + x[0] + '"' + (x[0] === k ? ' selected' : '') + '>' + (x[0] === 'nenhuma' ? 'Nenhuma das três (paga a GPS)' : x[1]) + '</option>'; }).join('') +
       (k === 'rural' ? '<option value="rural" selected>Rural (atividade não informada)</option>' : '');
   }
-  // resposta no Pós-venda do fluxo novo: Pescadora, Agricultora, Indígena ou Nenhuma das três
+  // resposta no Sucesso do cliente do fluxo novo: Pescadora, Agricultora, Indígena ou Nenhuma das três
   function ativSeg(r){
     return '<select class="ativ-sel" data-ativ-sel="' + esc(r.id) + '" aria-label="É pescadora, agricultora ou indígena? ' + esc(r.nome) + '" title="Pergunte à mãe: é pescadora, agricultora ou indígena?"><option value="">Escolher a resposta</option>' +
       ATIV_NOVO.map(function(x){ return '<option value="' + x[0] + '">' + (x[0] === 'nenhuma' ? 'Nenhuma das três (paga a GPS)' : x[1]) + '</option>'; }).join('') + '</select>';
@@ -5496,7 +5577,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     return '<div class="c-name"><div class="name">' + ufFlag(r) + '<button type="button" class="nome-abrir" data-act="abrir" data-id="' + esc(r.id) + '">' + esc(r.nome) + '</button>' + pastaIco(r) + '</div><div class="addr">' + (r.cpf ? 'CPF ' + esc(r.cpf) : 'CPF não informado') + (r.tipoSegurada ? ' · ' + esc(TIPOS[r.tipoSegurada] || '') : '') + '</div></div>';
   }
   function editBtn(r){ return '<button type="button" class="ico-btn" data-act="edit" data-id="' + esc(r.id) + '" title="Editar cadastro" aria-label="Editar ' + esc(r.nome) + '"><svg class="i"><use href="#i-pencil"/></svg></button>'; }
-  /* ---------- Pós-venda (Kanban): regulariza a documentação de quem fechou contrato ---------- */
+  /* ---------- Sucesso do cliente (Kanban): regulariza a documentação de quem fechou contrato ---------- */
   var POS_COLS = [['senha', 'Senha Meu INSS'], ['docs', 'Documentação Pessoal'], ['prazo_gps', 'Aguardando Prazo da GPS'], ['gps', 'Emitir/Pagar GPS'], ['nasc', 'Aguardando Nascimento'], ['cert', 'Solicitar Certidão de Nascimento'], ['ok', 'Documentação OK']];
   var POS_ORDEM = POS_COLS.map(function(c){ return c[0]; }), POS_LEGADO = { recem: 'senha', falta_gov: 'senha', falta_doc: 'docs', rural: 'docs', guia: 'gps' };
   var POS_SO_GESTANTE = { prazo_gps: 1, gps: 1, nasc: 1 }, POS_SO_URBANA = { prazo_gps: 1, gps: 1 };
@@ -5547,7 +5628,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var d = diasDesdeIso(base); return d == null ? 0 : d;
   }
   function iniciais(n){ var p = String(n || '?').trim().split(/\s+/); return ((p[0] || '?').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase(); }
-  // pendência principal da mãe no Pós-venda do fluxo novo
+  // pendência principal da mãe no Sucesso do cliente do fluxo novo
   function pendNovoTxt(r){
     if (!r.tipoSegurada) return 'Atividade não informada';
     if (ctPend(r)) return 'Contrato';
@@ -5590,7 +5671,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     if (!r.dpp) return '<p><button type="button" class="kb-inline" data-act="edit" data-id="' + esc(r.id) + '">Informar data do parto</button></p>';
     return '<div class="kb-par"><span>Parto ' + fmtDate(String(r.dpp).slice(0, 10)) + '</span>' + relogio(r.dpp, 'azul') + '</div>';
   }
-  // fluxo novo: o Pós-venda só mostra quem tem pendência (pescadora/agricultora/indígena, senha, documento, prova da atividade)
+  // fluxo novo: o Sucesso do cliente só mostra quem tem pendência (pescadora/agricultora/indígena, senha, documento, prova da atividade)
   function posDaTela(r){ return noContratos(r) && (fluxoVista !== 'novo' || faseDe(r) === 'k'); }
   var CTR_SITS_NOVO = [['', 'Status: todas'], ['semsenha', 'Sem senha gov.br'], ['docs', 'Documentos faltando'], ['rur', 'Pescadora, agricultora ou indígena'], ['urb', 'Nenhuma das três (GPS)'], ['atr', 'GPS vencida']];
   function ctrSitsAtivos(){ return fluxoVista === 'novo' ? CTR_SITS_NOVO : CTR_SITS; }
@@ -5608,7 +5689,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       }
       var compl = pos.filter(function(r){ return !faltamTxt(r); }).length, atrDoc = pos.filter(function(r){ return /documenta/.test(atrasoTxt(r)); }).length;
       var atrProt = fila.filter(function(r){ if (filaEtapaDe(r) !== 'protocolar') return false; var b = parseDate(diaLocal(r.filaMudouEm)); if (!b) return false; b.setDate(b.getDate() + 3); return iso(b) < iso(new Date()); }).length;
-      $('ctr-stats').innerHTML = cardLista('data-ctr-kpi', 'i-users', 'Clientes no pós-venda', pos.length, plural(pos.filter(gpsTarefa).length, 'com GPS a pagar', 'com GPS a pagar'), '', 'x') +
+      $('ctr-stats').innerHTML = cardLista('data-ctr-kpi', 'i-users', 'Clientes no Sucesso do cliente', pos.length, plural(pos.filter(gpsTarefa).length, 'com GPS a pagar', 'com GPS a pagar'), '', 'x') +
         cardLista('data-ctr-kpi', 'i-check', 'Pastas completas', compl, 'todos os documentos recebidos', 'completa', ctrSit) +
         cardLista('data-ctr-kpi', 'i-alert', 'Documentação atrasada', atrDoc, 'passou do prazo de coleta', 'atr', ctrSit) +
         cardLista('data-ctr-kpi', 'i-clock', 'Atrasados para protocolar', atrProt, 'pasta pronta, passou do prazo', 'h-prot', '') +
@@ -5706,7 +5787,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   }); ligarLista(lid.replace('-list', ''), function(){ return null; }, render); });
   /* ---------- Cadastro rápido (26/11/2026, pedido: "um cadastro rápido... o nome e número dessa mãe para que o Closer faça o fechamento").
      O aplicativo manda só o nome e o WhatsApp (SQL 62, cadastroRapido). O closer liga, completa CPF, parto e atividade e fecha o contrato aqui;
-     com o contrato fechado a mãe entra no Pós-venda, que cobra RG, CPF, senha gov.br e NIT como nas outras. "Não fechou" tira da lista
+     com o contrato fechado a mãe entra no Sucesso do cliente, que cobra RG, CPF, senha gov.br e NIT como nas outras. "Não fechou" tira da lista
      (fica guardada no banco, como as desqualificadas). ---------- */
   var rapQ = '';
   function rapBusca(r, q){ if (!q) return true; var s = semAcento(q), d = digits(q); return semAcento(r.nome || '').indexOf(s) >= 0 || (d.length >= 3 && digits(r.contato || '').indexOf(d) >= 0); }
@@ -5736,31 +5817,194 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   function rapDias(n){ return n == null ? '' : n === 0 ? 'no mesmo dia' : 'em ' + n + (n === 1 ? ' dia' : ' dias'); }
   function rapInfo(r){
     var t = rapTent(r), w = rapEspera(r);
-    return { etapa: 'Esperando o closer', etapaSel: '', status: [t ? kbSt(t, 'lar') : kbSt('Ainda não ligou', 'info')], resp: r.contatoCloser || '', dias: w, parado: w >= 2 && !(r.tentativas > 0),
+    return { etapa: 'Esperando o closer', etapaSel: '', status: [t ? kbSt(t + ' · ' + rapCadenciaTxt(r), rapProximaEm(r) ? 'lar' : 'verm') : rapAtrasada(r) ? kbSt('Atrasado: sem ligação há ' + tempoTxt(rapMinutos(r)), 'verm') : kbSt('Ligar agora', 'info')], resp: r.contatoCloser || 'Sem closer', dias: w, parado: rapAtrasada(r),
       dataVal: foneDe(r) ? fmtTel(foneDe(r)) : '—', acao: rapBotoes(r) };
   }
   function renderRapido(){
     var box = $('rap-list'); if (!box) return;
     var todos = state.rows.filter(function(r){ return faseDe(r) === 'cr'; }), hoje = iso(new Date());
     statsNovo('rap-stats', [['i-phone', 'Esperando o closer', todos.length, 'só com nome e WhatsApp'], ['i-alert', 'Ainda sem ligação', todos.filter(function(r){ return !(r.tentativas > 0); }).length, 'ninguém ligou ainda'],
-      ['i-clock', 'Não atenderam', todos.filter(function(r){ return r.tentativas > 0; }).length, 'ligar de novo'], ['i-users', 'Cadastradas hoje', todos.filter(function(r){ return r.criadoEm && diaLocal(r.criadoEm) === hoje; }).length, 'pelo aplicativo']]);
+      ['i-clock', 'Não atenderam', todos.filter(function(r){ return r.tentativas > 0; }).length, 'seguir a cadência'], ['i-alert', 'Primeiro contato atrasado', todos.filter(rapAtrasada).length, 'mais de ' + PRAZO_1O_CONTATO_MIN + ' min sem ligação']]);
     // quem espera há mais tempo primeiro
     var l = ordenar(todos.filter(function(r){ return rapBusca(r, rapQ) && (!soMinhas || minha(r)) && passaFiltro(r); }), function(a, b){ return String(a.criadoEm || '').localeCompare(String(b.criadoEm || '')); });
     kbInfo('rap', 'cr', l.length, 'mãe', 'mães');
     tabelaFase(box, l, rapInfo, 'WhatsApp', 'Nenhum cadastro rápido esperando o closer.');
   }
   async function rapTentativa(r){
-    var ag = new Date().toISOString(), eu = rapEu(), p = { tentativas: (r.tentativas || 0) + 1, ultimaTentativaEm: ag, contatoCloser: eu.nome, contatoCloserEmail: eu.email, atualizadoEm: ag }, antes = antesDe(r, p);
+    var ag = new Date().toISOString(), eu = rapEu(), p = { tentativas: (r.tentativas || 0) + 1, ultimaTentativaEm: ag, ultimaTentativaPor: eu.nome, atualizadoEm: ag }, antes = antesDe(r, p);
+    if (!r.contatoCloserEmail){ p.contatoCloser = eu.nome; p.contatoCloserEmail = eu.email; }   // a mãe tem dono (rodízio): quem ligou fica registrado, o dono continua o mesmo
     try { await patchRow(r.id, p); toast('Não atendeu: ' + r.nome + ' (' + p.tentativas + 'ª tentativa)', 'Desfazer', function(){ desfazer(r.id, antes); }); } catch(err){ toast(errMsg(err)); }
   }
   async function rapPerdeu(r){
     var motivo = String(window.prompt('Não fechou o contrato: qual o motivo? (obrigatório)', '') || '').trim();
     if (!motivo) return;
     if (motivo.length < 3){ toast('Escreva o motivo para tirar a mãe da lista.'); return; }
-    var ag = new Date().toISOString(), eu = rapEu(), p = { leadStatus: 'desqualificado', desqualMotivo: motivo.slice(0, 300), desqualEm: iso(new Date()), contatoCloser: eu.nome, contatoCloserEmail: eu.email, atualizadoEm: ag }, antes = antesDe(r, p);
+    var ag = new Date().toISOString(), eu = rapEu(), p = { leadStatus: 'desqualificado', desqualMotivo: motivo.slice(0, 300), desqualEm: iso(new Date()), naoFechouPor: eu.nome, naoFechouPorEmail: eu.email, atualizadoEm: ag }, antes = antesDe(r, p);
+    if (!r.contatoCloserEmail){ p.contatoCloser = eu.nome; p.contatoCloserEmail = eu.email; }   // a perda fica na conta do closer dono da mãe; quem marcou fica em naoFechouPor
     try { if (cardAberto && cardAberto.id === r.id) fecharCard(); await patchRow(r.id, p); toast('Não fechou: ' + r.nome + ' saiu da lista', 'Desfazer', function(){ desfazer(r.id, antes); }); } catch(err){ toast(errMsg(err)); }
   }
-  // Fechar contrato: o closer confirma quem fechou e completa o que o Pós-venda e a GPS precisam (CPF, data do parto e a atividade)
+  /* ---------- Fase 1 do fluxo sem travas (16/12/2026). Pedido: "arrumar como esses clientes vão chegar no sistema... para que esse fluxo de fato funcione e não tenha travas".
+     1) Cada cadastro rápido ganha um closer em rodízio (o closer ativo com menos mães abertas) assim que chega.
+     2) O prazo do primeiro contato (15 minutos) conta da chegada da mãe, não do clique em "Em contato"; passou, a linha fica vermelha e aparece nas Travas.
+     3) Cadência: 3 tentativas no dia (a cada 2 horas), 1 no dia seguinte e 1 dois dias depois; depois disso, "Não fechou" com o motivo Sem resposta.
+     4) Toda mãe com contrato no Sucesso do cliente ganha um responsável (o agente com menos mães), inclusive as que entraram antes da distribuição.
+     O SQL 64 faz a mesma distribuição no servidor, para quando ninguém estiver com o sistema aberto. ---------- */
+  var PRAZO_1O_CONTATO_MIN = 15, CADENCIA_H = [2, 2, 24, 48], CADENCIA_MAX = 5;
+  function emailMin(x){ return String(x || '').toLowerCase(); }
+  function closersAtivos(){ return (state.equipe || []).filter(function(u){ return u.ativo !== false && u.email && u.cargo === 'closer'; }); }
+  function rapNaFila(r){ return rapidoAberto(r) && r.leadStatus !== 'desqualificado' && !r.arquivado; }
+  var cargaCloser = {};
+  function closerDaVez(){
+    var eq = closersAtivos(); if (!eq.length) return null;
+    var todas = state.todas || state.rows || [];
+    var carga = function(u){ var e = emailMin(u.email); return todas.filter(function(r){ return rapNaFila(r) && emailMin(r.contatoCloserEmail) === e; }).length + (cargaCloser[e] || 0); };
+    var u = eq.slice().sort(function(a, b){ return carga(a) - carga(b) || String(a.nome).localeCompare(String(b.nome), 'pt-BR'); })[0];
+    var k = emailMin(u.email); cargaCloser[k] = (cargaCloser[k] || 0) + 1;
+    return u;
+  }
+  var distribuidas = {};
+  function distribuirDonos(){
+    (state.todas || state.rows || []).forEach(function(r){
+      if (rapNaFila(r) && !r.contatoCloserEmail && !distribuidas[r.id + ':closer']){
+        distribuidas[r.id + ':closer'] = true;
+        filaLevar = filaLevar.then(async function(){
+          var x = await lerFresca(r.id); if (!x || !rapNaFila(x) || x.contatoCloserEmail) return;
+          var u = closerDaVez(); if (!u) return;
+          var ag = new Date().toISOString();
+          return patchRow(x.id, { contatoCloser: u.nome || u.email, contatoCloserEmail: emailMin(u.email), distribuidoEm: ag, atualizadoEm: ag });
+        }).catch(function(){});
+      }
+      if (doFluxoNovo(r) && noContratos(r) && !r.posRespEmail && !distribuidas[r.id + ':sucesso']){
+        distribuidas[r.id + ':sucesso'] = true;
+        filaLevar = filaLevar.then(async function(){
+          var x = await lerFresca(r.id); if (!x || !noContratos(x) || x.posRespEmail) return;
+          var u = respPosNovo(); if (!u) return;
+          var ag = new Date().toISOString();
+          return patchRow(x.id, { posResp: u.nome || u.email, posRespEmail: emailMin(u.email), posDistribuidoEm: ag, atualizadoEm: ag });
+        }).catch(function(){});
+      }
+    });
+  }
+  // minutos desde que a mãe chegou para o closer
+  function rapMinutos(r){ var t = Date.parse(r.criadoEm || r.distribuidoEm || ''); return isNaN(t) ? null : Math.max(0, Math.floor((Date.now() - t) / 60000)); }
+  /* Horário de atendimento (16/12/2026, análise de bugs): o prazo do primeiro contato e a cadência só contam de segunda a sábado, das 8h às 18h de Manaus (UTC-4, sem horário de verão).
+     Quem chega de noite ou no domingo não aparece atrasada de manhã: o relógio começa quando o atendimento abre. */
+  var ATEND_INI_H = 8, ATEND_FIM_H = 18, ATEND_DIAS = [1, 2, 3, 4, 5, 6], ATEND_FUSO_MS = -4 * 3600e3;
+  function atendAberto(ms){ var d = new Date(ms + ATEND_FUSO_MS), h = d.getUTCHours() + d.getUTCMinutes() / 60; return ATEND_DIAS.indexOf(d.getUTCDay()) >= 0 && h >= ATEND_INI_H && h < ATEND_FIM_H; }
+  // próximo instante (a partir de ms) em que o atendimento está aberto
+  function atendProxAbertura(ms){
+    for (var i = 0; i < 10; i++){
+      if (atendAberto(ms)) return ms;
+      var d = new Date(ms + ATEND_FUSO_MS), h = d.getUTCHours();
+      var base = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), ATEND_INI_H) - ATEND_FUSO_MS;
+      ms = h < ATEND_INI_H && ATEND_DIAS.indexOf(d.getUTCDay()) >= 0 ? base : base + 86400e3;
+    }
+    return ms;
+  }
+  // minutos de atendimento entre dois instantes
+  function minutosUteis(de, ate){
+    var t = 0, ms = de;
+    for (var i = 0; i < 400 && ms < ate; i++){
+      ms = atendProxAbertura(ms); if (ms >= ate) break;
+      var d = new Date(ms + ATEND_FUSO_MS), fim = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), ATEND_FIM_H) - ATEND_FUSO_MS;
+      var ate2 = Math.min(fim, ate); t += (ate2 - ms) / 60000; ms = ate2;
+    }
+    return Math.floor(t);
+  }
+  // soma horas de atendimento (2 h = 2 h úteis); 24 h ou mais = dias de atendimento seguintes, no mesmo horário
+  function somarUteis(ms, horas){
+    if (horas >= 24){ var dias = Math.round(horas / 24), x = ms; while (dias > 0){ x += 86400e3; var d = new Date(x + ATEND_FUSO_MS); if (ATEND_DIAS.indexOf(d.getUTCDay()) >= 0) dias--; } return atendProxAbertura(x); }
+    var resta = horas * 60; ms = atendProxAbertura(ms);
+    for (var i = 0; i < 50 && resta > 0; i++){
+      var d2 = new Date(ms + ATEND_FUSO_MS), fim = Date.UTC(d2.getUTCFullYear(), d2.getUTCMonth(), d2.getUTCDate(), ATEND_FIM_H) - ATEND_FUSO_MS, livre = (fim - ms) / 60000;
+      if (resta <= livre) return ms + resta * 60000;
+      resta -= livre; ms = atendProxAbertura(fim);
+    }
+    return ms;
+  }
+  function rapMinUteis(r){ var t = Date.parse(r.criadoEm || r.distribuidoEm || ''); return isNaN(t) ? null : minutosUteis(t, Date.now()); }
+  function rapAtrasada(r){ var m = rapMinUteis(r); return rapNaFila(r) && !(r.tentativas > 0) && m != null && m > PRAZO_1O_CONTATO_MIN; }
+  function tempoTxt(min){ if (min == null) return ''; if (min < 60) return min + ' min'; var h = Math.floor(min / 60); if (h < 24) return h + ' h'; var d = Math.floor(h / 24); return d + (d === 1 ? ' dia' : ' dias'); }
+  function horaCurta(d){ var hoje = iso(new Date()), dd = iso(d), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); return dd === hoje ? 'às ' + hm : lnDm(dd) + ' às ' + hm; }
+  // próxima ligação pela cadência; null quando já pode ligar
+  function rapProximaEm(r){
+    var n = r.tentativas || 0; if (!n || n >= CADENCIA_MAX) return null;
+    var u = Date.parse(r.ultimaTentativaEm || ''); if (isNaN(u)) return null;
+    var q = new Date(somarUteis(u, CADENCIA_H[Math.min(n, CADENCIA_H.length) - 1])); return q.getTime() > Date.now() ? q : null;
+  }
+  function rapCadenciaTxt(r){
+    var n = r.tentativas || 0;
+    if (n >= CADENCIA_MAX) return n + ' tentativas sem resposta: marque Não fechou (Sem resposta) para devolver ao consultor';
+    var q = rapProximaEm(r); return q ? 'Próxima ligação ' + horaCurta(q) : 'Ligar agora';
+  }
+  // texto curto da coluna Situação (o completo fica no título da célula)
+  function rapSituacao(r){
+    var n = r.tentativas || 0, q = rapProximaEm(r), longo = n ? rapTent(r) + ' · ' + rapCadenciaTxt(r) : rapAtrasada(r) ? 'Sem ligação há ' + tempoTxt(rapMinutos(r)) + ' (prazo: ' + PRAZO_1O_CONTATO_MIN + ' min em horário de atendimento, seg a sáb, 8h às 18h de Manaus)' : 'Chegou há ' + tempoTxt(rapMinutos(r));
+    var curto = n >= CADENCIA_MAX ? n + 'x sem resposta · Não fechou' : n ? n + 'x sem atender · ' + (q ? 'ligar ' + horaCurta(q) : 'ligar agora') : rapAtrasada(r) ? 'Atrasado há ' + tempoTxt(rapMinutos(r)) : 'Ligar agora';
+    return '<span title="' + esc(longo) + '">' + lnFt(curto, n >= CADENCIA_MAX || (!q && n) || (!n && rapAtrasada(r)) ? 'verm' : 'lar', n ? 'i-phone' : rapAtrasada(r) ? 'i-alert' : 'i-clock') + '</span>';
+  }
+  function podeRedistribuir(){ return isAdmin() || ehSupervisor(); }
+  function closerCel(r){
+    var nome = r.contatoCloser || (r.contatoCloserEmail ? r.contatoCloserEmail : '');
+    if (!podeRedistribuir()) return nome ? '<span>' + esc(nome) + '</span>' : '<span class="ln-vz">distribuindo…</span>';
+    var eq = closersAtivos(), atual = emailMin(r.contatoCloserEmail);
+    if (atual && !eq.some(function(u){ return emailMin(u.email) === atual; })) eq = eq.concat([{ email: atual, nome: nome + ' (fora da escala)' }]);
+    return '<select class="tb-sel" data-rap-closer="' + esc(r.id) + '" aria-label="Closer de ' + esc(r.nome) + '"><option value="">Sem closer</option>' +
+      eq.map(function(u){ return '<option value="' + esc(emailMin(u.email)) + '"' + (emailMin(u.email) === atual ? ' selected' : '') + '>' + esc(u.nome || u.email) + '</option>'; }).join('') + '</select>';
+  }
+  document.addEventListener('change', async function(e){
+    var s = e.target.closest && e.target.closest('[data-rap-closer]'); if (!s || !podeRedistribuir()) return;
+    var r = acharNaBase(s.dataset.rapCloser); if (!r) return;
+    var u = closersAtivos().filter(function(x){ return emailMin(x.email) === s.value; })[0], ag = new Date().toISOString();
+    var p = { contatoCloser: u ? u.nome || u.email : '', contatoCloserEmail: s.value, distribuidoEm: ag, atualizadoEm: ag }, antes = antesDe(r, p);
+    try { await patchRow(r.id, p); toast((u ? 'Agora com ' + (u.nome || u.email) : 'Sem closer') + ': ' + r.nome, 'Desfazer', function(){ desfazer(r.id, antes); }); } catch(err){ toast(errMsg(err)); }
+  });
+  /* Travas (Dashboard, para o gestor e a Supervisão geral): toda mãe parada além do prazo, com o nome e o dono, num só lugar */
+  var TRAVA_SUCESSO_DIAS = 3, TRAVA_FILA_DIAS = 2;
+  function travasAgora(){
+    var rows = state.rows || [], sem = function(x){ return !String(x || '').trim(); };
+    var parada = function(r, dias){ var d = diasDesdeIso(r.posMudouEm || r.atualizadoEm); return d != null && d > dias; };
+    return [
+      ['Cadastro rápido sem closer', 'Ninguém da escala de closers recebeu a mãe. Confira se há closer ativo em Configurações › Equipe.', rows.filter(function(r){ return rapNaFila(r) && sem(r.contatoCloserEmail); }), function(r){ return ['Sem closer', tempoTxt(rapMinutos(r))]; }, 'entrada'],
+      ['Primeiro contato atrasado', 'Mais de ' + PRAZO_1O_CONTATO_MIN + ' minutos desde a chegada e nenhuma ligação registrada.', rows.filter(rapAtrasada), function(r){ return [r.contatoCloser || 'Sem closer', tempoTxt(rapMinutos(r))]; }, 'entrada'],
+      ['Sucesso do cliente sem responsável', 'Mãe com contrato e sem agente. A distribuição automática resolve quando houver agente de Sucesso do cliente ativo.', rows.filter(function(r){ return noContratos(r) && sem(r.posRespEmail); }), function(r){ return ['Sem responsável', trvDias(diasDesdeIso(r.contratoEm))]; }, 'sucesso'],
+      ['Sucesso do cliente parado', 'Mais de ' + TRAVA_SUCESSO_DIAS + ' dias sem nenhuma mudança na mãe.', rows.filter(function(r){ return noContratos(r) && !sem(r.posRespEmail) && parada(r, TRAVA_SUCESSO_DIAS); }), function(r){ return [r.posResp || 'Sem responsável', trvDias(diasDesdeIso(r.posMudouEm || r.atualizadoEm))]; }, 'sucesso'],
+      ['Urbana sem NIT', 'Sem NIT não sai a GPS. Peça o CNIS ou a CTPS à mãe.', rows.filter(function(r){ return noContratos(r) && !rural(r) && !semGps(r) && !nitOk(r.nit) && (diasDesdeIso(r.contratoEm) || 0) > TRAVA_SUCESSO_DIAS; }), function(r){ return [r.posResp || 'Sem responsável', trvDias(diasDesdeIso(r.contratoEm))]; }, 'gps'],
+      ['Fila de protocolo parada', 'Mais de ' + TRAVA_FILA_DIAS + ' dias na Fila de protocolo sem andar.', rows.filter(function(r){ return naFila(r) && (diasParado(r) || 0) > TRAVA_FILA_DIAS; }), function(r){ return ['—', trvDias(diasParado(r))]; }, 'protocolo']
+    ];
+  }
+  function trvDias(d){ d = +d || 0; return d === 1 ? '1 dia' : d + ' dias'; }
+  var trvSel = '';
+  var TRV_ETAPAS = [['entrada', 'Entrada'], ['sucesso', 'Sucesso do cliente'], ['gps', 'GPS e parto'], ['protocolo', 'Protocolo'], ['inss', 'INSS']];
+  function travasHtml(){
+    var ts = travasAgora().filter(function(t){ return t[2].length; });
+    var chave = function(t){ return semAcento(t[0]).replace(/[^a-z0-9]+/g, '-'); };
+    if (ts.length && !ts.some(function(t){ return chave(t) === trvSel; })) trvSel = chave(ts[0]);
+    var cols = TRV_ETAPAS.map(function(e, n){
+      var dela = ts.filter(function(t){ return t[4] === e[0]; }), tot = dela.reduce(function(a, t){ return a + t[2].length; }, 0);
+      return '<div class="trv-col' + (tot ? '' : ' ok') + '"><p class="trv-et"><span class="trv-n">' + (n + 1) + '</span><span class="trv-et-nome">' + esc(e[1]) + '</span><b class="tnum">' + tot + '</b></p>' +
+        (dela.length ? dela.map(function(t){ var k = chave(t); return '<button type="button" class="trv-mot" data-trv-aba="' + k + '" aria-pressed="' + (k === trvSel) + '" title="' + esc(t[1]) + '"><span>' + esc(t[0]) + '</span><b class="tnum">' + t[2].length + '</b></button>'; }).join('')
+          : '<p class="trv-livre">' + svgI('i-ok') + 'Nada travado</p>') + '</div>';
+    }).join('');
+    var paineis = ts.map(function(t){
+      var k = chave(t), et = TRV_ETAPAS.filter(function(e){ return e[0] === t[4]; })[0], l = t[2].slice().sort(function(a, b){ return String(a.atualizadoEm || '').localeCompare(String(b.atualizadoEm || '')); });
+      return '<div class="trv-pn' + (l.length > 5 ? ' corta' : '') + '" data-trv-pn="' + k + '"' + (k === trvSel ? '' : ' hidden') + '><p class="trv-regra"><b>' + esc((et ? et[1] + ' · ' : '') + t[0]) + '</b>' + esc(t[1]) + '</p>' +
+        '<div class="trv-lin trv-cab"><span>Mãe</span><span>Responsável</span><span>Parada há</span></div>' +
+        l.map(function(r){ var x = t[3](r); return '<button type="button" class="trv-lin" data-trava-abrir="' + esc(r.id) + '"><span class="trv-nome">' + esc(r.nome || 'Sem nome') + '</span><span class="trv-resp">' + esc(x[0]) + '</span><span class="trv-tempo tnum">' + esc(x[1]) + '</span></button>'; }).join('') +
+        (l.length > 5 ? '<button type="button" class="trv-mais" data-trv-mais>Ver todas (' + l.length + ')</button>' : '') + '</div>';
+    }).join('');
+    return '<div class="trv-box"><div class="trv-cols">' + cols + '</div>' + (ts.length ? '<div class="card trv-det">' + paineis + '</div>' : '') + '</div>';
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-trv-aba]');
+    if (a){ var box = a.closest('.trv-box'); trvSel = a.dataset.trvAba;
+      box.querySelectorAll('[data-trv-aba]').forEach(function(b){ b.setAttribute('aria-pressed', b === a); });
+      box.querySelectorAll('[data-trv-pn]').forEach(function(p){ p.hidden = p.dataset.trvPn !== trvSel; }); return; }
+    var m = e.target.closest && e.target.closest('[data-trv-mais]');
+    if (m){ var pn = m.closest('.trv-pn'), ab = pn.classList.toggle('aberto'); m.textContent = ab ? 'Ver menos' : 'Ver todas (' + pn.querySelectorAll('[data-trava-abrir]').length + ')'; }
+  });
+  document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-trava-abrir]'); if (b) abrirCard(b.dataset.travaAbrir, true); });
+  // Fechar contrato: o closer confirma quem fechou e completa o que o Sucesso do cliente e a GPS precisam (CPF, data do parto e a atividade)
   function fecharRapido(r){
     var eu = rapEu(), cx = 'width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line-2,#cdb7df);background:var(--soft,#f5eff9);color:inherit;font:inherit;margin:0 0 10px';
     var rot = function(t){ return '<label class="mini" style="display:block;margin:0 0 4px">' + t + '</label>'; };
@@ -5773,7 +6017,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       rot('É pescadora, agricultora ou indígena?') + '<select id="fr-ativ" style="' + cx + '">' + ativOpts(r) + '</select>' +
       rot('Data do fechamento') + '<input type="date" id="fr-data" value="' + iso(new Date()) + '" style="' + cx + '">' +
       '<label style="display:flex;gap:10px;align-items:flex-start;margin:2px 0 10px;font-size:14px;line-height:1.35"><input type="checkbox" id="fr-ass" style="margin-top:3px;width:18px;height:18px;flex:none"><span><b>Ela assinou o contrato e a procuração</b><br><span class="mini">Marque só depois que ela assinar.</span></span></label>' +
-      '<p style="margin:0 0 10px">A mãe vai para o <b>Pós-venda</b>, que cobra RG, CPF, senha gov.br e NIT.</p>' +
+      '<p style="margin:0 0 10px">A mãe vai para o <b>Sucesso do cliente</b>, que cobra RG, CPF, senha gov.br e NIT.</p>' +
       '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-x>Cancelar</button><button type="button" class="btn primary" data-ok>Confirmar fechamento</button></div></div>';
     ($('dlg').open ? $('dlg') : document.body).appendChild(f);
     var campo = function(id){ return f.querySelector('#' + id); };
@@ -5799,7 +6043,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       try {
         if (cardAberto && cardAberto.id === r.id) fecharCard();
         await patchRow(r.id, pf); f.remove();
-        toast('Contrato fechado: ' + r.nome + ' foi para o Pós-venda', 'Desfazer', function(){ desfazer(r.id, antes); });
+        toast('Contrato fechado: ' + r.nome + ' foi para o Sucesso do cliente', 'Desfazer', function(){ desfazer(r.id, antes); });
         if (!r.pastaId) ensureFolder(r.id, r.nome).catch(function(){});   // pasta no Drive para os documentos (o parceiro completa pelo aplicativo)
       } catch(err){ b.disabled = false; toast(errMsg(err)); }
     };
@@ -5817,7 +6061,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   /* ---------- Fila de protocolo: um botão por etapa ---------- */
   var FILA_COLS = [['conferir', 'Conferência'], ['protocolar', 'Protocolar', 'ok']];
   var FILA_LEGADO = { para_analisar: 'conferir', analise: 'conferir', fazer_requerimento: 'protocolar', redigindo: 'protocolar' };
-  var FILA_VAZIO = { conferir: 'Chega aqui quando o Pós-venda encaminha. A Controladoria aprova ou devolve.', protocolar: 'Aprovadas: preparar o requerimento e protocolar no INSS.', para_analisar: 'Chega aqui quando vem do Pós-venda.', analise: 'Ninguém em análise.', fazer_requerimento: 'Aprovados esperando alguém redigir.', redigindo: 'Ninguém redigindo.', protocolar: 'Requerimentos prontos para dar entrada.' };
+  var FILA_VAZIO = { conferir: 'Chega aqui quando o Sucesso do cliente encaminha. A Controladoria aprova ou devolve.', protocolar: 'Aprovadas: preparar o requerimento e protocolar no INSS.', para_analisar: 'Chega aqui quando vem do Sucesso do cliente.', analise: 'Ninguém em análise.', fazer_requerimento: 'Aprovados esperando alguém redigir.', redigindo: 'Ninguém redigindo.', protocolar: 'Requerimentos prontos para dar entrada.' };
   var FILA_ORDEM = FILA_COLS.map(function(c){ return c[0]; }), filaQ = '';
   function filaEtapaDe(r){ var e = FILA_LEGADO[r.filaEtapa] || r.filaEtapa; return FILA_ORDEM.indexOf(e) >= 0 ? e : 'conferir'; }
   function podeAnalisar(){ if (isAdmin()) return true; var e = meuEmail(), u = (state.equipe || []).filter(function(x){ return String(x.email).toLowerCase() === e; })[0]; return !!u && u.cargo === 'operacional'; }
@@ -5829,7 +6073,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     return '<button type="button" class="kb-btn" data-fila="protocolar" data-id="' + id + '">' + svgI('i-file') + 'Registrar protocolo</button>';
   }
   // como no BI de Vendas: registrar um problema (aparece em vermelho no cartão) e marcar a perda com motivo
-  // quem do Pós-venda fica com a cliente nova: a pessoa do cargo Pós-venda com menos clientes agora
+  // quem do Sucesso do cliente fica com a cliente nova: a pessoa do cargo Sucesso do cliente com menos clientes agora
   function respPosAuto(){
     var eq = (state.equipe || []).filter(function(u){ return u.ativo !== false && u.email && u.cargo === 'posvenda'; });
     if (!eq.length) return null;
@@ -5857,7 +6101,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       p = { arquivado: true, arquivadoEm: iso(new Date()), motivoArquivo: m.slice(0, 300), perdaEtapa: naFila(r) ? 'fila' : 'pos', perdaPor: meuNome(), atualizadoEm: ag };
       msg = r.nome + ' foi para Perdas e desqualificados';
     } else {
-      p = { arquivado: false, arquivadoEm: '', motivoArquivo: '', perdaEtapa: '', perdaPor: '', atualizadoEm: ag }; msg = r.nome + ' voltou para ' + (r.perdaEtapa === 'fila' ? 'a Fila de protocolo' : 'o Pós-venda');
+      p = { arquivado: false, arquivadoEm: '', motivoArquivo: '', perdaEtapa: '', perdaPor: '', atualizadoEm: ag }; msg = r.nome + ' voltou para ' + (r.perdaEtapa === 'fila' ? 'a Fila de protocolo' : 'o Sucesso do cliente');
     }
     var antes = antesDe(r, p);
     try { await patchRow(r.id, p); toast(msg, 'Desfazer', function(){ desfazer(r.id, antes); }); } catch(err){ toast(errMsg(err)); }
@@ -5903,9 +6147,9 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     if (acao === 'iniciar'){ p.filaEtapa = 'analise'; msg = 'Em análise'; }
     else if (acao === 'aprovar'){ p.filaPor = ''; p.filaEtapa = 'protocolar'; p.pvAnalise = 'aprovado'; p.analisePor = meuNome(); p.analiseEm = ag; msg = 'Aprovada: pronta para protocolar'; }
     else if (acao === 'devolver'){
-      var mot = String(window.prompt('Por que está devolvendo ao Pós-venda? (obrigatório)', '') || '').trim();
+      var mot = String(window.prompt('Por que está devolvendo ao Sucesso do cliente? (obrigatório)', '') || '').trim();
       if (mot.length < 3){ if (mot) toast('Escreva o motivo da devolução.'); return; }
-      p.pvAnalise = 'devolvido'; p.analiseMotivo = mot.slice(0, 300); p.analisePor = meuNome(); p.analiseEm = ag; p.filaEtapa = ''; msg = 'Devolvida ao Pós-venda';
+      p.pvAnalise = 'devolvido'; p.analiseMotivo = mot.slice(0, 300); p.analisePor = meuNome(); p.analiseEm = ag; p.filaEtapa = ''; msg = 'Devolvida ao Sucesso do cliente';
     }
     else if (acao === 'redigir'){ p.filaEtapa = 'redigindo'; msg = 'Redigindo requerimento'; }
     else if (acao === 'enviar'){ p.filaPor = ''; p.filaEtapa = 'protocolar'; msg = 'Pronta para protocolar'; }
@@ -5919,7 +6163,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var faltam = docsApp(r).filter(function(x){ return !x.ok; });
     if (gpsVencida(r) && !window.confirm('A GPS de ' + (r.nome || 'a cliente') + ' venceu em ' + fmtDate(gpsVencida(r)) + ' e não está marcada como paga.\n\nEncaminhar mesmo assim?')) return;
     if (faltam.length){
-      if (!window.confirm('A pasta está INCOMPLETA (faltam: ' + faltam.map(function(x){ return x.n; }).join(', ') + ').\n\nFechar a pasta incompleta gera penalidade de 50% para o Pós-venda (' + meuNome() + ').\n\nEncaminhar mesmo assim?')) return;
+      if (!window.confirm('A pasta está INCOMPLETA (faltam: ' + faltam.map(function(x){ return x.n; }).join(', ') + ').\n\nFechar a pasta incompleta gera penalidade de 50% para o Sucesso do cliente (' + meuNome() + ').\n\nEncaminhar mesmo assim?')) return;
       var rf = await lerFresca(id) || r;   // a lista de penalidades parte da versão do banco
       p.penalidades = (Array.isArray(rf.penalidades) ? rf.penalidades : []).concat([{ tipo: 'pasta_incompleta', percentual: 50, pos: meuNome(), email: meuEmail(), faltavam: faltam.map(function(x){ return x.n; }), em: ag }]);
     }
@@ -6162,7 +6406,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       '<label class="mini" style="display:block;margin:0 0 4px">Data do fechamento</label><input type="date" id="fc-data" value="' + iso(new Date()) + '">' +
       '<label style="display:flex;gap:10px;align-items:flex-start;margin:0 0 6px;font-size:14px;line-height:1.35"><input type="checkbox" id="fc-aceita"' + (r.propostaAceita ? ' checked' : '') + ' style="margin-top:3px;width:18px;height:18px;flex:none"><span><b>A cliente aceitou a proposta</b><br><span class="mini">Marque somente se ela aceitou a proposta na ligação.</span></span></label>' +
       '<input id="fc-prop" value="' + esc(r.propostaObs || '') + '" placeholder="Detalhe da proposta aceita (opcional)" style="width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line-2,#cdb7df);background:var(--soft,#f5eff9);color:inherit;font:inherit;margin:0 0 12px">' +
-      '<p style="margin:0 0 10px">A cliente vai para o <b>Pós-venda</b>.</p>' +
+      '<p style="margin:0 0 10px">A cliente vai para o <b>Sucesso do cliente</b>.</p>' +
       '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-x>Cancelar</button><button type="button" class="btn primary" data-ok>Confirmar fechamento</button></div></div>';
     ($('dlg').open ? $('dlg') : document.body).appendChild(f);
     f.querySelector('[data-x]').onclick = function(){ f.remove(); };
@@ -6187,7 +6431,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
         antes = antesDe(r, pf);
         await patchRow(r.id, pf);
         f.remove();
-        toast('Contrato fechado por ' + atendente + ': ' + r.nome + ' · foi para o Pós-venda', 'Desfazer', function(){ desfazer(r.id, antes); });
+        toast('Contrato fechado por ' + atendente + ': ' + r.nome + ' · foi para o Sucesso do cliente', 'Desfazer', function(){ desfazer(r.id, antes); });
       } catch(err){ this.disabled = false; toast(errMsg(err)); }
     };
   }
@@ -6520,12 +6764,12 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     q(r.desqualEm, 'Desqualificada' + (r.desqualMotivo ? ': ' + r.desqualMotivo : ''));
     if (doFluxoNovo(r)){ if (r.contrato && r.contrato.assinadoEm) q(r.contrato.assinadoEm, 'Contrato e procuração assinados no app (ZapSign)'); }
     else q(r.contratoEm, 'Contrato fechado' + (r.contratoPor ? ' por ' + r.contratoPor : '') + (r.propostaAceita ? ' · proposta aceita' : ''));
-    q(r.posMudouEm, 'Pós-venda: ' + posNome(r, POS_COLS.filter(function(c){ return c[0] === posEtapaDe(r); })[0] || [0, 'em andamento']) + (r.posResp ? ' (' + r.posResp + ')' : ''));
+    q(r.posMudouEm, 'Sucesso do cliente: ' + posNome(r, POS_COLS.filter(function(c){ return c[0] === posEtapaDe(r); })[0] || [0, 'em andamento']) + (r.posResp ? ' (' + r.posResp + ')' : ''));
     q(r.guiaPagaEm, 'Guia paga');
     q(r.criancaNasc, 'Bebê nasceu');
     q(r.certidaoEm, 'Certidão de nascimento recebida');
     q(r.encaminhadoEm, doFluxoNovo(r) ? 'Encaminhada para o protocolo' : 'Encaminhada para a análise da Controladoria');
-    q(r.analiseEm, (r.pvAnalise === 'devolvido' ? 'Devolvida ao Pós-venda' + (r.analiseMotivo ? ': ' + r.analiseMotivo : '') : 'Análise aprovada') + (r.analisePor ? ' (' + r.analisePor + ')' : ''));
+    q(r.analiseEm, (r.pvAnalise === 'devolvido' ? 'Devolvida ao Sucesso do cliente' + (r.analiseMotivo ? ': ' + r.analiseMotivo : '') : 'Análise aprovada') + (r.analisePor ? ' (' + r.analisePor + ')' : ''));
     q(r.der, 'Requerimento no INSS' + (r.protocoloInss ? ' · protocolo ' + r.protocoloInss : ''));
     (Array.isArray(r.penalidades) ? r.penalidades : []).forEach(function(p){ q(p.em, 'Penalidade ' + (p.percentual || 50) + '% · ' + (p.tipo === 'contato_expirado' ? 'prazo de contato (' + (p.closer || 'closer') + ')' : 'pasta incompleta (' + (p.pos || 'pós-venda') + ')')); });
     return ev.sort(function(a, b){ return b.em.localeCompare(a.em); });
@@ -6646,7 +6890,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   }
   function metaDocs(r){ var l = docsApp(r), ok = l.filter(function(x){ return x.ok; }).length; return ok === l.length ? '' : 'Documentos ' + ok + '/' + l.length; }
   // lista igual em todas as fases: cliente (com o aviso principal), etapa, data da fase, responsável, dias na etapa e o botão
-  /* Pós-venda do fluxo novo em planilha (pedido de 11/11/2026): no lugar da etapa, uma coluna por item com o check "ok",
+  /* Sucesso do cliente do fluxo novo em planilha (pedido de 11/11/2026): no lugar da etapa, uma coluna por item com o check "ok",
      e na linha o relógio do nascimento e o do pagamento da GPS */
   var PV_COLS = [['senha', 'Senha gov.br'], ['nit', 'NIT'], ['rg_frente', 'RG'], ['cpf', 'CPF']];
   // situação de um item: ok, falta ou na (não precisa), com a dica do mouse
@@ -6824,7 +7068,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     if (r.previsao && r.pagamento !== 'pago') st.push(kbSt('Pagamento previsto ' + fmtDate(r.previsao), 'ok'));
     var aud = r.audData ? 'Audiência ' + fmtDate(r.audData) + (r.audHora ? ' · ' + esc(r.audHora) : '') + (r.online ? ' · online' : '') : '';
     return { etapa: nomeEtapa(e), meta: ['<button type="button" class="copia" data-copiar="' + esc(r.processo) + '" title="Copiar o número do processo">' + esc(r.processo) + svgI('i-copy') + '</button>', aud || (res ? esc(res) : '')], status: st,
-      acao: ganhou(r) && isAdmin() ? '<span class="kb-rep">' + repasseCell(r) + '</span>' : '', resp: prospName(respAviso(r)), dias: diasDesdeIso(r.protocolo || r.atualizadoEm), dataVal: r.audData ? fmtDate(r.audData) : '—' };
+      acao: ganhou(r) && podeVerTudo() ? '<span class="kb-rep">' + repasseCell(r) + '</span>' : '', resp: prospName(respAviso(r)), dias: diasDesdeIso(r.protocolo || r.atualizadoEm), dataVal: r.audData ? fmtDate(r.audData) : '—' };
   }
   function judCard(r){ var i = judInfo(r); return kbCard(r, { resp: i.resp, dias: i.dias, diasRot: 'de ação', diasTit: 'desde o ajuizamento', meta: i.meta, status: i.status, acoes: i.acao }); }
   function pintarJudicial(list){
@@ -7326,7 +7570,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       dnCard('i-scale', 'Taxa de fechamento', rpM.taxa == null ? '—' : rpM.taxa + '%', rpM.entF + rpM.entN ? rpM.entF + ' fecharam · ' + rpM.entN + ' não fecharam' : 'nenhuma resolvida ainda') +
       dnCard('i-clock', 'Esperando o closer', rpM.esp, rpM.semLig ? plural(rpM.semLig, 'ainda sem ligação', 'ainda sem ligação') : 'agora', '', '', 'cr') + '</div>');
     // fases numa linha fina, em vez de um balão por fase
-    var dnGastosHtml = isAdmin() ? dnSecao('Gastos do período', 'Guias GPS pagas no período (11% do salário mínimo cada) e repasses a parceiros e prospectadores com baixa no período (Financeiro › Comissões). Ainda a pagar: guias que venceram agora e comissões sem baixa.', dnGastos(rows, no, noAnt)) : '';
+    var dnGastosHtml = podeVerTudo() ? dnSecao('Gastos do período', 'Guias GPS pagas no período (11% do salário mínimo cada) e repasses a parceiros e prospectadores com baixa no período (Financeiro › Comissões). Ainda a pagar: guias que venceram agora e comissões sem baixa.', dnGastos(rows, no, noAnt)) : '';
     // evolução + origem
     var baldes = dashBaldes(j, rows.map(dataCad).concat(rows.map(function(r){ return String(r.der || '').slice(0, 10); })).filter(Boolean)), corte = j.mensal ? 7 : 10;
     var serie = function(lista, data){ return baldes.map(function(b){ return lista.filter(function(r){ return diaLocal(data(r)).slice(0, corte) === b.k; }).length; }); };
@@ -7337,7 +7581,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var rosca = '<div class="card dn-origem"><p class="dash-graf-t">Origem das mães</p><p class="dash-graf-s">Como as mães chegaram no período</p>' + (ent.length ? dnRosca([{ nome: 'Indicação de parceiro', n: ind, cor: '--ser-1' }, { nome: 'Orgânico', n: org, cor: '--ser-2' }], ent.length, 'mães') +
       '<div class="dn-leg"><p><i style="background:var(--ser-1)"></i><span>Indicação de parceiro</span><b class="tnum">' + ind + '</b><small class="tnum">' + dnPct(ind, ent.length) + '</small></p><p><i style="background:var(--ser-2)"></i><span>Orgânico</span><b class="tnum">' + org + '</b><small class="tnum">' + dnPct(org, ent.length) + '</small></p></div>' +
       '<p class="dn-rodape">' + dnPct(ind, ent.length) + ' vieram de parceiros</p>' : '<div class="dn-vazio">Nenhuma mãe entrou no período</div>') + '</div>';
-    if (isAdmin()) html += dnSecao('Resultado do período', 'Honorários dos benefícios ganhos no período, o que já foi recebido (acerto feito), o que falta receber e o resultado: recebido menos guias e repasses pagos no período.', dnResultado(rows, no, noAnt, ant));
+    if (podeVerTudo()) html += dnSecao('Resultado do período', 'Honorários dos benefícios ganhos no período, o que já foi recebido (acerto feito), o que falta receber e o resultado: recebido menos guias e repasses pagos no período.', dnResultado(rows, no, noAnt, ant));
     html += dnGastosHtml;
     html += dnSecao('Evolução e origem', '', '<div class="dn-evo"><div class="card dash-graf-card">' + cab + dashGrafico(dashSerie, Math.floor(box.clientWidth * 0.64 - 40)) + '</div>' + rosca + '</div>');
     html += dnSecao('Mapa das mães', 'Mães que entraram no período, por estado e cidade. Clique no estado ou na cidade para ver quem são.', dnMapa(ent));
@@ -7560,8 +7804,8 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     html += '<section class="pn-c pn-cpf"><div class="pn-h"><h2 class="pn-t">Perfil das mães</h2></div><p class="pn-sub">Das que entraram ' + (j.ini ? 'no período' : 'desde o início') + '</p>' +
       (nEnt ? '<div class="pn-perfil"><div><p class="pn-mini-t">Paga a GPS?</p>' + pnPartes([{ nome: 'Paga a GPS', n: nGpsP, cor: '--ser-1' }, { nome: 'Pescadora, agricultora ou indígena', n: nEsp, cor: '--ser-2' }, { nome: 'Ainda sem resposta', n: nSemR, cor: '--pn-cinza' }], nEnt) + '</div>' +
         '<div><p class="pn-mini-t">Como chegaram</p>' + pnPartes([{ nome: 'Indicação de parceiro', n: nInd, cor: '--ser-1' }, { nome: 'Orgânico', n: nEnt - nInd, cor: '--ser-2' }], nEnt) + '</div></div>' : '<div class="pn-vazio">Sem mães no período.</div>') + '</section>';
-    // 7. financeiro (só administrador)
-    if (isAdmin()){
+    // 7. financeiro (gestor e Supervisão geral)
+    if (podeVerTudo()){
       var somaH = function(l){ return l.reduce(function(a, r){ return a + honorarios(r); }, 0); };
       var gan = rows.filter(function(r){ return no(pnAprovEm(r)); }), rec = rows.filter(function(r){ return ganhou(r) && r.repasse && r.repasse.data && no(pnDia(r.repasse.data)); }), aRec = rows.filter(function(r){ return ganhou(r) && !(r.repasse && r.repasse.data); });
       var valG = function(r){ return Number(r.gpsValor) > 0 ? Number(r.gpsValor) : (gpsValor() || 0); }, gastoG = rows.filter(function(r){ return no(pnDia(r.guiaPagaEm)); }).reduce(function(a, r){ return a + valG(r); }, 0);
@@ -7621,8 +7865,8 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       dashCard('i', 'i-inss', 'Requerimentos feitos', reqs.length, 'no período') +
       dashCard('i', 'i-check', 'Concedidos', rows.filter(function(r){ return r.inssStatus === 'concedido' && no(r.inssDecisaoEm); }).length, 'decididos no período') +
       dashCard('i', 'i-x', 'Indeferidos', rows.filter(function(r){ return r.inssStatus === 'indeferido' && no(r.inssDecisaoEm); }).length, 'decididos no período') + '</div>');
-    else html += dashSecao('Pós-venda, protocolo e INSS', 'no período', '<div class="stats">' +
-      dashCard('k', 'i-alert', 'GPS a pagar', pos.filter(gpsTarefa).length, 'agora no Pós-venda') +
+    else html += dashSecao('Sucesso do cliente, protocolo e INSS', 'no período', '<div class="stats">' +
+      dashCard('k', 'i-alert', 'GPS a pagar', pos.filter(gpsTarefa).length, 'agora no Sucesso do cliente') +
       dashCard('h', 'i-file', fluxoVista === 'novo' ? 'Encaminhadas para protocolo' : 'Encaminhadas para análise', rows.filter(function(r){ return no(r.encaminhadoEm); }).length, 'no período') +
       dashCard('i', 'i-inss', 'Protocolos no INSS', rows.filter(function(r){ return no(r.der); }).length, 'no período') +
       dashCard('i', 'i-check', 'Concedidos', rows.filter(function(r){ return r.inssStatus === 'concedido' && no(r.inssDecisaoEm); }).length, 'decididos no período') +
@@ -7697,7 +7941,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   function guardar(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
   /* ---------- dois fluxos (como Advogados | Educação no BI de Vendas) ----------
      novo: mãe marcada fluxo:'novo' (desde 06/11/2026 o cadastro do app com contrato ZapSign vem marcado pelo SQL 58; e o Novo cadastro feito com o BI no Fluxo novo);
-           sem closer e sem Controladoria: entra direto no Pós-venda
+           sem closer e sem Controladoria: entra direto no Sucesso do cliente
      antigo: todas as outras; segue como era, com closer, Controladoria e Fila (cadastros antigos e app desatualizado, sem contrato) */
   function diaCadastro(r){ return r.criadoEm ? diaLocal(r.criadoEm) : String(r.dataCadastro || '').slice(0, 10); }
   function doFluxoNovo(r){ return r.fluxo === 'novo' || !!r.contratoEm || !!r.cadastroRapido; }   // o Fluxo antigo acabou (18/11/2026): quem já tem contrato fica no novo; quem nunca fechou contrato sai do BI (continua guardada no banco)
@@ -7723,7 +7967,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     render();
   }
   document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button[data-fluxo]'); if (b) trocarFluxo(b.dataset.fluxo); });
-  // mãe do fluxo novo não passa por closer: entra no Pós-venda com o contrato do app (um de cada vez, uma vez só)
+  // mãe do fluxo novo não passa por closer: entra no Sucesso do cliente com o contrato do app (um de cada vez, uma vez só)
   var levadasPos = {}, filaLevar = Promise.resolve(), cargaPos = {};
   function respPosNovo(){
     var eq = (state.equipe || []).filter(function(u){ return u.ativo !== false && u.email && u.cargo === 'posvenda'; });
@@ -7814,7 +8058,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     ['tab-gps', 'tab-nasc', 'tab-req', 'tab-rap'].forEach(function(i){ if ($(i)) $(i).hidden = !nv; });
     // fluxo novo: uma seção só, na ordem da jornada; desqualificada nem entra, então não há Comercial nem Perdas
     ['lbl-com', 'tab-desq', 'lbl-op'].forEach(function(i){ if ($(i)) $(i).hidden = nv; });
-    if ($('lbl-pos')) $('lbl-pos').textContent = nv ? 'Jornada da mãe' : 'Pós-venda';
+    if ($('lbl-pos')) $('lbl-pos').textContent = nv ? 'Jornada da mãe' : 'Sucesso do cliente';
     pintarFluxoSeg();
   }
   var ORDENS = [['', '↕ Prazo mais perto'], ['atividade', '↕ Última atividade'], ['nome', '↕ Nome (A–Z)'], ['etapa', '↕ Tempo na etapa'], ['cadastro', '↕ Cadastro mais recente']];
@@ -7939,15 +8183,15 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     else toast('Essa passagem não é permitida por aqui.');
   }
   function faseDe(r){ if (r.arquivado) return arquivadoPago(r) ? 'r' : 'q'; if (rapidoAberto(r)) return r.leadStatus === 'desqualificado' ? 'q' : 'cr'; if (String(r.processo || '').trim()) return 'c'; if (requerido(r)) return 'i'; if (naFila(r)) return doFluxoNovo(r) ? 'rq' : 'h'; if (noContratos(r)) return doFluxoNovo(r) ? faseNovoPos(r) : 'k'; if (desqualificada(r) || perdidoAuto(r)) return 'q'; return 'd'; }
-  // fluxo novo: senha/documentos ficam no Pós-venda; GPS, nascimento e certidão/requerimento ganham tela própria
+  // fluxo novo: senha/documentos ficam no Sucesso do cliente; GPS, nascimento e certidão/requerimento ganham tela própria
   // gestante que paga GPS, com NIT válido, guia ainda não paga e contrato sem pendência: a guia já pode sair
   function aptaGps(r){ return !rural(r) && !semGps(r) && !nascido(r) && !gpsPaga(r) && !ctPend(r) && nitOk(r.nit) && ['senha', 'docs', 'prazo_gps', 'gps'].indexOf(posEtapaDe(r)) >= 0; }
   function faseNovoPos(r){
     if (!r.tipoSegurada) return 'k';            // o escritório decide rural ou urbano antes de qualquer guia
-    if (ctPend(r)) return 'k';                  // contrato do ZapSign sem assinatura: a guia não sai; fica no Pós-venda com a pendência Contrato (o prazo da GPS aparece na linha)
+    if (ctPend(r)) return 'k';                  // contrato do ZapSign sem assinatura: a guia não sai; fica no Sucesso do cliente com a pendência Contrato (o prazo da GPS aparece na linha)
     if (gpsTarefa(r) && nitOk(r.nit)) return 'gp';   // prazo da GPS chegou e tem NIT: o pagamento automático segue mesmo com outra pendência (aparece na linha)
     if (aptaGps(r)) return 'gp';                // já pode pagar a guia (tem NIT): fica na GPS mesmo faltando senha ou documento (pedido de 11/11/2026)
-    if (faltamTxt(r)) return 'k';               // senha gov.br, documento, NIT ou prova rural faltando: Pós-venda resolve
+    if (faltamTxt(r)) return 'k';               // senha gov.br, documento, NIT ou prova rural faltando: Sucesso do cliente resolve
     var e = posEtapaDe(r); return e === 'prazo_gps' || e === 'gps' ? 'gp' : e === 'nasc' ? 'an' : e === 'cert' || e === 'ok' ? 'rq' : 'k';
   }
   function faseTexto(r){
@@ -8082,6 +8326,9 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   // supervisão geral (SQL 63): cadastra e edita consultores (parceiros) e supervisores (prospectadores) e cria o login deles no aplicativo; valores de repasse continuam só com o gestor
   function ehSupervisor(){ return !!(state.me && state.me.cargo === 'supervisao'); }
   function podeCadastrarParc(){ return isAdmin() || ehSupervisor(); }
+  // 16/12/2026 (pedido: "a supervisão geral feita pela Manuela... pode verificar tudo... é como se fosse um gestor"): vê todas as telas, o Financeiro e os números do Dashboard;
+  // Configurações (equipe, integrações e valores de repasse) continuam só com o gestor
+  function podeVerTudo(){ return isAdmin() || ehSupervisor(); }
 
   /* ---------- equipe ---------- */
   var FUNCAO = { admin: 'Gestor', assistente: 'Equipe' };
@@ -9338,7 +9585,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     renderContest();
   });
 
-  var CARGOS = { closer: ['Closers', 'Comercial: ligam para as mães e fecham os contratos'], operacional: ['Agentes operacionais', 'Documentos, requerimentos e acompanhamento no INSS'], judicial: ['Agentes judiciais', 'Ações na Justiça, audiências e acompanhamento dos processos'], posvenda: ['Pós-venda', 'Acompanham a cliente depois do contrato e do benefício'], supervisao: ['Supervisão geral', 'Cadastram consultores (parceiros) e supervisores (prospectadores) e criam o acesso deles no aplicativo'], admin: ['Gestores', 'Acesso total ao sistema'] };
+  var CARGOS = { closer: ['Closers', 'Comercial: ligam para as mães e fecham os contratos'], operacional: ['Agentes operacionais', 'Documentos, requerimentos e acompanhamento no INSS'], judicial: ['Agentes judiciais', 'Ações na Justiça, audiências e acompanhamento dos processos'], posvenda: ['Agentes de Sucesso do cliente', 'Levam a mãe do contrato até a documentação completa'], supervisao: ['Supervisão geral', 'Cadastram consultores (parceiros) e supervisores (prospectadores) e criam o acesso deles no aplicativo'], admin: ['Gestores', 'Acesso total ao sistema'] };
   var CARGOS_ORDEM = ['closer', 'operacional', 'judicial', 'posvenda', 'supervisao', 'admin'];
   function cargoDe(u){ return u && CARGOS[u.cargo] ? u.cargo : (u && u.funcao === 'admin' ? 'admin' : 'operacional'); }
   function renderEquipe(){
@@ -9374,7 +9621,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var base = state.todas || state.rows;
     if (id){ state.todas = base.map(function(r){ return r.id === id ? Object.assign({ id: id }, data) : r; }); }
     else { state.todas = base.concat([Object.assign({ id: nid }, data)]); }
-    filtrarFluxo(); render(); levarFluxoNovo();
+    filtrarFluxo(); render(); levarFluxoNovo(); distribuirDonos();
     return nid;
   }
 
@@ -9621,7 +9868,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     state.editBase = r ? JSON.parse(JSON.stringify(r)) : null;
     $('form').classList.toggle('novo', !r || !!compacto); // cadastro inicial: só os dados do cliente
     $('form').classList.toggle('com-pasta', !!(r && (comPasta || !r.pastaUrl)));   // sem pasta ligada: mostra o campo para colar o link
-    $('f-title').textContent = r ? 'Editar cliente' : fluxoVista === 'novo' ? 'Nova mãe (fluxo novo: vai direto ao Pós-venda)' : 'Novo cadastro (orgânico)';
+    $('f-title').textContent = r ? 'Editar cliente' : fluxoVista === 'novo' ? 'Nova mãe (fluxo novo: vai direto ao Sucesso do cliente)' : 'Novo cadastro (orgânico)';
     $('f-nome').value = r ? r.nome || '' : '';
     $('f-cpf').value = r ? r.cpf || '' : '';
     $('f-rg').value = r ? r.rg || '' : '';
@@ -9820,7 +10067,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     if (!state.editing && fluxoVista === 'novo') data.fluxo = 'novo';
     // na edição, vai para o banco só o que é diferente do cadastro atual
     var mudou = null;
-    if (state.editing){ mudou = {}; Object.keys(data).forEach(function(k){ if (!mesmoValor(data[k], prev[k])) mudou[k] = data[k]; }); }   // Novo cadastro feito no Fluxo novo: sem closer, vai direto ao Pós-venda
+    if (state.editing){ mudou = {}; Object.keys(data).forEach(function(k){ if (!mesmoValor(data[k], prev[k])) mudou[k] = data[k]; }); }   // Novo cadastro feito no Fluxo novo: sem closer, vai direto ao Sucesso do cliente
     $('f-save').disabled = true;
     try {
       var isNew = !state.editing;
@@ -10080,7 +10327,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     d: ['Cadastro', 'Clientes ainda sem requerimento no INSS: dados, documentos e prazo'],
     i: ['INSS', 'Requerimentos administrativos: análise, exigências, concessões e indeferimentos'],
     c: ['Judicial', 'Ações judiciais: acompanhamento do processo até a sentença e o pagamento'],
-    k: ['Pós-venda', 'Contratos fechados: documentos, GPS, nascimento e certidão, até a análise da Controladoria'],
+    k: ['Sucesso do cliente', 'Contratos fechados: documentos, GPS, nascimento e certidão, até a análise da Controladoria'],
     q: ['Perdas e desqualificados', 'Quem não seguiu em frente e o motivo; dá para reativar quem ainda não fechou contrato'],
     h: ['Fila de protocolo', 'Da análise da Controladoria até o protocolo no INSS'],
     a: ['Audiências', 'Pauta por dia, avisos e convites'],
@@ -10098,7 +10345,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   };
   function showTab(which){
     state.view = which;
-    if ((which === 'e' || which === 'f') && !isAdmin()) which = 'b';
+    if ((which === 'e' && !isAdmin()) || (which === 'f' && !podeVerTudo())) which = 'b';
     if (fluxoVista === 'novo' && (which === 'd' || which === 'h' || which === 'q')) which = which === 'h' ? 'rq' : 'k';   // fluxo novo não tem Cadastro, Fila nem Perdas
     if (fluxoVista !== 'novo' && (which === 'gp' || which === 'an' || which === 'rq' || which === 'cr')) which = 'k';
     telaAberta = which; if (telaDoFunil(which)) ultimaFase = which;
@@ -10729,15 +10976,15 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   /* ---------- Lista nova das mães, 2ª versão (23/11/2026). O usuário achou a 1ª "horrível"; a crítica de layout pediu menos vermelho, linhas baixas
      numa linha só, cabeçalho de duas linhas e a ficha ao lado da lista. Proposta aprovada: "vamos testar essa proposta".
      Só no computador e no fluxo novo; no celular continua a lista de antes. Recebe a mesma lista que a tela já filtrou (busca, Filtrar, ordem,
-     Minhas clientes) e mantém as caixinhas do Pós-venda (data-pv), copiar (data-copiar, data-gpn-copia) e o clique na linha, que abre a ficha. ---------- */
+     Minhas clientes) e mantém as caixinhas do Sucesso do cliente (data-pv), copiar (data-copiar, data-gpn-copia) e o clique na linha, que abre a ficha. ---------- */
   // zoom do BI nas telas grandes (CSS: 1 até 1799px; 1.05 e 1.1 acima). Medidas da tela (getBoundingClientRect, clientX, innerWidth) divididas por ele viram medidas do BI
   function zoomBI(){ var z = parseFloat(getComputedStyle(document.documentElement).zoom); return z > 0 ? z : 1; }
   function lnLigada(){ return fluxoVista === 'novo' && window.innerWidth >= 1000; }
   function lnSplit(){ return document.documentElement.classList.contains('fc-split'); }
   var LN_BOX = { 'rap-list': 'cr', 'ctr-list': 'k', 'gpn-list': 'gp', 'nan-list': 'an', 'rqn-list': 'rq', 'inss-list': 'i', 'list': 'c', 'r-list': 'r' };
   var LN_ETAPA = {
-    cr: [0, 'Cadastro rápido', 'Mães cadastradas no aplicativo só com o nome e o WhatsApp. O closer liga, completa CPF, parto e atividade e fecha o contrato; com o contrato fechado, a mãe vai para o Pós-venda.'],
-    k:  [1, 'Pós-venda', 'Só as exceções: senha gov.br, NIT, RG e CPF, e a pergunta se é pescadora, agricultora ou indígena. Com tudo completo, a mãe segue sozinha. As caixinhas resolvem ali mesmo.'],
+    cr: [0, 'Cadastro rápido', 'Mães cadastradas no aplicativo só com o nome e o WhatsApp. O closer liga, completa CPF, parto e atividade e fecha o contrato; com o contrato fechado, a mãe vai para o Sucesso do cliente.'],
+    k:  [1, 'Sucesso do cliente', 'Só as exceções: senha gov.br, NIT, RG e CPF, e a pergunta se é pescadora, agricultora ou indígena. Com tudo completo, a mãe segue sozinha. As caixinhas resolvem ali mesmo.'],
     gp: [2, 'GPS', 'Guia da segurada facultativa (código 1473). Vence no dia 15 do mês seguinte; em feriado ou fim de semana, no próximo dia útil. A primeira guia não pode atrasar.'],
     an: [3, 'Aguardando parto', 'GPS paga, ou pescadora, agricultora ou indígena (sem GPS). Agora é esperar o parto.'],
     rq: [4, 'Requerimento', 'O bebê nasceu: falta a certidão de nascimento e o requerimento no INSS.'],
@@ -10758,7 +11005,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   // prioridade da linha: 'at' = prazo nosso passou (faixa vermelha); 'lg' = vence em até 7 dias (faixa lilás)
   function lnTom(t, r){
     var hoje = iso(new Date()), perto = function(d){ var n = daysUntil(d); return n != null && n >= 0 && n <= 7; };
-    if (t === 'cr') return rapEspera(r) >= 2 && !(r.tentativas > 0) ? 'lg' : '';
+    if (t === 'cr') return rapAtrasada(r) || (r.tentativas || 0) >= CADENCIA_MAX ? 'at' : !rapProximaEm(r) && r.tentativas > 0 ? 'lg' : '';
     if (t === 'k' || t === 'gp'){ if (!r.tipoSegurada && t === 'k') return ''; if (rural(r) || semGps(r) || gpsPaga(r)) return ''; var v = prazoGps(r); return v && v < hoje ? 'at' : v && perto(v) ? 'lg' : ''; }
     if (t === 'an'){ var p = String(r.dpp || '').slice(0, 10); return p && p < hoje ? 'at' : p && perto(p) ? 'lg' : ''; }
     if (t === 'i'){ var k = statusInss(r); if (k === 'exigencia'){ var e = String(r.exigenciaPrazo || '').slice(0, 10); return e && e < hoje ? 'at' : 'lg'; } return analiseAtrasada(r) ? 'lg' : ''; }
@@ -10774,7 +11021,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
       var f = docsApp(r).filter(function(x){ return !x.ok; }).map(function(x){ return x.k === 'rg_frente' ? 'RG' : x.k === 'senha' ? 'Senha gov.br' : x.k === 'nit' ? 'NIT' : x.k === 'cpf' ? 'CPF' : x.n; });
       return f.length ? lnFt('Falta ' + f.join(', '), '', '') : lnFt('Tudo completo', 'ok', 'i-check');
     }
-    if (t === 'cr'){ var tt = rapTent(r); return tt ? lnFt(tt, 'lar', 'i-phone') : lnFt('Ainda não ligou', '', 'i-clock'); }
+    if (t === 'cr') return rapSituacao(r);
     if (t === 'gp'){ var v = prazoGps(r); return !nitOk(r.nit) ? lnFt('Falta o NIT', 'verm', 'i-alert') : v && v < hoje ? lnFt('Pagamento não confirmado', 'verm', 'i-alert') : gpsTarefa(r) ? lnFt('Prazo chegou: pagar a guia', 'lar', 'i-clock') : gpsGerar(r) ? lnFt('Guia pronta', 'ok', 'i-check') : lnFt('Aguardando o prazo', '', 'i-clock'); }
     if (t === 'an') return rural(r) ? lnFt(ativNovoTxt(r) + ' · sem GPS', '', '') : semGps(r) ? lnFt('Sem GPS', '', '') : gpsPaga(r) ? lnFt('GPS paga', 'ok', 'i-check') : lnFt('GPS a conferir', 'lar', 'i-alert');
     if (t === 'rq') return noContratos(r) && posEtapaDe(r) === 'cert' ? lnFt('Esperando a certidão', '', 'i-clock') : lnFt('Pronta para requerer', 'lar', 'i-file');
@@ -10805,12 +11052,12 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     if (t === 'k') return [M,
       ['Senha gov.br', 100, function(r){ return pvCel(r, 'senha'); }, 'c'], ['NIT', 58, function(r){ return pvCel(r, 'nit'); }, 'c'], ['RG', 52, function(r){ return pvCel(r, 'rg_frente'); }, 'c'], ['CPF', 52, function(r){ return pvCel(r, 'cpf'); }, 'c'],
       ['Prazo da GPS', 178, function(r){ return lnPrazo('k', r); }], R, N];
-    if (t === 'cr') return [M,
-      ['WhatsApp', 172, function(r){ var tel = foneDe(r); return tel ? '<span class="tnum">' + esc(fmtTel(tel)) + '</span>' + lnCp('data-copiar', digits(tel), 'Copiar o WhatsApp') : '<span class="ln-vz">—</span>'; }],
-      ['Cadastro de', 176, function(r){ return '<span class="ln-mute">' + esc(rapParceiro(r)) + '</span>'; }],
-      ['Situação', 196, function(r){ return lnFalta('cr', r); }],
-      ['Esperando', 86, function(r){ return lnDias(rapEspera(r)); }, 'r'],
-      ['', 330, function(r){ return rapBotoes(r); }]];
+    if (t === 'cr') return [
+      ['Mãe', '', function(r){ var tel = foneDe(r); return '<div class="rap-mae"><span class="ln-nome" title="' + esc(r.nome || '') + '">' + esc(r.nome || 'Sem nome') + '</span><span class="rap-tel">' + (tel ? '<span class="tnum">' + esc(fmtTel(tel)) + '</span>' + lnCp('data-copiar', digits(tel), 'Copiar o WhatsApp') : 'sem WhatsApp') + '</span></div>'; }, 'rap-c-mae'],
+      ['Veio de', 160, function(r){ var o = rapParceiro(r); return '<span class="ln-mute" title="' + esc(o) + '">' + esc(o) + '</span>'; }],
+      ['Closer', 180, function(r){ return closerCel(r); }],
+      ['Situação', 190, function(r){ return lnFalta('cr', r); }],
+      ['', 340, function(r){ return rapBotoes(r); }, 'rap-c-acoes']];
     if (t === 'gp') return [M, ['O que falta', 236, function(r){ return lnFalta('gp', r); }], ['Prazo da GPS', 178, function(r){ return lnPrazo('gp', r); }], R, N,
       ['', 56, function(r){ var g = gpsGerar(r); return g ? lnCp('data-gpn-copia', g.digitos, 'Copiar o código de barras da guia') : ''; }, 'c']];
     if (t === 'an') return [M, ['Situação', 236, function(r){ return lnFalta('an', r); }], ['Parto previsto', 178, function(r){ return lnPrazo('an', r); }], R, N];
@@ -10822,7 +11069,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     if (t === 'r') return [M, ['Situação', 250, function(r){ return lnFalta('r', r); }], ['Encerrado', 150, function(r){ return lnPrazo('r', r); }], ['Benefício', 120, function(r){ return '<span class="tnum ln-mute">' + brl(r.recebimento && r.recebimento.valor ? r.recebimento.valor : valorBenef(r)) + '</span>'; }, 'r'], R];
     return null;
   }
-  // filtros de cima (com a contagem): mexem nos mesmos filtros que a tela já tinha (Pós-venda, INSS, Judicial e Arquivados) ou num filtro próprio (GPS, Parto e Requerimento)
+  // filtros de cima (com a contagem): mexem nos mesmos filtros que a tela já tinha (Sucesso do cliente, INSS, Judicial e Arquivados) ou num filtro próprio (GPS, Parto e Requerimento)
   function lnFiltros(t, lista){
     var F;
     if (t === 'k'){
@@ -10995,7 +11242,7 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
   function fcCopia(v, tit){ return v ? '<button type="button" class="fct-cp" data-fc-copia="' + esc(v) + '" title="' + esc(tit) + '" aria-label="' + esc(tit) + '">' + svgI('i-copy') + '</button>' : ''; }
   function fcTopo(r){
     var t = faseDe(r), pos = FCT_POS[t], prox = fcProximo(r, t), atr = lnTom(t, r) === 'at';
-    var nomes = ['Pós-venda', 'GPS', 'Aguardando parto', 'Requerimento', t === 'c' ? 'Judicial' : 'INSS', 'Arquivados'];
+    var nomes = ['Sucesso do cliente', 'GPS', 'Aguardando parto', 'Requerimento', t === 'c' ? 'Judicial' : 'INSS', 'Arquivados'];
     var ids = fcIdsDaLista(), i = ids.indexOf(r.id), fixa = cardAberto && cardAberto.el.classList.contains('fc-fixa');
     var cpf = digits(r.cpf), tel = foneDe(r), ico = prox[0] === 'verm' ? 'i-alert' : prox[0] === 'ok' ? 'i-check' : 'i-clock';
     var nasc = r.criancaNasc ? ['Nascimento', fmtDate(String(r.criancaNasc).slice(0, 10))] : ['Parto previsto', r.dpp ? fmtDate(String(r.dpp).slice(0, 10)) : ''];
@@ -11021,21 +11268,21 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     if (cardAberto && cardAberto.senha && cardAberto.senha.fase === 'editando') return;   // alguém digitando a senha: não apaga o campo
     h.innerHTML = fcTopo(r);
   }
-  // Pós-venda: as pendências, cada uma com o botão que resolve ali mesmo
+  // Sucesso do cliente: as pendências, cada uma com o botão que resolve ali mesmo
   function fcPendencias(r){
     if (faseDe(r) !== 'k') return '';
     var itens = docsApp(r).filter(function(x){ return ['senha', 'nit', 'rg_frente', 'cpf', 'procuracao'].indexOf(x.k) >= 0; });
     var dica = { senha: 'vai para o cofre; só a equipe vê', nit: 'o robô procura nos documentos a cada 10 minutos', rg_frente: 'foto da frente e do verso', cpf: 'pode estar no próprio RG', procuracao: 'assinados no cadastro, pelo aplicativo' };
     var acao = { senha: ['senha', 'Adicionar senha'], nit: ['nit', 'Adicionar NIT'], rg_frente: ['doc:rg_frente', 'Marcar recebido'], cpf: ['doc:cpf', 'Marcar recebido'] };
     var nome = function(x){ return x.k === 'rg_frente' ? 'RG' : x.n; };
-    return '<div class="fcp"><p class="fc-sec0">Pendências do Pós-venda</p><ul>' + itens.map(function(x){
+    return '<div class="fcp"><p class="fc-sec0">Pendências do Sucesso do cliente</p><ul>' + itens.map(function(x){
       return x.ok ? '<li class="ok"><span class="fcp-q">' + svgI('i-check') + '</span><div><b>' + esc(nome(x)) + '</b></div>' + (x.k === 'rg_frente' || x.k === 'cpf' ? '<button type="button" class="fcp-des" data-fc-acao="desdoc:' + x.k + '">Desmarcar</button>' : '<span class="fcp-ok">Ok</span>') + '</li>'
         : '<li class="f"><span class="fcp-q"></span><div><b>' + esc(nome(x)) + '</b></div>' + (acao[x.k] ? '<button type="button" class="fcp-b" data-fc-acao="' + acao[x.k][0] + '">' + esc(acao[x.k][1]) + '</button>' : '') + '</li>';
     }).join('') +
       '<li class="' + (r.tipoSegurada ? 'ok' : 'f') + '"><span class="fcp-q">' + (r.tipoSegurada ? svgI('i-check') : '') + '</span><div><b>' + esc(r.tipoSegurada ? (rural(r) ? ativNovoTxt(r) + ' · sem GPS' : 'Paga a GPS') : 'Pescadora, agricultora ou indígena?') + '</b></div><button type="button" class="fcp-b' + (r.tipoSegurada ? ' sec' : '') + '" data-fc-acao="atividade">' + (r.tipoSegurada ? 'Mudar' : 'Responder') + '</button></li>' +
       '</ul></div>';
   }
-  // corpo da ficha ao lado: as pendências (no Pós-venda) no começo da aba da etapa; depois a mesma janela de antes
+  // corpo da ficha ao lado: as pendências (no Sucesso do cliente) no começo da aba da etapa; depois a mesma janela de antes
   function fcCorpoLado(r){ return fcDados(r).replace('<div class="fc-p p-dados">', '<div class="fc-p p-dados">' + fcPendencias(r)) + fcArquivos(r) + fcHistorico(r) + fcRobos(r); }
   function fcCorpoAjustar(el){ var b = el.querySelector('[data-fc-salvar]'); if (b) b.textContent = 'Salvar alterações'; }
   // os botões do Próximo passo e das pendências: fazem o mesmo que os botões que já existiam na lista e na ficha
@@ -11365,6 +11612,7 @@ function tentarParceiro(cpf, senha){
     state.me = { email: email, funcao: f.data, cargo: (p.data && p.data.cargo) || '', nome: (p.data && p.data.nome) || email };
     document.body.dataset.role = f.data;
     document.body.dataset.cad = (f.data === 'admin' || state.me.cargo === 'supervisao') ? 'sim' : '';
+    document.body.dataset.tudo = (f.data === 'admin' || state.me.cargo === 'supervisao') ? 'sim' : '';
     $('me').textContent = state.me.nome + ' · ' + (FUNCAO[f.data] || f.data); $('me-ola').textContent = primeiroNome(state.me.nome); $('me-av').textContent = String(state.me.nome || '?').trim().charAt(0).toUpperCase();
     $('auth').hidden = true; $('app').hidden = false;
     try { var sv = sessionStorage.getItem('qe-view'); showTab(sv && VIEWS[sv] ? sv : state.view || 'b'); } catch(e){ showTab(state.view || 'b'); }
@@ -11375,7 +11623,7 @@ function tentarParceiro(cpf, senha){
     if (f.data === 'admin'){ djStatus(); cpStatus(); clStatus(); zsStatus(); }
     function carimbo(){ var n = new Date(); $('sync').textContent = 'Atualizado: ' + n.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ', ' + n.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
     function caiu(){ $('sync').textContent = 'Conexão interrompida'; banner('A conexão com a base foi interrompida. Recarregue a página.'); }
-    watchTable('clientes', function(rows){ state.todas = rows; filtrarFluxo(); banner(''); carimbo(); render(); acertarNomesDoApp(); ligarPastasQueFaltam(); levarFluxoNovo(); }, caiu);
+    watchTable('clientes', function(rows){ state.todas = rows; filtrarFluxo(); banner(''); carimbo(); render(); acertarNomesDoApp(); ligarPastasQueFaltam(); levarFluxoNovo(); distribuirDonos(); }, caiu);
     watchTable('prospectadores', function(rows){ state.prosp = rows; render(); }, function(){});
     if (f.data === 'admin') watchTable('equipe_pedidos', function(rows){ state.pedidos = rows; renderPedidos(); }, function(){}, function(x){ return x; }, 'id');
     watchTable('equipe', function(rows){
@@ -11707,7 +11955,7 @@ function tentarParceiro(cpf, senha){
     var ps = (state.pedidos || []).filter(function(p){ return p.status === 'pendente'; }).sort(function(a, b){ return String(a.criado_em).localeCompare(String(b.criado_em)); });
     box.hidden = !ps.length || !isAdmin();
     if (box.hidden){ box.innerHTML = ''; return; }
-    var FN = { gestor: 'Gestor', closer: 'Closer', prospectador: 'Prospectador', parceiro: 'Parceiro', operacional: 'Agente Operacional', judicial: 'Agente Judicial', posvenda: 'Pós-venda' };
+    var FN = { gestor: 'Gestor', closer: 'Closer', prospectador: 'Prospectador', parceiro: 'Parceiro', operacional: 'Agente Operacional', judicial: 'Agente Judicial', posvenda: 'Sucesso do cliente' };
     var opcoes = function(sel){ return Object.keys(FN).map(function(k){ return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + FN[k] + '</option>'; }).join(''); };
     box.innerHTML = '<div class="sec-rot">Pedidos de acesso · ' + ps.length + '</div>' + ps.map(function(p){
       if (p.id === pedEdit){
