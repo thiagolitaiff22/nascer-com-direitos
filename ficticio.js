@@ -161,7 +161,7 @@
   /* ---------- entra direto, sem tela de login ---------- */
   var NO_APP = /campo\.html$/i.test(location.pathname);
   var PERFIS_SISTEMA = [['gestor', 'Gestor'], ['closer', 'Closer'], ['operacional', 'Operacional'], ['judicial', 'Judicial'], ['closer2', 'Closer 2'], ['posvenda', 'Sucesso do cliente'], ['supervisao', 'Supervisão']];
-  var PERFIS_APP = [['sup-am', 'Supervisor'], ['parc-1', 'Consultora'], ['gestor:gestor@' + DOM, 'Gestor']];
+  var PERFIS_APP = [['sup-am', 'Supervisor'], ['parc-1', 'Consultora'], ['gestor:gestor@' + DOM, 'Gestor'], ['gestor:supervisao@' + DOM, 'Supervisão geral']];
   var CHAVE_SB = 'sb-' + new URL(BASE).hostname.split('.')[0] + '-auth-token';
   function perfilSistema(){ return localStorage.getItem('nascer_ficticio_perfil') || 'gestor'; }
   function perfilApp(){ return localStorage.getItem('nascer_ficticio_perfil_app') || 'sup-am'; }
@@ -378,7 +378,7 @@
       return { token: tokenDe(l.prosp_id), trocar: false };
     },
     campo_trocar_senha: function(a){ var pid = donoToken(a.p_token); if (!pid) return { erro: 'Acesso inválido. Entre de novo.' }; var l = loginDe(pid); if (l){ DB.logins[l.usuario].senha = a.p_senha; DB.logins[l.usuario].trocar = false; salvar(); } return { ok: true }; },
-    gestor_app_entrar: function(a, q){ var u = membro(q); if (!u || u.funcao !== 'admin') return { erro: 'Este acesso é só para gestores.' }; return { ok: true, token: tokenDe('gestor:' + u.email), nome: u.nome }; },
+    gestor_app_entrar: function(a, q){ var u = membro(q); if (!u || (u.funcao !== 'admin' && u.cargo !== 'supervisao')) return { erro: 'Este acesso é só para gestores e para a Supervisão geral.' }; return { ok: true, token: tokenDe('gestor:' + u.email), nome: u.nome }; },
     campo_quem: function(a){
       var pid = donoToken(a.p_token); if (!pid) return null;
       var p = prosp(pid), d = p ? p.data : {}, g = /^gestor:/.test(pid) ? membro(pid.slice(7)) : null;
@@ -399,7 +399,8 @@
     gestor_painel: function(a){
       var pid = donoToken(a.p_token); if (!pid || !/^gestor:/.test(pid)) return null; var em = pid.slice(7), g = membro(em); if (!g) return null;
       var ps = tabela('prospectadores'), cls = tabela('clientes');
-      var l1 = ps.filter(function(p){ return String(p.data.gestorEmail || (/^gestor:/.test(p.data.criadoPor || '') ? p.data.criadoPor.slice(7) : '')).toLowerCase() === em; });
+      var tudo = g.cargo === 'supervisao';   // Supervisão geral vê a rede inteira (SQL 65)
+      var l1 = ps.filter(function(p){ return String(p.data.gestorEmail || (/^gestor:/.test(p.data.criadoPor || '') ? p.data.criadoPor.slice(7) : '')).toLowerCase() === em || (tudo && !p.data.prospectadorId); });
       var ids1 = l1.map(function(p){ return p.id; });
       var l2 = ps.filter(function(x){ return ids1.indexOf(x.data.prospectadorId) >= 0 && ids1.indexOf(x.id) < 0; });
       var dono = {}; l1.forEach(function(p){ dono[p.id] = p.id; }); l2.forEach(function(p){ dono[p.id] = p.data.prospectadorId; });
