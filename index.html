@@ -3105,6 +3105,18 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
 /* cadastro rápido (26/11/2026): os três botões do closer numa linha só */
 .rap-acoes{display:flex!important;gap:6px;justify-content:flex-end;flex-wrap:nowrap}
 .rap-acoes .kb-btn{width:auto;flex:none;padding-inline:12px;white-space:nowrap}
+html[data-fx="novo"] .ln-tab td.rap-c-mae{height:56px}
+html[data-fx="novo"] .ln-tab td.rap-c-acoes{overflow:visible;padding-right:16px}
+.rap-mae{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rap-mae .ln-nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rap-tel{display:flex;align-items:center;gap:2px;font-size:12.5px;color:var(--ink-3);height:20px}
+.rap-tel .ln-cp{width:22px;height:22px}
+html[data-fx="novo"] .ln-tab .rap-acoes .kb-btn{height:32px;font-size:13px;border-radius:8px}
+html[data-fx="novo"] .ln-tab .rap-acoes .kb-btn.sec{background:none;border-color:transparent;color:var(--ink-3);padding-inline:10px}
+html[data-fx="novo"] .ln-tab .rap-acoes .kb-btn.sec:hover{background:var(--hover);color:var(--ink)}
+html[data-fx="novo"] .ln-tab select[data-rap-closer]{height:32px;width:100%;max-width:172px;border-color:transparent;background-color:transparent;padding-left:8px;font-size:13px;color:var(--ink-2)}
+html[data-fx="novo"] .ln-tab tr:hover select[data-rap-closer],html[data-fx="novo"] .ln-tab select[data-rap-closer]:focus{border-color:var(--line);background-color:var(--panel)}
+
 /* 16/12/2026 · menu lateral igual ao do BI do RL (pedido do gestor): uma pílula fininha só com os ícones, flutuando à esquerda,
    que abre por cima da tela ao passar o mouse (e fecha sozinha ao sair). Os grupos viram linhas finas. O logo foi para o topo.
    Só no computador; no celular o menu fica como antes. */
@@ -11003,13 +11015,12 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     if (t === 'k') return [M,
       ['Senha gov.br', 100, function(r){ return pvCel(r, 'senha'); }, 'c'], ['NIT', 58, function(r){ return pvCel(r, 'nit'); }, 'c'], ['RG', 52, function(r){ return pvCel(r, 'rg_frente'); }, 'c'], ['CPF', 52, function(r){ return pvCel(r, 'cpf'); }, 'c'],
       ['Prazo da GPS', 178, function(r){ return lnPrazo('k', r); }], R, N];
-    if (t === 'cr') return [M,
-      ['WhatsApp', 150, function(r){ var tel = foneDe(r); return tel ? '<span class="tnum">' + esc(fmtTel(tel)) + '</span>' + lnCp('data-copiar', digits(tel), 'Copiar o WhatsApp') : '<span class="ln-vz">—</span>'; }],
-      ['Cadastro de', 128, function(r){ return '<span class="ln-mute">' + esc(rapParceiro(r)) + '</span>'; }],
-      ['Closer', 150, function(r){ return closerCel(r); }],
-      ['Situação', 220, function(r){ return lnFalta('cr', r); }],
-      ['Esperando', 86, function(r){ return lnDias(rapEspera(r)); }, 'r'],
-      ['', 330, function(r){ return rapBotoes(r); }]];
+    if (t === 'cr') return [
+      ['Mãe', '', function(r){ var tel = foneDe(r); return '<div class="rap-mae"><span class="ln-nome" title="' + esc(r.nome || '') + '">' + esc(r.nome || 'Sem nome') + '</span><span class="rap-tel">' + (tel ? '<span class="tnum">' + esc(fmtTel(tel)) + '</span>' + lnCp('data-copiar', digits(tel), 'Copiar o WhatsApp') : 'sem WhatsApp') + '</span></div>'; }, 'rap-c-mae'],
+      ['Veio de', 160, function(r){ var o = rapParceiro(r); return '<span class="ln-mute" title="' + esc(o) + '">' + esc(o) + '</span>'; }],
+      ['Closer', 180, function(r){ return closerCel(r); }],
+      ['Situação', 190, function(r){ return lnFalta('cr', r); }],
+      ['', 340, function(r){ return rapBotoes(r); }, 'rap-c-acoes']];
     if (t === 'gp') return [M, ['O que falta', 236, function(r){ return lnFalta('gp', r); }], ['Prazo da GPS', 178, function(r){ return lnPrazo('gp', r); }], R, N,
       ['', 56, function(r){ var g = gpsGerar(r); return g ? lnCp('data-gpn-copia', g.digitos, 'Copiar o código de barras da guia') : ''; }, 'c']];
     if (t === 'an') return [M, ['Situação', 236, function(r){ return lnFalta('an', r); }], ['Parto previsto', 178, function(r){ return lnPrazo('an', r); }], R, N];
