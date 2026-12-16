@@ -58,3 +58,9 @@ Para conferir: `select jobname, schedule, active from cron.job;`
 ## 5. O que trocar fora desta pasta
 
 Project URL e chave **publishable/anon** (nunca a `service_role`) em `config.js`, `campo.html` (CFG) e `google/campo.gs` (`SUPABASE_URL`/`SUPABASE_KEY`). Em Authentication › URL Configuration, coloque o endereço do site novo.
+
+## 6. Fluxo sem travas (SQL 64, 16/12/2026)
+
+`64_fluxo_sem_travas.sql` dá dono a toda mãe no banco: o cadastro rápido ganha um closer em rodízio (o closer ativo com menos mães abertas) e a mãe com contrato no Sucesso do cliente ganha o agente com menos mães. Também desliga a multa automática de 50% do "Em contato" (agendador `contato-expirar` do SQL 48): o prazo de 15 minutos passa a contar da chegada da mãe e o atraso aparece nas Travas do Dashboard.
+
+Rodar **só depois** de aprovar a Fase 1 no site de teste e no mesmo dia do merge da branch `teste` na `main`. A conferência no fim do arquivo deve mostrar 0 mães sem dono (se não, falta closer ou agente de Sucesso do cliente ativo na equipe).

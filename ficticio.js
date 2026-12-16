@@ -9,7 +9,7 @@
 
    - Banco de mentira: responde às mesmas chamadas do Supabase (tabelas,
      funções rpc, login e tempo real) a partir de dados gerados aqui.
-   - Os dados ficam no localStorage (chave nascer_ficticio_v1): o que você
+   - Os dados ficam no localStorage (chave nascer_ficticio_v2): o que você
      cria no app aparece no sistema. O botão "Zerar dados" volta ao início.
    - Não testa regras do banco (RLS) nem funções do servidor de verdade:
      essas respostas são imitações. Para isso seria preciso um banco de teste.
@@ -17,7 +17,7 @@
 (function(){
   'use strict';
   var BASE = (window.QE_CONFIG && window.QE_CONFIG.url) || 'https://ficticio.invalid';
-  var CHAVE = 'nascer_ficticio_v1';
+  var CHAVE = 'nascer_ficticio_v2';   // v2 (16/12): segundo closer e segundo agente, mães sem dono para testar a distribuição
   var DOM = 'acesso.rodrigueslitaiffadv.com.br';
   var SCRIPT = 'https://script.google.com/macros/s/FICTICIO/exec';
   var realFetch = window.fetch.bind(window);
@@ -54,7 +54,8 @@
     var cargos = [
       ['gestor', 'Gestor de Teste', 'admin', 'admin'], ['closer', 'Closer de Teste', 'assistente', 'closer'],
       ['operacional', 'Operacional de Teste', 'assistente', 'operacional'], ['judicial', 'Judicial de Teste', 'assistente', 'judicial'],
-      ['posvenda', 'Pós-venda de Teste', 'assistente', 'posvenda'], ['supervisao', 'Supervisão de Teste', 'assistente', 'supervisao']
+      ['closer2', 'Closer Dois de Teste', 'assistente', 'closer'],
+      ['posvenda', 'Sucesso do Cliente de Teste', 'assistente', 'posvenda'], ['posvenda2', 'Sucesso Dois de Teste', 'assistente', 'posvenda'], ['supervisao', 'Supervisão de Teste', 'assistente', 'supervisao']
     ];
     cargos.forEach(function(c){
       db.equipe.push({ email: c[0] + '@' + DOM, nome: c[1], funcao: c[2], cargo: c[3], ativo: true, cpf: cpf(), estados: c[2] === 'admin' ? ['AM'] : null,
@@ -109,7 +110,7 @@
     r.crianca = pick(FILHOS) + ' ' + nome.split(' ').slice(-1)[0]; r.criancaNasc = nasc;
     r.fluxo = 'novo'; r.contratoEm = dia(cad + 1); r.leadStatus = 'fechado'; r.propostaAceita = true; r.contratoPor = 'Aplicativo (fluxo novo)';
     r.contrato = { doc: 'FICTICIO-' + k, status: 'assinado', assinadoEm: quando(cad), geradoEm: quando(cad) };
-    r.posResp = 'Pós-venda de Teste'; r.posRespEmail = 'posvenda@' + DOM;
+    if (!(et === 'pos' && k % 3 === 0)){ r.posResp = 'Sucesso do Cliente de Teste'; r.posRespEmail = 'posvenda@' + DOM; }   // algumas mães do Sucesso do cliente chegam sem dono (teste da distribuição)
     r.valorBeneficio = 4 * 1518;
     if (et !== 'pos' || rnd() < 0.6) r.nit = String(int(10000000000, 19999999999));
     if (et === 'pos'){ if (rnd() < 0.3) delete r.tipoSegurada; if (rnd() < 0.5) r.faltaDocs = pick([['certidao'], ['residencia'], ['rg_frente', 'cpf']]); return { id: 'campo-fic' + k, data: r }; }
@@ -159,7 +160,7 @@
 
   /* ---------- entra direto, sem tela de login ---------- */
   var NO_APP = /campo\.html$/i.test(location.pathname);
-  var PERFIS_SISTEMA = [['gestor', 'Gestor'], ['closer', 'Closer'], ['operacional', 'Operacional'], ['judicial', 'Judicial'], ['posvenda', 'Pós-venda'], ['supervisao', 'Supervisão']];
+  var PERFIS_SISTEMA = [['gestor', 'Gestor'], ['closer', 'Closer'], ['operacional', 'Operacional'], ['judicial', 'Judicial'], ['closer2', 'Closer 2'], ['posvenda', 'Sucesso do cliente'], ['supervisao', 'Supervisão']];
   var PERFIS_APP = [['sup-am', 'Supervisor'], ['parc-1', 'Consultora'], ['gestor:gestor@' + DOM, 'Gestor']];
   var CHAVE_SB = 'sb-' + new URL(BASE).hostname.split('.')[0] + '-auth-token';
   function perfilSistema(){ return localStorage.getItem('nascer_ficticio_perfil') || 'gestor'; }

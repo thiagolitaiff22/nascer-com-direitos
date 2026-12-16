@@ -345,18 +345,18 @@ function tentarParceiro(cpf, senha){
   function prospectadores(){ return S.prosp.filter(ehProsp); }
   function nomeParc(p){ return p && p.tipo === 'clinica' && p.clinica ? p.clinica : (p && p.nome) || ''; }
   function regiao(id){ return S.regioes.filter(function(g){ return g.id === id; })[0] || null; }
-  // mesmas fases do BI (index.html, faseDe): Cadastro, Pós-venda, Fila de protocolo, INSS, Judicial, Arquivados e Perdas
+  // mesmas fases do BI (index.html, faseDe): Cadastro, Sucesso do cliente, Fila de protocolo, INSS, Judicial, Arquivados e Perdas
   function pagoArq(c){ return !!c.arquivado && (c.inssStatus === 'concedido' || ['procedente', 'parcial', 'acordo'].indexOf(c.resultado) >= 0 || c.pagamento === 'pago' || !!(c.recebimento && c.recebimento.data) || !!(c.repasse && c.repasse.data)); }
   function etapa(c){
     if (c.arquivado) return pagoArq(c) ? ['Arquivada: benefício pago', 'ok'] : ['Perda', 'warn'];
     if (String(c.processo || '').trim()) return ['Judicial', 'warn'];
     if (c.der || String(c.protocoloInss || '').trim()) return ['INSS', 'ok'];
-    if (c.contratoEm) return c.pvAnalise === 'em_analise' || c.pvAnalise === 'aprovado' ? ['Fila de protocolo', 'ok'] : ['Pós-venda', 'ok'];
+    if (c.contratoEm) return c.pvAnalise === 'em_analise' || c.pvAnalise === 'aprovado' ? ['Fila de protocolo', 'ok'] : ['Sucesso do cliente', 'ok'];
     if (c.leadStatus === 'desqualificado') return ['Desqualificado', 'warn'];
     return ['Cadastro', ''];
   }
   function docsFalta(c){ return Array.isArray(c.faltaDocs) ? c.faltaDocs : []; }
-  // como no BI (docsApp): o que o app recebeu vale; cliente que chegou em Documentação OK no Pós-venda está com a pasta completa
+  // como no BI (docsApp): o que o app recebeu vale; cliente que chegou em Documentação OK no Sucesso do cliente está com a pasta completa
   function docsOk(c){ return c.posEtapa === 'ok' || c.certidaoRecebida === true || (!docsFalta(c).length && (c.docsCompletos === true || (Array.isArray(c.campoDocs) && c.campoDocs.length >= 4) || (c.origem === 'campo' && Array.isArray(c.faltaDocs)))); }
 
   /* ---------- desenho ---------- */
