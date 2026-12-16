@@ -5839,7 +5839,8 @@ html[data-fx="novo"] .ln-tab tr:hover select[data-rap-closer],html[data-fx="novo
     var motivo = String(window.prompt('Não fechou o contrato: qual o motivo? (obrigatório)', '') || '').trim();
     if (!motivo) return;
     if (motivo.length < 3){ toast('Escreva o motivo para tirar a mãe da lista.'); return; }
-    var ag = new Date().toISOString(), eu = rapEu(), p = { leadStatus: 'desqualificado', desqualMotivo: motivo.slice(0, 300), desqualEm: iso(new Date()), contatoCloser: eu.nome, contatoCloserEmail: eu.email, atualizadoEm: ag }, antes = antesDe(r, p);
+    var ag = new Date().toISOString(), eu = rapEu(), p = { leadStatus: 'desqualificado', desqualMotivo: motivo.slice(0, 300), desqualEm: iso(new Date()), naoFechouPor: eu.nome, naoFechouPorEmail: eu.email, atualizadoEm: ag }, antes = antesDe(r, p);
+    if (!r.contatoCloserEmail){ p.contatoCloser = eu.nome; p.contatoCloserEmail = eu.email; }   // a perda fica na conta do closer dono da mãe; quem marcou fica em naoFechouPor
     try { if (cardAberto && cardAberto.id === r.id) fecharCard(); await patchRow(r.id, p); toast('Não fechou: ' + r.nome + ' saiu da lista', 'Desfazer', function(){ desfazer(r.id, antes); }); } catch(err){ toast(errMsg(err)); }
   }
   /* ---------- Fase 1 do fluxo sem travas (16/12/2026). Pedido: "arrumar como esses clientes vão chegar no sistema... para que esse fluxo de fato funcione e não tenha travas".
@@ -5886,14 +5887,50 @@ html[data-fx="novo"] .ln-tab tr:hover select[data-rap-closer],html[data-fx="novo
   }
   // minutos desde que a mãe chegou para o closer
   function rapMinutos(r){ var t = Date.parse(r.criadoEm || r.distribuidoEm || ''); return isNaN(t) ? null : Math.max(0, Math.floor((Date.now() - t) / 60000)); }
-  function rapAtrasada(r){ var m = rapMinutos(r); return rapNaFila(r) && !(r.tentativas > 0) && m != null && m > PRAZO_1O_CONTATO_MIN; }
+  /* Horário de atendimento (16/12/2026, análise de bugs): o prazo do primeiro contato e a cadência só contam de segunda a sábado, das 8h às 18h de Manaus (UTC-4, sem horário de verão).
+     Quem chega de noite ou no domingo não aparece atrasada de manhã: o relógio começa quando o atendimento abre. */
+  var ATEND_INI_H = 8, ATEND_FIM_H = 18, ATEND_DIAS = [1, 2, 3, 4, 5, 6], ATEND_FUSO_MS = -4 * 3600e3;
+  function atendAberto(ms){ var d = new Date(ms + ATEND_FUSO_MS), h = d.getUTCHours() + d.getUTCMinutes() / 60; return ATEND_DIAS.indexOf(d.getUTCDay()) >= 0 && h >= ATEND_INI_H && h < ATEND_FIM_H; }
+  // próximo instante (a partir de ms) em que o atendimento está aberto
+  function atendProxAbertura(ms){
+    for (var i = 0; i < 10; i++){
+      if (atendAberto(ms)) return ms;
+      var d = new Date(ms + ATEND_FUSO_MS), h = d.getUTCHours();
+      var base = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), ATEND_INI_H) - ATEND_FUSO_MS;
+      ms = h < ATEND_INI_H && ATEND_DIAS.indexOf(d.getUTCDay()) >= 0 ? base : base + 86400e3;
+    }
+    return ms;
+  }
+  // minutos de atendimento entre dois instantes
+  function minutosUteis(de, ate){
+    var t = 0, ms = de;
+    for (var i = 0; i < 400 && ms < ate; i++){
+      ms = atendProxAbertura(ms); if (ms >= ate) break;
+      var d = new Date(ms + ATEND_FUSO_MS), fim = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), ATEND_FIM_H) - ATEND_FUSO_MS;
+      var ate2 = Math.min(fim, ate); t += (ate2 - ms) / 60000; ms = ate2;
+    }
+    return Math.floor(t);
+  }
+  // soma horas de atendimento (2 h = 2 h úteis); 24 h ou mais = dias de atendimento seguintes, no mesmo horário
+  function somarUteis(ms, horas){
+    if (horas >= 24){ var dias = Math.round(horas / 24), x = ms; while (dias > 0){ x += 86400e3; var d = new Date(x + ATEND_FUSO_MS); if (ATEND_DIAS.indexOf(d.getUTCDay()) >= 0) dias--; } return atendProxAbertura(x); }
+    var resta = horas * 60; ms = atendProxAbertura(ms);
+    for (var i = 0; i < 50 && resta > 0; i++){
+      var d2 = new Date(ms + ATEND_FUSO_MS), fim = Date.UTC(d2.getUTCFullYear(), d2.getUTCMonth(), d2.getUTCDate(), ATEND_FIM_H) - ATEND_FUSO_MS, livre = (fim - ms) / 60000;
+      if (resta <= livre) return ms + resta * 60000;
+      resta -= livre; ms = atendProxAbertura(fim);
+    }
+    return ms;
+  }
+  function rapMinUteis(r){ var t = Date.parse(r.criadoEm || r.distribuidoEm || ''); return isNaN(t) ? null : minutosUteis(t, Date.now()); }
+  function rapAtrasada(r){ var m = rapMinUteis(r); return rapNaFila(r) && !(r.tentativas > 0) && m != null && m > PRAZO_1O_CONTATO_MIN; }
   function tempoTxt(min){ if (min == null) return ''; if (min < 60) return min + ' min'; var h = Math.floor(min / 60); if (h < 24) return h + ' h'; var d = Math.floor(h / 24); return d + (d === 1 ? ' dia' : ' dias'); }
   function horaCurta(d){ var hoje = iso(new Date()), dd = iso(d), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); return dd === hoje ? 'às ' + hm : lnDm(dd) + ' às ' + hm; }
   // próxima ligação pela cadência; null quando já pode ligar
   function rapProximaEm(r){
     var n = r.tentativas || 0; if (!n || n >= CADENCIA_MAX) return null;
     var u = Date.parse(r.ultimaTentativaEm || ''); if (isNaN(u)) return null;
-    var q = new Date(u + CADENCIA_H[Math.min(n, CADENCIA_H.length) - 1] * 3600e3); return q.getTime() > Date.now() ? q : null;
+    var q = new Date(somarUteis(u, CADENCIA_H[Math.min(n, CADENCIA_H.length) - 1])); return q.getTime() > Date.now() ? q : null;
   }
   function rapCadenciaTxt(r){
     var n = r.tentativas || 0;
@@ -5902,7 +5939,7 @@ html[data-fx="novo"] .ln-tab tr:hover select[data-rap-closer],html[data-fx="novo
   }
   // texto curto da coluna Situação (o completo fica no título da célula)
   function rapSituacao(r){
-    var n = r.tentativas || 0, q = rapProximaEm(r), longo = n ? rapTent(r) + ' · ' + rapCadenciaTxt(r) : rapAtrasada(r) ? 'Sem ligação há ' + tempoTxt(rapMinutos(r)) + ' (prazo: ' + PRAZO_1O_CONTATO_MIN + ' min da chegada)' : 'Chegou há ' + tempoTxt(rapMinutos(r));
+    var n = r.tentativas || 0, q = rapProximaEm(r), longo = n ? rapTent(r) + ' · ' + rapCadenciaTxt(r) : rapAtrasada(r) ? 'Sem ligação há ' + tempoTxt(rapMinutos(r)) + ' (prazo: ' + PRAZO_1O_CONTATO_MIN + ' min em horário de atendimento, seg a sáb, 8h às 18h de Manaus)' : 'Chegou há ' + tempoTxt(rapMinutos(r));
     var curto = n >= CADENCIA_MAX ? n + 'x sem resposta · Não fechou' : n ? n + 'x sem atender · ' + (q ? 'ligar ' + horaCurta(q) : 'ligar agora') : rapAtrasada(r) ? 'Atrasado há ' + tempoTxt(rapMinutos(r)) : 'Ligar agora';
     return '<span title="' + esc(longo) + '">' + lnFt(curto, n >= CADENCIA_MAX || (!q && n) || (!n && rapAtrasada(r)) ? 'verm' : 'lar', n ? 'i-phone' : rapAtrasada(r) ? 'i-alert' : 'i-clock') + '</span>';
   }

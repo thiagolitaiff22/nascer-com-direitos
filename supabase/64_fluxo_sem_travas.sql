@@ -8,7 +8,7 @@
 -- 2) Mãe com contrato no Sucesso do cliente (antes da Fila de protocolo) e sem responsável ganha o agente de Sucesso do cliente
 --    (equipe.cargo = 'posvenda') com menos mães. Grava posResp, posRespEmail e posDistribuidoEm.
 -- 3) Desliga a multa automática de 50% do "Em contato" (agendador contato-expirar do SQL 48). O prazo passa a contar da chegada da mãe
---    e o atraso aparece em vermelho e nas Travas do Dashboard, sem desconto automático.
+--    e o atraso aparece em vermelho na lista do Cadastro rápido, sem desconto automático.
 -- 4) Distribui agora as mães que já estão sem dono.
 -- Só acrescenta um gatilho e uma função, e completa campos vazios: não apaga dados. Pode rodar de novo.
 
