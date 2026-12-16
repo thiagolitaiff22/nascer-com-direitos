@@ -4568,11 +4568,13 @@ html[data-tema="dark"] #perm-tela .perm-bloq{background:#2a1517;border-color:#4a
         return fetch(CFG.url + '/rest/v1/rpc/minha_funcao', { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: '{}' })
           .then(function(r){ return r.json(); })
           .then(function(f){
-            if (f !== 'admin') return irPainelGestor(s, f);
-            // gestor: troca a sessão do BI pelo acesso do aplicativo e entra no formato do prospectador (SQL 59)
+            if (!f) return irPainelGestor(s, f);
+            // gestor ou Supervisão geral (SQL 59 e 65): troca a sessão do sistema pelo acesso do aplicativo, com o mesmo CPF e a mesma senha;
+            // outro cargo da equipe (ou o SQL 65 ainda não rodou) segue para o sistema, como antes
             return fetch(CFG.url + '/rest/v1/rpc/gestor_app_entrar', { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: '{}' })
               .then(function(r){ return r.json(); })
               .then(function(g){
+                if ((!g || !g.token) && f !== 'admin') return irPainelGestor(s, f);
                 if (!g || !g.token){ tirarEsqueleto(true); alert((g && g.erro) || 'Não foi possível abrir o seu acesso de gestor agora. Tente de novo em instantes.'); return true; }
                 token = g.token; lsSet('campo_token', token); guardarSessaoBI(s); lsSet('campo_gestor_nome', g.nome || ''); lsSet('campo_aba', 'painel'); aba = 'painel';
                 quem = null; iniciar(); return true;
@@ -4581,10 +4583,11 @@ html[data-tema="dark"] #perm-tela .perm-bloq{background:#2a1517;border-color:#4a
       })
       .catch(function(){ return false; });
   }
-  // painel antigo do gestor (se o acesso do aplicativo não sair) ou o BI, para quem não é gestor
+  // o sistema, para quem é da equipe e não entra no aplicativo
   function irPainelGestor(s, f){
-            var GESTOR = 'https://www.nascercomdireitos.com.br/' + (f === 'admin' ? 'gestor.html' : 'index.html');
-            var DEST = f === 'admin' ? 'gestor.html' : 'index.html';
+            // 16/12/2026: não existe mais o painel separado do gestor (gestor.html); quem não entra no aplicativo vai para o sistema
+            var GESTOR = 'https://www.nascercomdireitos.com.br/index.html';
+            var DEST = 'index.html';
             if (!APP){
               try { var ref = CFG.url.replace(/^https?:\/\//, '').split('.')[0]; s.expires_at = Math.floor(Date.now() / 1000) + (s.expires_in || 3600); localStorage.setItem('sb-' + ref + '-auth-token', JSON.stringify(s)); } catch(x){}
               location.href = DEST;
