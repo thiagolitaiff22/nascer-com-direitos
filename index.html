@@ -2042,18 +2042,26 @@ html[data-fx="novo"] #dash-box{display:flex;flex-direction:column;gap:22px}
 .dn-card{padding:12px 14px;display:flex;flex-direction:column;min-height:112px;border-radius:10px}
 /* Travas agora (Dashboard, gestor e Supervisão geral) */
 .trv-wrap{margin:0 0 18px}
-.trv-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.trv{padding:14px 16px;border-radius:10px;border-left:3px solid var(--red)}
-.trv-t{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
-.trv-t svg.i{color:var(--red);flex:none}
-.trv-t span{flex:1;min-width:0}
-.trv-t b{color:var(--red);font-size:18px}
-.trv ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.trv li{display:flex;flex-direction:column;gap:1px;min-width:0}
-.trv li button{all:unset;cursor:pointer;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.trv li button:hover,.trv li button:focus-visible{color:var(--primary);text-decoration:underline}
-.trv li small{color:var(--ink-3);font-size:12px}
-.trv li.trv-mais{color:var(--ink-3);font-size:12px}
+.trv-box{padding:0;border-radius:12px;overflow:hidden}
+.trv-abas{display:flex;gap:4px;padding:6px 8px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.trv-abas button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 10px 10px;font-size:13px;font-weight:500;color:var(--ink-3);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.trv-abas button:hover{color:var(--ink)}
+.trv-abas button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--primary)}
+.trv-abas b{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:hsl(var(--c-red)/.12);color:hsl(var(--c-red));font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.trv-pn{padding:4px 0 8px}
+.trv-regra{margin:0;padding:10px 16px 6px;font-size:12px;color:var(--ink-3)}
+.trv-lin{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 90px;gap:16px;align-items:center;padding:0 16px;height:36px;font-size:13px;color:var(--ink);border-top:1px solid var(--line)}
+button.trv-lin{cursor:pointer}
+button.trv-lin:hover,button.trv-lin:focus-visible{background:var(--hover)}
+button.trv-lin:hover .trv-nome{color:var(--primary)}
+.trv-cab{height:28px;font-size:11.5px;font-weight:500;color:var(--ink-3);border-top:0}
+.trv-cab span:last-child,.trv-tempo{text-align:right}
+.trv-nome{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trv-resp{color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trv-tempo{color:var(--ink-2)}
+.trv-pn.corta:not(.aberto) [data-trava-abrir]:nth-of-type(n+6){display:none}
+.trv-mais{all:unset;cursor:pointer;display:block;margin:6px 16px 0;font-size:12.5px;font-weight:500;color:var(--primary)}
+.trv-mais:hover{text-decoration:underline}
 .trv-ok{padding:14px 16px;border-radius:10px;display:flex;align-items:center;gap:10px;color:var(--green)}
 .dn-card.clic{cursor:pointer;transition:border-color .15s}
 .dn-card.clic:hover{border-color:hsl(var(--c-pri)/.5)}
@@ -5897,24 +5905,39 @@ html.fc-split[data-fx="novo"] .topo{padding-inline:28px}
     var rows = state.rows || [], sem = function(x){ return !String(x || '').trim(); };
     var parada = function(r, dias){ var d = diasDesdeIso(r.posMudouEm || r.atualizadoEm); return d != null && d > dias; };
     return [
-      ['Cadastro rápido sem closer', 'Ninguém da escala de closers recebeu a mãe. Confira se há closer ativo em Configurações › Equipe.', rows.filter(function(r){ return rapNaFila(r) && sem(r.contatoCloserEmail); }), function(r){ return 'chegou há ' + tempoTxt(rapMinutos(r)); }],
-      ['Primeiro contato atrasado', 'Mais de ' + PRAZO_1O_CONTATO_MIN + ' minutos desde a chegada e nenhuma ligação registrada.', rows.filter(rapAtrasada), function(r){ return (r.contatoCloser || 'sem closer') + ' · ' + tempoTxt(rapMinutos(r)); }],
-      ['Sucesso do cliente sem responsável', 'Mãe com contrato e sem agente. A distribuição automática resolve quando houver agente de Sucesso do cliente ativo.', rows.filter(function(r){ return noContratos(r) && sem(r.posRespEmail); }), function(r){ return 'contrato em ' + lnDm(String(r.contratoEm || '').slice(0, 10)); }],
-      ['Sucesso do cliente parado', 'Mais de ' + TRAVA_SUCESSO_DIAS + ' dias sem nenhuma mudança na mãe.', rows.filter(function(r){ return noContratos(r) && !sem(r.posRespEmail) && parada(r, TRAVA_SUCESSO_DIAS); }), function(r){ return (r.posResp || '') + ' · ' + diasDesdeIso(r.posMudouEm || r.atualizadoEm) + ' d'; }],
-      ['Urbana sem NIT', 'Sem NIT não sai a GPS. Peça o CNIS ou a CTPS à mãe.', rows.filter(function(r){ return noContratos(r) && !rural(r) && !semGps(r) && !nitOk(r.nit) && (diasDesdeIso(r.contratoEm) || 0) > TRAVA_SUCESSO_DIAS; }), function(r){ return (r.posResp || 'sem responsável') + ' · há ' + diasDesdeIso(r.contratoEm) + ' d'; }],
-      ['Fila de protocolo parada', 'Mais de ' + TRAVA_FILA_DIAS + ' dias na Fila de protocolo sem andar.', rows.filter(function(r){ return naFila(r) && (diasParado(r) || 0) > TRAVA_FILA_DIAS; }), function(r){ return diasParado(r) + ' d parada'; }]
+      ['Cadastro rápido sem closer', 'Ninguém da escala de closers recebeu a mãe. Confira se há closer ativo em Configurações › Equipe.', rows.filter(function(r){ return rapNaFila(r) && sem(r.contatoCloserEmail); }), function(r){ return ['Sem closer', tempoTxt(rapMinutos(r))]; }],
+      ['Primeiro contato atrasado', 'Mais de ' + PRAZO_1O_CONTATO_MIN + ' minutos desde a chegada e nenhuma ligação registrada.', rows.filter(rapAtrasada), function(r){ return [r.contatoCloser || 'Sem closer', tempoTxt(rapMinutos(r))]; }],
+      ['Sucesso do cliente sem responsável', 'Mãe com contrato e sem agente. A distribuição automática resolve quando houver agente de Sucesso do cliente ativo.', rows.filter(function(r){ return noContratos(r) && sem(r.posRespEmail); }), function(r){ return ['Sem responsável', trvDias(diasDesdeIso(r.contratoEm))]; }],
+      ['Sucesso do cliente parado', 'Mais de ' + TRAVA_SUCESSO_DIAS + ' dias sem nenhuma mudança na mãe.', rows.filter(function(r){ return noContratos(r) && !sem(r.posRespEmail) && parada(r, TRAVA_SUCESSO_DIAS); }), function(r){ return [r.posResp || 'Sem responsável', trvDias(diasDesdeIso(r.posMudouEm || r.atualizadoEm))]; }],
+      ['Urbana sem NIT', 'Sem NIT não sai a GPS. Peça o CNIS ou a CTPS à mãe.', rows.filter(function(r){ return noContratos(r) && !rural(r) && !semGps(r) && !nitOk(r.nit) && (diasDesdeIso(r.contratoEm) || 0) > TRAVA_SUCESSO_DIAS; }), function(r){ return [r.posResp || 'Sem responsável', trvDias(diasDesdeIso(r.contratoEm))]; }],
+      ['Fila de protocolo parada', 'Mais de ' + TRAVA_FILA_DIAS + ' dias na Fila de protocolo sem andar.', rows.filter(function(r){ return naFila(r) && (diasParado(r) || 0) > TRAVA_FILA_DIAS; }), function(r){ return ['—', trvDias(diasParado(r))]; }]
     ];
   }
+  function trvDias(d){ d = +d || 0; return d === 1 ? '1 dia' : d + ' dias'; }
+  var trvSel = '';
   function travasHtml(){
-    var ts = travasAgora(), total = ts.reduce(function(a, t){ return a + t[2].length; }, 0);
-    if (!total) return '<div class="card trv-ok">' + svgI('i-ok') + '<span>Nenhuma trava agora: todas as mães têm dono e estão dentro do prazo.</span></div>';
-    return '<div class="trv-grade">' + ts.filter(function(t){ return t[2].length; }).map(function(t){
-      var l = t[2].slice().sort(function(a, b){ return String(a.atualizadoEm || '').localeCompare(String(b.atualizadoEm || '')); });
-      return '<div class="card trv"><p class="trv-t" title="' + esc(t[1]) + '">' + svgI('i-alert') + '<span>' + esc(t[0]) + '</span><b class="tnum">' + l.length + '</b></p><ul>' +
-        l.slice(0, 6).map(function(r){ return '<li><button type="button" data-trava-abrir="' + esc(r.id) + '">' + esc(r.nome || 'Sem nome') + '</button><small>' + esc(t[3](r)) + '</small></li>'; }).join('') +
-        (l.length > 6 ? '<li class="trv-mais">e mais ' + (l.length - 6) + '</li>' : '') + '</ul></div>';
-    }).join('') + '</div>';
+    var ts = travasAgora().filter(function(t){ return t[2].length; });
+    if (!ts.length) return '<div class="card trv-ok">' + svgI('i-ok') + '<span>Nenhuma trava agora: todas as mães têm dono e estão dentro do prazo.</span></div>';
+    var chave = function(t){ return semAcento(t[0]).replace(/[^a-z0-9]+/g, '-'); };
+    if (!ts.some(function(t){ return chave(t) === trvSel; })) trvSel = chave(ts[0]);
+    var abas = ts.map(function(t){ var k = chave(t); return '<button type="button" role="tab" data-trv-aba="' + k + '" aria-selected="' + (k === trvSel) + '">' + esc(t[0]) + '<b class="tnum">' + t[2].length + '</b></button>'; }).join('');
+    var paineis = ts.map(function(t){
+      var k = chave(t), l = t[2].slice().sort(function(a, b){ return String(a.atualizadoEm || '').localeCompare(String(b.atualizadoEm || '')); });
+      return '<div class="trv-pn' + (l.length > 5 ? ' corta' : '') + '" data-trv-pn="' + k + '"' + (k === trvSel ? '' : ' hidden') + '><p class="trv-regra">' + esc(t[1]) + '</p>' +
+        '<div class="trv-lin trv-cab"><span>Mãe</span><span>Responsável</span><span>Parada há</span></div>' +
+        l.map(function(r){ var x = t[3](r); return '<button type="button" class="trv-lin" data-trava-abrir="' + esc(r.id) + '"><span class="trv-nome">' + esc(r.nome || 'Sem nome') + '</span><span class="trv-resp">' + esc(x[0]) + '</span><span class="trv-tempo tnum">' + esc(x[1]) + '</span></button>'; }).join('') +
+        (l.length > 5 ? '<button type="button" class="trv-mais" data-trv-mais>Ver todas (' + l.length + ')</button>' : '') + '</div>';
+    }).join('');
+    return '<div class="card trv-box"><div class="trv-abas" role="tablist">' + abas + '</div>' + paineis + '</div>';
   }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-trv-aba]');
+    if (a){ var box = a.closest('.trv-box'); trvSel = a.dataset.trvAba;
+      box.querySelectorAll('[data-trv-aba]').forEach(function(b){ b.setAttribute('aria-selected', b === a); });
+      box.querySelectorAll('[data-trv-pn]').forEach(function(p){ p.hidden = p.dataset.trvPn !== trvSel; }); return; }
+    var m = e.target.closest && e.target.closest('[data-trv-mais]');
+    if (m){ var pn = m.closest('.trv-pn'), ab = pn.classList.toggle('aberto'); m.textContent = ab ? 'Ver menos' : 'Ver todas (' + pn.querySelectorAll('[data-trava-abrir]').length + ')'; }
+  });
   document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-trava-abrir]'); if (b) abrirCard(b.dataset.travaAbrir, true); });
   // Fechar contrato: o closer confirma quem fechou e completa o que o Sucesso do cliente e a GPS precisam (CPF, data do parto e a atividade)
   function fecharRapido(r){
