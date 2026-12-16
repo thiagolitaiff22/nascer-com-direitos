@@ -4583,10 +4583,11 @@ html[data-tema="dark"] #perm-tela .perm-bloq{background:#2a1517;border-color:#4a
       })
       .catch(function(){ return false; });
   }
-  // painel antigo do gestor (se o acesso do aplicativo não sair) ou o BI, para quem não é gestor
+  // o sistema, para quem é da equipe e não entra no aplicativo
   function irPainelGestor(s, f){
-            var GESTOR = 'https://www.nascercomdireitos.com.br/' + (f === 'admin' ? 'gestor.html' : 'index.html');
-            var DEST = f === 'admin' ? 'gestor.html' : 'index.html';
+            // 16/12/2026: não existe mais o painel separado do gestor (gestor.html); quem não entra no aplicativo vai para o sistema
+            var GESTOR = 'https://www.nascercomdireitos.com.br/index.html';
+            var DEST = 'index.html';
             if (!APP){
               try { var ref = CFG.url.replace(/^https?:\/\//, '').split('.')[0]; s.expires_at = Math.floor(Date.now() / 1000) + (s.expires_in || 3600); localStorage.setItem('sb-' + ref + '-auth-token', JSON.stringify(s)); } catch(x){}
               location.href = DEST;
